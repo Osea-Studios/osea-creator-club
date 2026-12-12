@@ -1,7 +1,8 @@
 // Social-Media-Studio: Werkzeuge für Instagram in deiner Stimme.
 // Alles läuft kostenlos im Browser (Vorlagen + Prüfungen). Für jedes Werkzeug gibt es zusätzlich einen
 // fertigen Auftrag („Prompt“) für Claude zum Kopieren. Mit Claude-Schlüssel geht es auch direkt.
-import { THEMES, WEEK, CTAS, findTaboo, matchTheme, TABOO_TEXT, KEYWORDS_TEXT, HASHTAGS_TEXT } from "./profil.js";
+import { THEMES, WEEK, CTAS, findTaboo, matchTheme, TABOO_TEXT, KEYWORDS_TEXT, HASHTAGS_TEXT, CAPTION_END } from "./profil.js";
+const capEnd = () => (h.settings().captionEnd || CAPTION_END).trim();
 import { CAROUSELS, carCaption, similar, POSTED_HOOKS } from "./ready.js";
 let bPosted = [];
 import { BANK_THEMES, BANK_KINDS, WEEK_IDEAS, OFFERS, FRAMES, CTA_BANK, STORY_BANK } from "./bank.js";
@@ -25,12 +26,12 @@ const VOICE_FIELDS = [
   ["zielgruppe", "Für wen ich schreibe (Social Media)", "Deine Wunschkundin"],
   ["zielgruppe2", "Für wen ich schreibe (Website, E-Book, andere Texte)", "Darf offener sein"],
   ["nogos", "Was ich nie tun würde", "Ein Punkt pro Zeile"],
-  ["abschluss", "Abschluss und Emoji", "z. B. Von Herzen, Sevda"],
+  ["abschluss", "Abschluss und Emoji", "Wie deine Captions enden"],
   ["beispiel", "So klinge ich (echte Sätze von mir)", "Ein Satz pro Zeile"],
 ];
 function defaultVoice() {
   return {
-    v2: true,
+    v2: true, v3: true,
     ansprache: "Immer „du“, direkt und persönlich, nah wie unter Freundinnen, aber mit Ruhe. Nie über „eine Frau“ oder „sie“ erzählen, sondern sie selbst ansprechen.\nIch-Sicht: „auf meiner Liege“, „meine Tools“, „ich spüre“.\nTon: sanft, warm, ruhig, ehrlich, begleitend, geerdet, körperlich konkret. Nie esoterisch, nie belehrend.\nGefühl: gesehen, verstanden, eingeladen statt gefordert. Ohne Druck.\nHook direkt und berührend aus ihrem Schmerzpunkt, danach weich und begleitend.\nKurze, ruhige Sätze. Oft Dreierrhythmus. Viel Weißraum zwischen den Gedanken.",
     nie: TABOO_TEXT,
     typisch: "ankommen\nloslassen\nheimkommen\nspüren\nsich wieder spüren\nKörper\nKörpergefühl\nNervensystem\nRegulation\nrunterfahren\nGewebe\nfesthalten\nlösen\nRhythmus\nlangsam\nbehutsam\nsanft\nLiege\nTools\nBegleitung\nbegleiten\nSicherheit\nsicher fühlen\neinfach du sein\neinfach sein\nLeichtigkeit\nStille\ndurchatmen\ntragen\nablegen\nMoment\nRitual\ndu darfst\nbei dir\nzu dir\nweich werden\nOséa Welt\nKörper und Seele\nHerz\nDankbarkeit\nWärme\nKompass",
@@ -39,14 +40,14 @@ function defaultVoice() {
     zielgruppe: "Frauen von ca. 30 bis 55 in Mainz und Umgebung. Sie tragen viele Rollen (Mama, Partnerin, Kollegin, Tochter), sind erschöpft und kraftlos, haben schwere Beine, einen harten Bauch und einen festen Rücken, ihr Nervensystem läuft im Dauerbetrieb. Sie stellen sich selbst immer hinten an und sehnen sich danach, sich wieder zu spüren. Nur Frauen, nichts, was Männer anspricht.",
     zielgruppe2: "Frauen von 25 bis 60, die viel tragen und nur noch funktionieren: im Alltag erschöpft, in den Wechseljahren, mit Endometriose, schwanger oder nach der Geburt, oder auf der Suche nach einem eigenen Ritual für sich. Nicht auf eine Lebensphase festlegen.",
     nogos: "Angst machen oder mit Alarm-Hooks arbeiten\nDruck, Rabatte, Countdowns, künstliche Knappheit oder Preise in normalen Posts\nHeil- oder Wirkungsversprechen machen, Veränderung versprechen\nKörper bewerten oder Scham auslösen\nEsoterisch, abgehoben oder übertrieben klingen\nBelehren oder von oben herab schreiben\nEtwas posten oder versprechen, das ich nicht selbst fühle und lebe\nHooks oder Gedanken wiederholen, die schon im Feed waren\nKundinnen erkennbar machen oder Zitate erfinden\nBerührung so beschreiben, dass sie sexualisiert gelesen werden kann\n„Raum“ nur ganz selten",
-    abschluss: "Von Herzen, Sevda 💕\noder: Alles Liebe, Sevda 💕\nEmoji meist 🤍",
+    abschluss: "In Social Media endet jede Caption mit meinem festen Abschluss-Block (Maderotherapie-Absatz, „Ankommen. Spüren. Loslassen.“, „Bei mir darfst du ankommen …“, Link in Bio, „Sanft · Begleitend · Bewusst“, 📍 Mainz), danach Keywords in Großbuchstaben.\nNIE mit Gruß und Namen enden („Von Herzen, Sevda“ nur in Mail und WhatsApp).\nEmoji meist 🤍",
     beispiel: "Vielleicht weinst du auf meiner Liege. Nicht vor Schmerz. Sondern weil du merkst, dass du dir nie einen Moment geschenkt hast.\nNach der Behandlung bleibst du noch liegen. Und willst eigentlich gar nicht mehr aufstehen.\nKein Zeitgefühl. Kein Gedanke an später. Nur du und das Gefühl, angekommen zu sein.\nDu kommst mit einem vollen Kopf. Und gehst mit einem stillen.\nMit meiner Begleitung darf dein Nervensystem endlich runterfahren.\nDein Körper ist dein Kompass.\nMeine Tools lösen, was Gewebe und Nervensystem festhalten.\nMama, Partnerin, Kollegin, Tochter. Du trägst so viele Rollen. Und dein Körper trägt sie mit.\nAuf meiner Liege musst du dir nichts verdienen. Du darfst einfach da sein. Ohne schlechtes Gewissen.\nDabei gibt es kein Richtig und kein Falsch. Ich zeige dir einen Weg, und du spürst, was sich für dich stimmig anfühlt.\nFunktionierst du nur noch und spürst dich kaum?\nKomm an. Lass los. Spür dich.\nWas du loslässt, macht Platz für das, was kommen will.\nKein Handy. Kein Gespräch. Kein Gedanke an morgen. Nur fünf Minuten Stille.\nIch begleite deinen Körper behutsam. Weil dein Nervensystem nur so versteht, dass es loslassen darf.\nBei mir darfst du ankommen. An einem Ort, an dem du einfach du sein darfst.\nEs geht nicht um Vorsätze. Es geht ums Heimkommen, zu dir, zu deinem Körper, zu deinem eigenen Rhythmus.\nDu musst nichts richtig machen. Du darfst einfach da sein.\nEin Abend, um das Jahr sanft zu verabschieden und das neue zu begrüßen.",
   };
 }
 let voice = null;
 async function loadVoice() {
   const saved = await h.kvGet("voice");
-  if (saved && saved.v2) voice = { ...defaultVoice(), ...saved };
+  if (saved && saved.v2) { voice = { ...defaultVoice(), ...saved }; if (!saved.v3) { voice.v3 = true; voice.abschluss = defaultVoice().abschluss; await h.kvPut("voice", voice); } }
   else { voice = defaultVoice(); await h.kvPut("voice", voice); } // Sevdas Stimm-Profil vom 12.12. als Standard
   return voice;
 }
@@ -259,10 +260,10 @@ const TOOLS = [
         : v.stil === "kurz" ? (pts[0] || "")
         : [pts[0], "Wie ist das gerade bei dir?"].filter(Boolean).join("\n\n");
       const tags = String(st.hashtags || "").split(/\s+/).filter(x => x.startsWith("#")).slice(0, 5).join(" ");
-      const text = [first, body, ctaFor(v), lines(voice && voice.abschluss)[0] || "", (st.keywords || "").trim(), tags].filter(Boolean).join("\n\n");
+      const text = [first, body, ctaFor(v), capEnd(), (st.keywords || "").trim(), tags].filter(Boolean).join("\n\n");
       return { text, checks: captionCheck(text), score: hookScore(first) };
     },
-    prompt: (v) => `Schreib mir eine Instagram-Caption zum Thema „${v.thema || "…"}“.\nInhalt: ${lines(v.punkte).join("; ") || "(überlass ich dir)"}\n${v.hook ? `Erste Zeile: „${v.hook}“\n` : "Die erste Zeile muss als Hook funktionieren (max. 125 Zeichen).\n"}Danach kurze Absätze, ein klarer Aufruf${kw(v) ? ` mit dem Keyword ${kw(v)}` : ""}, am Ende meine Keywords in GROSSBUCHSTABEN (${h.settings().keywords || "…"}) und höchstens 5 Hashtags (${h.settings().hashtags || "…"}).` },
+    prompt: (v) => `Schreib mir eine Instagram-Caption zum Thema „${v.thema || "…"}“.\nInhalt: ${lines(v.punkte).join("; ") || "(überlass ich dir)"}\n${v.hook ? `Erste Zeile: „${v.hook}“\n` : "Die erste Zeile muss als Hook funktionieren (max. 125 Zeichen).\n"}Danach kurze Absätze, ein klarer Aufruf${kw(v) ? ` mit dem Keyword ${kw(v)}` : ""}, danach genau diesen festen Abschluss (wörtlich, ohne Gruß mit Namen):\n${capEnd()}\nam Ende meine Keywords in GROSSBUCHSTABEN (${h.settings().keywords || "…"}) und höchstens 5 Hashtags (${h.settings().hashtags || "…"}).` },
   { id: "carousel", grp: "Content erstellen", icon: "▤", name: "Karussell", desc: "Slide für Slide, mit Swipe-Logik. Direkt ins Karussell-Studio.",
     fields: [{ k: "thema", label: "Thema", type: "theme" }, { k: "punkte", label: "Deine Punkte (einer pro Zeile, optional)", type: "area" },
       { k: "anzahl", label: "Anzahl Folien", type: "select", options: [["5", "5"], ["7", "7"], ["9", "9"]] }, { k: "keyword", label: "Keyword für den Aufruf", type: "text", ph: "optional" }],
@@ -419,7 +420,7 @@ const PROMPTS = [
 // ------------------------------------------------------------ Auftrag für Claude bauen
 function fullPrompt(task) {
   const st = h.settings();
-  return `${task}\n\n---\nSo klinge ich (bitte genau so schreiben):\n${voiceMd()}\n\nÜber meine Marke:\n${(st.brand || "").slice(0, 1800)}\n\nMein Wochenrhythmus: ${WEEK_IDEAS.map(x => x.label).join(", ")}.\nMeine Begleitungen: ${OFFERS.map(o => o.name).join(", ")}.\nKeywords am Caption-Ende: ${st.keywords || KEYWORDS_TEXT}\nHashtags (3 bis 5): ${st.hashtags || HASHTAGS_TEXT}\n\nWichtig: Schreib auf Deutsch, in meiner Stimme. Verwende NIE diese Wörter: ${lines(tabooList()).join(", ")}. Keine Gedankenstriche, keine KI-Floskeln.`;
+  return `${task}\n\n---\nSo klinge ich (bitte genau so schreiben):\n${voiceMd()}\n\nÜber meine Marke:\n${(st.brand || "").slice(0, 1800)}\n\nMein Wochenrhythmus: ${WEEK_IDEAS.map(x => x.label).join(", ")}.\nMeine Begleitungen: ${OFFERS.map(o => o.name).join(", ")}.\nJede Instagram-Caption endet (vor den Keywords) wörtlich mit diesem festen Abschluss, ohne Gruß mit Namen:\n${capEnd()}\nKeywords am Caption-Ende: ${st.keywords || KEYWORDS_TEXT}\nHashtags (3 bis 5): ${st.hashtags || HASHTAGS_TEXT}\n\nWichtig: Schreib auf Deutsch, in meiner Stimme. Verwende NIE diese Wörter: ${lines(tabooList()).join(", ")}. Keine Gedankenstriche, keine KI-Floskeln.`;
 }
 function copyText(t, msg = "Kopiert.") {
   // ohne await, damit Safari das Kopieren als Fingertipp erkennt
@@ -475,7 +476,7 @@ function themeBody(theme) {
   const b = lines(voice && voice.beispiel); return b.length ? [b[(bSeed) % b.length], b[(bSeed + 3) % b.length]] : ["Dein Körper ist dein Kompass.", "Du darfst einfach da sein."];
 }
 function fillFrame(tpl, theme, hook, own) {
-  const body = own ? [own, own] : themeBody(theme), sign = lines(voice && voice.abschluss)[0] || "Von Herzen, Sevda 💕";
+  const body = own ? [own, own] : themeBody(theme), sign = capEnd();
   const cta = CTA_BANK[(bSeed + tpl.length) % CTA_BANK.length];
   const tags = HASHTAGS_TEXT.split(/\s+/).slice(0, 5).join(" ");
   return tpl.replace(/\{H\}/g, hook).replace(/\{T\}/g, theme).replace(/\{B1\}/g, body[0] || "").replace(/\{B2\}/g, body[1] || body[0] || "").replace(/\{A\}/g, cta).replace(/\{S\}/g, sign) + `\n\n${KEYWORDS_TEXT}\n\n${tags}`;

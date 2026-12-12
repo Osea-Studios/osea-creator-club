@@ -1,8 +1,7 @@
 // Fertige Inhalte: ruhige Karussells (nach Sevdas Inspos, in Oséa-Sprache) und eine fertige Planung bis Ende Februar 2027.
 // Alles nur Vorlagen. Sevda fügt ihr Video oder Bild hinzu, prüft kurz und teilt selbst.
-import { KEYWORDS_TEXT, HASHTAGS_TEXT } from "./profil.js";
+import { KEYWORDS_TEXT, HASHTAGS_TEXT, CAPTION_END } from "./profil.js";
 
-const SIGN = "Von Herzen, Sevda 💕";
 // Folien kurz schreiben: erste = Titel, letzte = Abschluss (Titel | Pille), dazwischen Text. *kursiv* = betont.
 const S = (arr, ctaPill) => arr.map((t, i) => i === 0 ? { layout: "titel", title: t, body: "" }
   : i === arr.length - 1 ? { layout: "cta", title: t, body: ctaPill || "" } : { layout: "text", title: "", body: t });
@@ -29,7 +28,7 @@ export const CAROUSELS = [
       "wenn das essen kalt wird\nund jemand schlechte laune hat,\nist das *nicht deine aufgabe*.",
       "such dir einen moment.\nganz klein.\neine tasse. ein fenster. *drei atemzüge*.",
       "und dann geh zurück zu deinen menschen.\nein bisschen *mehr bei dir*.",
-      "frohe weihnachten.\nvon herzen, sevda"], "sevda schreibt dir · 1") },
+      "frohe weihnachten. *🤍*"], "sevda schreibt dir · 1") },
   { id: "r2-nein", name: "6 Dinge, zu denen dein Körper Nein sagen darf", theme: "still", goal: "Reichweite + Teilen",
     caption: ["Kein Vorsatz für das neue Jahr. Nur sechs kleine Neins.", "Dein Körper sagt sie oft schon lange. Vielleicht darfst du sie jetzt aussprechen."],
     cta: "Schick das einer Frau, die im neuen Jahr öfter Nein sagen will 🤍",
@@ -86,7 +85,7 @@ export const CAROUSELS = [
       { layout: "zitat", title: "", body: "deine behandlung wirkt jetzt noch nach und ich bin wirklich *tiefenentspannt* und noch ganz beseelt." },
       { layout: "zitat", title: "", body: "mir geht es bestens, ich schlafe super und die beine sind *federleicht*." },
       { layout: "zitat", title: "", body: "i didn't even know i needed *that release*." },
-      { layout: "cta", title: "danke für *euer vertrauen*.", body: "von herzen, sevda" }] },
+      { layout: "cta", title: "danke für *euer vertrauen*.", body: "sanft · begleitend · bewusst" }] },
   { id: "r2-zyklus", name: "Dein Zyklus und dein Körpergefühl", theme: "leise", goal: "Speichern + Nähe",
     caption: ["Du bist nicht jeden Tag gleich. Musst du auch nicht sein.", "Viele Frauen merken: Ihr Körper hat einen eigenen Rhythmus. Wenn du ihn kennst, kannst du freundlicher mit dir sein.", "Das ist keine Regel, nur eine Einladung zum Beobachten."],
     cta: "Speicher dir das und beobachte dich einen Monat lang 🤍",
@@ -360,7 +359,7 @@ const WEEKS = [
     v("Sevda schreibt dir · zum Valentinstag", "Nähe", "Ein Brief zum Valentinstag. An dich.", "sevda schreibt dir",
       "Stimme aus dem Off (Mikro), dazu ein ruhiger Clip: Kerze, Hände, Blumen. Lies den Text aus der Caption langsam vor.",
       ["Liebe du, heute geht es überall um Liebe für jemand anderen.", "Ich wünsche dir, dass ein kleiner Teil davon heute bei dir bleibt.", "Nicht als großes Gefühl. Als ein Moment, in dem du freundlich zu dir bist."],
-      "Alles Liebe für dich heute 🤍"),
+      "Ich denk heute an dich 🤍"),
   ],
   [ // Woche 10 · 15.2.
     t("Ein Nein zu anderen", "Reichweite", "Ein Nein zu anderen ist oft ein Ja zu deinem Körper.", "nein zu anderen. ja zu dir.",
@@ -400,7 +399,7 @@ const WEEKS = [
     c("r2-fruehling", "Fertig gestaltet im Look „Leise Gedanken“. Am besten mit einem Blumen- oder Fensterfoto auf Folie 1."),
     t("Was passiert, wenn du mir schreibst", "Einladung", "Du überlegst seit Wochen, ob du kommst? Das passiert, wenn du mir schreibst.", "was passiert, wenn du schreibst",
       ["Du schreibst mir. Ich antworte dir persönlich.", "Wir finden zusammen einen Termin, in Ruhe.", "Vorher bekommst du ein paar Fragen, damit ich dich ein bisschen kennenlerne. Mehr nicht."],
-      "Den ersten Schritt findest du über den Link in meinem Profil 🤍"),
+      "Hast du noch eine Frage, bevor du schreibst? Stell sie mir hier in den Kommentaren 🤍"),
     v("Erste warme Tage, Körper noch im Winter", "Reichweite", "Die ersten warmen Tage, und dein Körper fühlt sich noch wie Winter an.", "draußen frühling. drinnen winter.",
       "Ohne Sprechen. Clip: Sonne im Fenster, du im dicken Pulli mit Tee, streckst dich langsam. Nur der Text im Bild.",
       ["Draußen wird es hell, und du kommst noch nicht hinterher.", "Das ist kein Rückstand. Dein Körper braucht einfach etwas länger.", "Lass ihn nachkommen."],
@@ -415,13 +414,13 @@ const START = new Date(2026, 11, 14);
 const isoD = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 export const PLAN = WEEKS.flatMap((w, wi) => w.map((x, di) => { const d = new Date(START); d.setDate(START.getDate() + wi * 7 + di); return { ...x, date: isoD(d), week: wi }; }));
 
-const tags = () => HASHTAGS_TEXT.split(/\s+/).slice(0, 5).join(" ");
-export function readyCaption(lines, cta, hook) {
+export function readyCaption(lines, cta, hook, end = CAPTION_END, kw = KEYWORDS_TEXT, tg = "") {
   const parts = [hook, ...(lines || [])].filter(Boolean);
   const uniq = parts.filter((x, i) => parts.indexOf(x) === i);
-  return `${uniq.join("\n\n")}\n\n${cta || ""}\n\n${SIGN}\n\n${KEYWORDS_TEXT}\n\n${tags()}`.replace(/\n{3,}/g, "\n\n");
+  const tagLine = (tg || HASHTAGS_TEXT).split(/\s+/).filter(x => x.startsWith("#")).slice(0, 5).join(" ");
+  return [uniq.join("\n\n"), cta, end, kw, tagLine].map(x => String(x || "").trim()).filter(Boolean).join("\n\n");
 }
-export function carCaption(c) { return readyCaption(c.caption, c.cta, ""); }
+export function carCaption(c, end, kw, tg) { return readyCaption(c.caption, c.cta, "", end || CAPTION_END, kw || KEYWORDS_TEXT, tg); }
 export function planHow(p) {
   const out = [`Ziel: ${p.goal}`];
   if (p.hook) out.push(`Hook: ${p.hook}`);

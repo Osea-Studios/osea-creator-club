@@ -285,7 +285,7 @@ async function publishCarousel() {
   const sl = cc.slides || [], hook = (sl[0] && sl[0].title) || cc.name;
   const body = sl.slice(1).filter(x => x.layout !== "cta").map(x => [x.title, x.body].filter(Boolean).join(" ")).filter(Boolean).slice(0, 4);
   const st = h.settings();
-  const caption = [hook, ...body, "Speicher dir das für später 🤍", "Von Herzen, Sevda 💕", st.keywords || "", (st.hashtags || "").split(/\s+/).filter(x => x.startsWith("#")).slice(0, 5).join(" ")].filter(Boolean).join("\n\n");
+  const caption = [hook, ...body, "Speicher dir das für später 🤍", st.captionEnd || "", st.keywords || "", (st.hashtags || "").split(/\s+/).filter(x => x.startsWith("#")).slice(0, 5).join(" ")].filter(Boolean).join("\n\n");
   openPublish({ title: cc.name, caption, kind: "carousel", files: () => carFiles(cc) });
 }
 async function exportCarousel() {
@@ -411,7 +411,7 @@ async function loadReady(silent) {
     have = have.filter(c => !(c.id.startsWith("ready-") && !used.has("car:" + c.id)));
   }
   // Neue Fassung der Inhalte (Kundinnenstimmen, Namensgeschichte, Kakao ohne Termin): unbenutzte Einträge frisch einspielen
-  if (!(await h.kvGet("planV3"))) {
+  if (((await h.kvGet("planVer")) || 0) < 4) {
     list = list.filter(e => !(e.id.startsWith("rp2-") && !(e.media && e.media.length) && e.status !== "Gepostet"));
     const keep = new Set(list.map(e => e.ref).filter(Boolean));
     have = have.filter(c => !(c.id.startsWith("r2-") && !keep.has("car:" + c.id)));
@@ -427,9 +427,9 @@ async function loadReady(silent) {
     const id = "rp2-" + p.date; if (list.some(x => x.id === id)) continue;
     const c = p.car && CAROUSELS.find(x => x.id === p.car);
     list.push({ id, date: p.date, time: "18:00", title: p.title, kind: p.kind, status: c ? "Fertig" : "Idee", goal: p.goal, hook: p.hook || "", week: p.week,
-      how: planHow(p), note: c ? carCaption(c) : readyCaption(p.body, p.cta, p.hook), ref: c ? "car:" + c.id : "", media: [] }); addP++;
+      how: planHow(p), note: c ? carCaption(c, st.captionEnd, st.keywords, st.hashtags) : readyCaption(p.body, p.cta, p.hook, st.captionEnd || undefined, st.keywords || undefined, st.hashtags), ref: c ? "car:" + c.id : "", media: [] }); addP++;
   }
-  await h.kvPut("carousels", have); await savePlan(list); await h.kvPut("planV2", true); await h.kvPut("planV3", true);
+  await h.kvPut("carousels", have); await savePlan(list); await h.kvPut("planV2", true); await h.kvPut("planV3", true); await h.kvPut("planVer", 4);
   if (!silent) { const first = new Date(PLAN[0].date); month = new Date(first.getFullYear(), first.getMonth(), 1); }
   await drawMonth();
   const dups = list.filter(e => e.id.startsWith("rp2-") && dupOf(e, posted)).length;
@@ -445,7 +445,7 @@ const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0
 export async function openPlanner(prefill) {
   h.show("plan");
   if (!month) { const d = new Date(); month = new Date(d.getFullYear(), d.getMonth(), 1); }
-  if (!(await h.kvGet("planV3"))) await loadReady(true);
+  if (((await h.kvGet("planVer")) || 0) < 4) await loadReady(true);
   $("postedList").value = (await h.kvGet("posted")) || "";
   await drawMonth();
   if (prefill) editEntry(null, prefill); else $("planForm").classList.add("hidden");

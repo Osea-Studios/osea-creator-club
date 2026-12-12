@@ -1,6 +1,6 @@
 // Veröffentlichen: fertiges Reel oder Karussell an Instagram, TikTok oder LinkedIn geben.
 // Kostenloser Weg ohne Server: Caption je Plattform kopieren, Datei über das Teilen-Menü des iPads an die App geben.
-import { KEYWORDS_TEXT, HASHTAGS_TEXT } from "./profil.js";
+import { KEYWORDS_TEXT, HASHTAGS_TEXT, CAPTION_END } from "./profil.js";
 
 const esc = (t) => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const PLAT = {
@@ -27,7 +27,8 @@ function parts(caption) {
   const isSign = (p) => /^(von herzen|alles liebe)/i.test(p);
   const sign = paras.find(isSign) || "";
   const norm = (t) => t.toLowerCase().replace(/[^a-zäöüß ]/g, "").trim();
-  const body = paras.filter(p => !isTags(p) && !isKw(p) && !isSign(p));
+  const endN = new Set(String((settingsFn && settingsFn().captionEnd) || CAPTION_END).split(/\n\s*\n/).map(x => x.trim()));
+  const body = paras.filter(p => !isTags(p) && !isKw(p) && !isSign(p) && !endN.has(p));
   const hook = body[0] || "";
   return { hook, body: body.slice(1).filter(x => norm(firstSentence(x)) !== norm(hook)), sign };
 }

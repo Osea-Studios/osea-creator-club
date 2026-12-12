@@ -144,7 +144,7 @@ export function hookCards(topic, kind = "Gemischt", n = 6, taboo = "") {
 
 // Caption-Baukasten: Stil wählen, Extras an/aus, eigenes Keyword für den Aufruf
 export const CAPTION_STYLES = ["Frage an dich", "Kleine Geschichte", "Tipp-Liste", "Ruhig & kurz", "Einladung"];
-export function captionBuild({ style = "Frage an dich", topic, transcript, hook, keyword = "", withTags = true, withKeywords = true, keywords = "", hashtags = "", taboo = "", sign = "Von Herzen, Sevda 💕" }) {
+export function captionBuild({ style = "Frage an dich", topic, transcript, hook, keyword = "", withTags = true, withKeywords = true, keywords = "", hashtags = "", taboo = "", sign = "" }) {
   const theme = THEMES[topic] ? topic : matchTheme((topic || "") + " " + (transcript || ""));
   const sents = String(transcript || "").replace(/\s+/g, " ").split(/(?<=[.!?])\s+/).map(x => x.trim())
     .filter(x => x.split(" ").length >= 5 && x.split(" ").length <= 30 && !findTaboo(x, taboo).length);

@@ -211,7 +211,7 @@ export const FRAMES = [
   ["Persönlicher Moment", "{H}\n\nIch erinnere mich an die Zeit, in der ich selbst nur noch funktioniert habe.\n\n{B1}\n\nGenau deshalb gibt es Oséa.\n\n{A}\n\n{S}"],
   ["Frage an dich", "{H}\n\n{B1}\n\nWie ist das gerade bei dir? Schreib es mir gern in die Kommentare 🤍\n\n{S}"],
   ["Erlaubnis", "{H}\n\nDu darfst langsamer machen.\nDu darfst müde sein.\nDu darfst dich zuerst um dich kümmern.\n\n{B2}\n\n{A}\n\n{S}"],
-  ["Sanfte Einladung zum Termin", "{H}\n\n{B1}\n\nWenn du spürst, dass es Zeit für dich ist: Ich bin da. Termine findest du über den Link in meiner Bio.\n\n{S}"],
+  ["Sanfte Einladung zum Termin", "{H}\n\n{B1}\n\nWenn du spürst, dass es Zeit für dich ist: Ich bin da.\n\n{S}"],
   ["Free Guide", "{H}\n\n{B1}\n\nIch habe dir einen kleinen Guide geschrieben, der dich zu mehr Ruhe begleitet.\nKommentiere ANKOMMEN, und ich schicke ihn dir.\n\n{S}"],
 ];
 
@@ -220,7 +220,7 @@ export const CTA_BANK = [
   "Speicher dir das für einen Abend, an dem du es brauchst.",
   "Schick das einer Frau, die gerade viel trägt.",
   "Wie ist das bei dir? Schreib es mir gern 🤍",
-  "Wenn du spürst, dass es Zeit für dich ist: Termine findest du über den Link in meiner Bio.",
+  "Wenn du spürst, dass es Zeit für dich ist: Ich bin da.",
   "Folg mir für mehr ruhige Momente in deinem Feed.",
   "Probier es heute Abend aus und erzähl mir, wie es sich anfühlt.",
   "Schreib mir einfach eine Nachricht, wenn du Fragen hast.",

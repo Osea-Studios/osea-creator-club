@@ -46,7 +46,10 @@ Coach
 Nieder-Olm
 Raum`;
 
-export const KEYWORDS_TEXT = "MADEROTHERAPIE MAINZ · NERVENSYSTEM · LOSLASSEN · KÖRPERGEFÜHL · AUSZEIT FÜR FRAUEN";
+export const KEYWORDS_TEXT = "MADEROTHERAPIE MAINZ · ANKOMMEN · LOSLASSEN · NERVENSYSTEM · OSÉA WELT";
+export const OLD_KEYWORDS = "MADEROTHERAPIE MAINZ · NERVENSYSTEM · LOSLASSEN · KÖRPERGEFÜHL · AUSZEIT FÜR FRAUEN";
+// Sevdas fester Abschluss jeder Social-Caption (12.12.2026, wörtlich). In Social Media NIE „Von Herzen, Sevda“ (das nur in Mail/WhatsApp).
+export const CAPTION_END = "Mit den Werkzeugen der Maderotherapie gestalte ich meine eigene, auf dich abgestimmte Behandlung.\nDein Gewebe darf loslassen.\nDein Nervensystem darf runterfahren.\nUnd du darfst einfach du sein.\n\nAnkommen. Spüren. Loslassen.\n\nBei mir darfst du ankommen. An einem Ort, an dem du dich sicher fühlen darfst und einfach du sein darfst.\n\nDeinen ersten Schritt zu meiner Behandlung in Mainz findest du über den Link in meiner Bio.\n\nSanft · Begleitend · Bewusst\n📍 Mainz";
 export const HASHTAGS_TEXT = "#oseastudios #maderotherapiemainz #lymphmassagemainz #nervensystem #auszeitfürfrauen";
 
 // Themen mit passenden Hooks (aus dem Schmerzpunkt) und weichen Sätzen für die Caption
@@ -97,7 +100,7 @@ export const CTAS = [
   "Kommentiere ANKOMMEN und ich schicke dir meinen Free Guide.",
   "Speicher dir das für einen Abend, an dem du es brauchst.",
   "Schick das einer Frau, die gerade alles trägt.",
-  "Deinen Termin findest du über den Link in meiner Bio.",
+  "Schreib mir einfach, wenn du Fragen hast.",
   "Komm an. Lass los. Spür dich.",
 ];
 

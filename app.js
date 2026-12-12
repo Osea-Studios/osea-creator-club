@@ -3,7 +3,7 @@ import { W, H, remapWords, chunkWords, drawOverlay, drawEndCard, drawSafeZones, 
 import { renderReel, pickMime, loadMedia } from "./render.js";
 import { decodeLong } from "./audio-extract.js";
 import { hookIdeas, guessTopic, captionDraft, hookCards, HOOK_KINDS, captionBuild, CAPTION_STYLES } from "./hooks.js";
-import { PROFILE_TEXT, TABOO_TEXT, KEYWORDS_TEXT, HASHTAGS_TEXT, THEMES, findTaboo, matchTheme } from "./profil.js";
+import { PROFILE_TEXT, TABOO_TEXT, KEYWORDS_TEXT, OLD_KEYWORDS, CAPTION_END, HASHTAGS_TEXT, THEMES, findTaboo, matchTheme } from "./profil.js";
 import { initTextReel } from "./textreel.js";
 import { initStudio, openPlanner, carouselFromReel, newCarousel } from "./studio.js";
 import { initPublish, openPublish } from "./publish.js";
@@ -31,7 +31,7 @@ const norm = (t) => t.toLowerCase().replace(/[.,!?;:„“"'»«()\-–]/g, "");
 const DEFAULTS = {
   appName: "Oséa Creator Club", brand: "", textColor: "#EEEAE7", accentColor: "#E8B4B8", boxColor: "#350E13",
   hookBg: "#EEEAE7", hookText: "#350E13", font: "Montserrat", hookFont: "", look: "box", cutMode: "natuerlich",
-  whisperModel: "schnell", taboo: TABOO_TEXT, keywords: KEYWORDS_TEXT, hashtags: HASHTAGS_TEXT, apiKey: "", captionExamples: "", dictionary: "Oséa", giphyKey: "", handle: "",
+  whisperModel: "schnell", taboo: TABOO_TEXT, keywords: KEYWORDS_TEXT, captionEnd: CAPTION_END, hashtags: HASHTAGS_TEXT, apiKey: "", captionExamples: "", dictionary: "Oséa", giphyKey: "", handle: "",
 };
 const SYSTEM_FONTS = ["Montserrat", "Helvetica Neue", "Avenir Next", "Futura", "Gill Sans", "Georgia", "Didot", "Baskerville", "Arial", "Verdana", "Trebuchet MS", "Times New Roman", "Courier New"];
 const LOOKS = [
@@ -145,6 +145,10 @@ async function loadSettings() {
       if (/^weich werden$/i.test(w) || seen.has(w.toLowerCase())) continue; seen.add(w.toLowerCase()); out.push(w);
     }
     saved.taboo = out.join("\n"); await kvPut("settings", saved);
+  }
+  if (!saved.captionV1) { // 12.12.: fester Abschluss-Block, neue Keywords, kein Gruß mit Namen in Social Media
+    saved.captionV1 = true; if (!saved.captionEnd) saved.captionEnd = CAPTION_END;
+    if (!saved.keywords || saved.keywords.trim() === OLD_KEYWORDS) saved.keywords = KEYWORDS_TEXT; await kvPut("settings", saved);
   }
   if (!saved.nameV2) { saved.nameV2 = true; if (!saved.appName || /cutter/i.test(saved.appName)) saved.appName = "Oséa Creator Club"; await kvPut("settings", saved); }
   if (!saved.asrV2) { // genauere Spracherkennung als Standard
@@ -1356,7 +1360,7 @@ function fillCaptionBox() {
 function freeCaption() {
   const st = S.settings;
   const o = capOpts();
-  const text = captionBuild({ style: o.style, keyword: o.keyword, withTags: o.tags, withKeywords: o.kws, topic: topicNow(), transcript: transcriptText(), hook: S.project.hook.text, keywords: st.keywords, hashtags: st.hashtags, taboo: st.taboo });
+  const text = captionBuild({ style: o.style, keyword: o.keyword, withTags: o.tags, withKeywords: o.kws, topic: topicNow(), transcript: transcriptText(), hook: S.project.hook.text, keywords: st.keywords, hashtags: st.hashtags, taboo: st.taboo, sign: st.captionEnd || CAPTION_END });
   tabooCheck("caption", text);
   $("caption").value = text; S.project.caption = text; save(); toast("Vorschlag eingefügt. Pass ihn gern noch an.");
 }
@@ -1383,7 +1387,7 @@ async function kiCaption() {
       { type: "object", properties: { caption: { type: "string" }, hashtags: { type: "array", items: { type: "string" } } }, required: ["caption", "hashtags"], additionalProperties: false });
     const own = (S.settings.hashtags || "").split(/\s+/).filter(x => x.startsWith("#"));
     const tags = (own.length ? own : r.hashtags).slice(0, 5).join(" ");
-    const text = [r.caption.trim(), (S.settings.keywords || "").trim(), tags].filter(Boolean).join("\n\n");
+    const text = [r.caption.trim().replace(/\n+(von herzen|alles liebe)[^\n]*$/i, ""), (S.settings.captionEnd || CAPTION_END).trim(), (S.settings.keywords || "").trim(), tags].filter(Boolean).join("\n\n");
     tabooCheck("caption", text);
     $("caption").value = text; S.project.caption = text; save();
   } catch (e) { toast(e.message, 7000); }
@@ -1540,7 +1544,7 @@ async function cover() {
 }
 
 // ------------------------------------------------------------ Einstellungen
-const SKEYS = ["groqKey", "taboo", "keywords", "hashtags", "handle", "giphyKey", "dictionary", "appName", "brand", "textColor", "accentColor", "boxColor", "hookBg", "hookText", "font", "whisperModel", "captionExamples"];
+const SKEYS = ["groqKey", "taboo", "keywords", "captionEnd", "hashtags", "handle", "giphyKey", "dictionary", "appName", "brand", "textColor", "accentColor", "boxColor", "hookBg", "hookText", "font", "whisperModel", "captionExamples"];
 function openSettings() {
   fontOptions($("s_font"), S.settings.font);
   for (const k of SKEYS) if (k !== "font") $("s_" + k).value = S.settings[k] || "";
