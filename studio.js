@@ -1,3 +1,4 @@
+import { openPublish } from "./publish.js";
 // Teil 3: Karussell-Studio und Planer. Alles bleibt auf dem Gerät (IndexedDB über die Helfer aus app.js).
 const $ = (id) => document.getElementById(id);
 const CW = 1080, CH = 1350;
@@ -201,6 +202,14 @@ async function carFiles(cc) {
   }
   return files;
 }
+async function publishCarousel() {
+  await saveCar(); const cc = car;
+  const sl = cc.slides || [], hook = (sl[0] && sl[0].title) || cc.name;
+  const body = sl.slice(1).filter(x => x.layout !== "cta").map(x => [x.title, x.body].filter(Boolean).join(" ")).filter(Boolean).slice(0, 4);
+  const st = h.settings();
+  const caption = [hook, ...body, "Speicher dir das für später 🤍", "Von Herzen, Sevda 💕", st.keywords || "", (st.hashtags || "").split(/\s+/).filter(x => x.startsWith("#")).slice(0, 5).join(" ")].filter(Boolean).join("\n\n");
+  openPublish({ title: cc.name, caption, kind: "carousel", files: () => carFiles(cc) });
+}
 async function exportCarousel() {
   await saveCar();
   const files = await carFiles(car);
@@ -372,7 +381,7 @@ function bindPlanner() {
 export function initStudio(helpers) {
   h = helpers; bindCarousel(); bindPlanner();
   Object.assign(window.App, {
-    openCarousels, newCarousel: () => newCarousel(), slideOp, exportCarousel, aiCarouselClick,
+    openCarousels, newCarousel: () => newCarousel(), slideOp, exportCarousel, publishCarousel, aiCarouselClick,
     openPlanner: () => openPlanner(), fillWeek, shareToInstagram, saveEntry, delEntry, icsDownload, aiIdeas, newIdea: () => editEntry(null, { date: "" }),
     planCarousel: () => { saveCar(); openPlanner({ title: car.name, kind: "Karussell", ref: "car:" + car.id, status: "Fertig", date: iso(new Date()) }); },
   });

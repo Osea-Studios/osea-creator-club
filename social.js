@@ -1,7 +1,8 @@
 // Social-Media-Studio: Werkzeuge für Instagram in deiner Stimme.
 // Alles läuft kostenlos im Browser (Vorlagen + Prüfungen). Für jedes Werkzeug gibt es zusätzlich einen
 // fertigen Auftrag („Prompt“) für Claude zum Kopieren. Mit Claude-Schlüssel geht es auch direkt.
-import { THEMES, WEEK, CTAS, findTaboo, matchTheme, TABOO_TEXT } from "./profil.js";
+import { THEMES, WEEK, CTAS, findTaboo, matchTheme, TABOO_TEXT, KEYWORDS_TEXT, HASHTAGS_TEXT } from "./profil.js";
+import { BANK_THEMES, BANK_KINDS, WEEK_IDEAS, OFFERS, FRAMES, CTA_BANK, STORY_BANK } from "./bank.js";
 
 let h = null; // Helfer aus app.js
 const $ = (id) => document.getElementById(id);
@@ -416,7 +417,7 @@ const PROMPTS = [
 // ------------------------------------------------------------ Auftrag für Claude bauen
 function fullPrompt(task) {
   const st = h.settings();
-  return `${task}\n\n---\nSo klinge ich (bitte genau so schreiben):\n${voiceMd()}\n\nÜber meine Marke:\n${(st.brand || "").slice(0, 1800)}\n\nWichtig: Schreib auf Deutsch, in meiner Stimme. Verwende NIE diese Wörter: ${lines(tabooList()).join(", ")}. Keine Gedankenstriche, keine KI-Floskeln.`;
+  return `${task}\n\n---\nSo klinge ich (bitte genau so schreiben):\n${voiceMd()}\n\nÜber meine Marke:\n${(st.brand || "").slice(0, 1800)}\n\nMein Wochenrhythmus: ${WEEK_IDEAS.map(x => x.label).join(", ")}.\nMeine Begleitungen: ${OFFERS.map(o => o.name).join(", ")}.\nKeywords am Caption-Ende: ${st.keywords || KEYWORDS_TEXT}\nHashtags (3 bis 5): ${st.hashtags || HASHTAGS_TEXT}\n\nWichtig: Schreib auf Deutsch, in meiner Stimme. Verwende NIE diese Wörter: ${lines(tabooList()).join(", ")}. Keine Gedankenstriche, keine KI-Floskeln.`;
 }
 function copyText(t, msg = "Kopiert.") {
   // ohne await, damit Safari das Kopieren als Fingertipp erkennt
@@ -426,7 +427,7 @@ function copyText(t, msg = "Kopiert.") {
 }
 function openInClaude(prompt) {
   copyText(prompt, "Auftrag kopiert. Falls er in Claude nicht schon drinsteht: einfach einfügen.");
-  const url = prompt.length < 6000 ? "https://claude.ai/new?q=" + encodeURIComponent(prompt) : "https://claude.ai/new";
+  const url = prompt.length < 9000 ? "https://claude.ai/new?q=" + encodeURIComponent(prompt) : "https://claude.ai/new";
   window.open(url, "_blank");
 }
 
@@ -439,6 +440,7 @@ export async function openSocial(tool) {
   if (tool === "stimme") return renderVoice();
   if (tool === "prompts") return renderPrompts();
   if (tool === "guide") return renderGuide();
+  if (tool === "bank") return renderBank();
   openTool(tool);
 }
 function renderHome() {
@@ -458,9 +460,110 @@ function renderHome() {
       <div data-open="plan"><span>4</span><b>Plan</b><small>Die nächsten Wochen, direkt im Planer.</small></div>
     </section>
     ${groups.map(g => `<h3 class="soc-grp">${g}</h3><div class="tools">${TOOLS.filter(t => t.grp === g).map(t => `<button class="tool" data-open="${t.id}"><i>${t.icon}</i><b>${t.name}</b><small>${t.desc}</small></button>`).join("")}</div>`).join("")}
-    <h3 class="soc-grp">Bibliothek</h3><div class="tools"><button class="tool" data-open="prompts"><i>❡</i><b>Prompt-Bibliothek</b><small>15 erprobte Aufträge für Claude, mit deinen Angaben gefüllt.</small></button></div>`;
+    <h3 class="soc-grp">Bibliothek</h3><div class="tools"><button class="tool" data-open="bank"><i>✦</i><b>Inhalts-Bank</b><small>Über 150 Hooks, Ideen nach Wochentag, Captions, Stories und Aufrufe.</small></button><button class="tool" data-open="prompts"><i>❡</i><b>Prompt-Bibliothek</b><small>15 erprobte Aufträge für Claude, mit deinen Angaben gefüllt.</small></button></div>`;
   $("socBody").querySelectorAll("[data-open]").forEach(b => b.onclick = () => openSocial(b.dataset.open).then(() => h.markSide("social:" + b.dataset.open)));
 }
+// ------------------------------------------------------------ Inhalts-Bank
+const BTABS = [["heute", "Heute dran"], ["hooks", "Hooks"], ["ideen", "Ideen"], ["captions", "Captions"], ["begleit", "Begleitungen"], ["stories", "Stories"], ["aufrufe", "Aufrufe"], ["saetze", "Meine Sätze"], ["fav", "★ Gemerkt"]];
+let bTab = "heute", bTheme = "", bQuery = "", bItems = [], bUsed = new Set(), bFav = new Set(), bSeed = 0;
+const DAYS = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
+function themeBody(theme) {
+  const k = THEMES[theme] ? theme : matchTheme(theme || "");
+  if (k && THEMES[k]) return THEMES[k].body;
+  const b = lines(voice && voice.beispiel); return b.length ? [b[(bSeed) % b.length], b[(bSeed + 3) % b.length]] : ["Dein Körper ist dein Kompass.", "Du darfst einfach da sein."];
+}
+function fillFrame(tpl, theme, hook, own) {
+  const body = own ? [own, own] : themeBody(theme), sign = lines(voice && voice.abschluss)[0] || "Von Herzen, Sevda 💕";
+  const cta = CTA_BANK[(bSeed + tpl.length) % CTA_BANK.length];
+  const tags = HASHTAGS_TEXT.split(/\s+/).slice(0, 5).join(" ");
+  return tpl.replace(/\{H\}/g, hook).replace(/\{T\}/g, theme).replace(/\{B1\}/g, body[0] || "").replace(/\{B2\}/g, body[1] || body[0] || "").replace(/\{A\}/g, cta).replace(/\{S\}/g, sign) + `\n\n${KEYWORDS_TEXT}\n\n${tags}`;
+}
+function allHooks() {
+  const out = [];
+  for (const [t, hs] of Object.entries(BANK_THEMES)) for (const x of hs) out.push({ text: x, tag: t, kind: "hook" });
+  for (const [k, hs] of Object.entries(BANK_KINDS)) for (const x of hs) out.push({ text: x, tag: k, kind: "hook" });
+  return out;
+}
+function bankList() {
+  const q = bQuery.toLowerCase();
+  let list = [];
+  if (bTab === "heute") {
+    const d = new Date().getDay(), w = WEEK_IDEAS.find(x => x.day === d);
+    list = w.ideas.map(([t, how, hook]) => ({ text: hook, title: t, how, tag: w.label, kind: "idee", pk: w.kind }));
+  } else if (bTab === "hooks") list = allHooks().filter(x => !bTheme || x.tag === bTheme);
+  else if (bTab === "ideen") list = WEEK_IDEAS.flatMap(w => w.ideas.map(([t, how, hook]) => ({ text: hook, title: t, how, tag: w.label, kind: "idee", pk: w.kind })));
+  else if (bTab === "captions") {
+    const theme = bTheme || Object.keys(BANK_THEMES)[bSeed % Object.keys(BANK_THEMES).length];
+    const hs = BANK_THEMES[theme] || [theme];
+    list = FRAMES.map(([n, tpl], i) => { const hook = hs[(i + bSeed) % hs.length]; return { text: fillFrame(tpl, theme, hook), title: n, tag: theme, kind: "caption", hook }; });
+  } else if (bTab === "begleit") list = OFFERS.flatMap(o => [
+    ...o.hooks.map(x => ({ text: x, tag: o.name, kind: "hook" })),
+    { text: fillFrame(FRAMES[9][1], o.name, o.hooks[0], o.text), title: "Caption", tag: o.name, kind: "caption", hook: o.hooks[0] },
+    { text: o.story, tag: o.name, kind: "story" }]).filter(x => !bTheme || x.tag === bTheme);
+  else if (bTab === "stories") list = STORY_BANK.map(x => ({ text: x, tag: "Story", kind: "story" }));
+  else if (bTab === "aufrufe") list = CTA_BANK.map(x => ({ text: x, tag: "Aufruf", kind: "cta" }));
+  else if (bTab === "saetze") list = lines(voice && voice.beispiel).map(x => ({ text: x, tag: "Meine Stimme", kind: "satz" }));
+  else if (bTab === "fav") list = [...bFav].map(x => ({ text: x, tag: "Gemerkt", kind: x.length > 160 ? "caption" : "hook" }));
+  if (q) list = list.filter(x => (x.text + " " + (x.title || "") + " " + x.tag).toLowerCase().includes(q));
+  return list;
+}
+function bankFilters() {
+  if (bTab === "hooks") return ["", ...Object.keys(BANK_THEMES), ...Object.keys(BANK_KINDS)];
+  if (bTab === "captions") return ["", ...Object.keys(BANK_THEMES)];
+  if (bTab === "begleit") return ["", ...OFFERS.map(o => o.name)];
+  return null;
+}
+async function renderBank() {
+  window.scrollTo(0, 0);
+  bUsed = new Set((await h.kvGet("bankUsed")) || []); bFav = new Set((await h.kvGet("bankFav")) || []);
+  const d = new Date().getDay(), w = WEEK_IDEAS.find(x => x.day === d);
+  $("socBody").innerHTML = `
+    <section class="hero"><div class="eyebrow">Inhalts-Bank</div><h1>Alles für deine Posts. <em>In deiner Stimme.</em></h1>
+      <p class="sub">Hooks, Ideen, Captions und Stories, fertig zum Kopieren. Heute ist ${DAYS[d]}: <b>${esc(w.label.split(" · ")[1])}</b>.</p></section>
+    <div class="banktop"><input id="bQ" placeholder="Suchen, z. B. Beine, Kakao, Rauhnächte …" value="${esc(bQuery)}"></div>
+    <div class="row wrap btabs">${BTABS.map(([k, l]) => `<button class="chip${bTab === k ? " active" : ""}" data-bt="${k}">${l}</button>`).join("")}</div>
+    <div id="bFilt"></div><div id="bList" class="blist"></div>
+    <section class="card howto2"><div class="eyebrow">Noch mehr davon</div><p>Claude schreibt dir neue Varianten, mit deinem ganzen Stimm-Profil im Auftrag.</p>
+      <div class="row wrap"><button id="bMore">In Claude öffnen</button><button class="ghost" id="bMoreCopy">Auftrag kopieren</button></div></section>`;
+  $("bQ").oninput = (e) => { bQuery = e.target.value; drawBank(); };
+  $("socBody").querySelectorAll("[data-bt]").forEach(b => b.onclick = () => { bTab = b.dataset.bt; bTheme = ""; $("socBody").querySelectorAll("[data-bt]").forEach(x => x.classList.toggle("active", x === b)); drawBank(); });
+  const morePrompt = () => fullPrompt(({ hooks: `Schreib mir 20 neue Instagram-Hooks${bTheme ? ` zum Thema „${bTheme}“` : ""}. Direkt und berührend aus dem Schmerzpunkt meiner Wunschkundin, ohne Angst oder Alarm. Höchstens 10 Wörter. Keine Wiederholung dieser Hooks: ${allHooks().slice(0, 25).map(x => x.text).join(" | ")}`,
+    captions: `Schreib mir 3 Instagram-Captions${bTheme ? ` zum Thema „${bTheme}“` : ""}. Hook in der ersten Zeile, kurze ruhige Sätze mit Weißraum, ein sanfter Aufruf, Abschluss mit meiner Grußformel, danach meine Keywords und 3 bis 5 Hashtags.`,
+    ideen: `Gib mir 14 Content-Ideen für die nächsten zwei Wochen nach meinem Wochenrhythmus (${WEEK_IDEAS.map(x => x.label).join(", ")}). Pro Idee: Format, Hook, was man sieht, Aufruf.`,
+    begleit: `Schreib mir für ${bTheme || "jede meiner Begleitungen (" + OFFERS.map(o => o.name).join(", ") + ")"} je 3 Hooks, eine Caption und eine Story-Idee. Ohne Preise, ohne Druck, ohne das Wort Angebot.`,
+    stories: "Gib mir 10 Story-Ideen mit Umfrage-, Frage- oder Emoji-Sticker, die Nähe schaffen und zu meinen Reels führen." })[bTab] || `Gib mir Content-Ideen für heute (${w.label}) mit Hook, Ablauf und Caption.`);
+  $("bMore").onclick = () => openInClaude(morePrompt());
+  $("bMoreCopy").onclick = () => copyText(morePrompt(), "Auftrag kopiert.");
+  drawBank();
+}
+function drawBank() {
+  const f = bankFilters();
+  $("bFilt").innerHTML = f ? `<div class="row wrap chips-sm">${f.map(t => `<button class="chip${bTheme === t ? " active" : ""}" data-bf="${esc(t)}">${t ? esc(t) : "Alle"}</button>`).join("")}${bTab === "captions" ? `<button class="chip" id="bMix">↻ Neu mischen</button>` : ""}</div>` : "";
+  $("bFilt").querySelectorAll("[data-bf]").forEach(b => b.onclick = () => { bTheme = b.dataset.bf; drawBank(); });
+  if ($("bMix")) $("bMix").onclick = () => { bSeed++; drawBank(); };
+  bItems = bankList();
+  $("bList").innerHTML = bItems.length ? bItems.map((x, i) => `<div class="bitem ${x.kind}${bUsed.has(x.text) ? " used" : ""}">
+      <div class="bmeta"><span>${esc(x.tag)}</span>${x.title ? `<b>${esc(x.title)}</b>` : ""}${bUsed.has(x.text) ? `<em>schon benutzt</em>` : ""}</div>
+      ${x.how ? `<p class="bhow">${esc(x.how)}</p>` : ""}<div class="btext">${esc(x.text).replace(/\n/g, "<br>")}</div>
+      <div class="row wrap bacts"><button class="small" data-a="copy" data-i="${i}">Kopieren</button>
+        <button class="ghost small" data-a="fav" data-i="${i}">${bFav.has(x.text) ? "★ Gemerkt" : "☆ Merken"}</button>
+        <button class="ghost small" data-a="used" data-i="${i}">${bUsed.has(x.text) ? "↺ Wieder frei" : "✓ Benutzt"}</button>
+        ${x.kind === "hook" || x.kind === "idee" ? `<button class="ghost small" data-a="cap" data-i="${i}">Caption dazu →</button>` : ""}
+        <button class="ghost small" data-a="plan" data-i="${i}">In den Planer</button></div></div>`).join("") : `<p class="hint">Nichts gefunden.</p>`;
+  $("bList").querySelectorAll("[data-a]").forEach(b => b.onclick = () => bankAct(b.dataset.a, bItems[+b.dataset.i]));
+}
+async function bankAct(a, x) {
+  if (a === "copy") { copyText(x.text, "Kopiert."); return; }
+  if (a === "fav") { bFav.has(x.text) ? bFav.delete(x.text) : bFav.add(x.text); await h.kvPut("bankFav", [...bFav]); drawBank(); return; }
+  if (a === "used") { bUsed.has(x.text) ? bUsed.delete(x.text) : bUsed.add(x.text); await h.kvPut("bankUsed", [...bUsed]); drawBank(); return; }
+  if (a === "cap") { const th = BANK_THEMES[x.tag] ? x.tag : (matchTheme(x.text) || ""); state.caption = { ...(state.caption || {}), hook: x.text, thema: th }; await openSocial("caption"); h.markSide("social:caption"); return; }
+  if (a === "plan") {
+    const list = (await h.kvGet("plan")) || [];
+    list.push({ id: uid(), date: "", time: "18:00", title: (x.title || x.text).slice(0, 60), kind: x.pk || (x.kind === "story" ? "Story" : x.kind === "caption" ? "Post" : "Reel"), status: "Idee", note: x.text + (x.how ? "\n\n" + x.how : ""), ref: "" });
+    await h.kvPut("plan", list); h.toast("Im Ideen-Speicher des Planers abgelegt.");
+  }
+}
+
 // ------------------------------------------------------------ Tour (wie ein kurzes Video)
 const TOUR = [
   ["1stimme", "Einmal festlegen, wie du klingst.", "Dann schreibt alles wie du.", "social:stimme"],
@@ -510,13 +613,13 @@ const FLOW = [
   ["social:reel", "Skript schreiben", "Thema antippen, Vorschlag erstellen. Fertig.", "5 Minuten"],
   ["new", "Reel filmen und schneiden", "„Neues Reel“ antippen. Dann oben die Schritte 1 bis 8 durchgehen.", "10 bis 20 Minuten"],
   ["hook:sec-caption", "Caption fertig machen", "Stil wählen, kopieren. Hashtags sind dabei.", "2 Minuten"],
-  ["plan", "Planen und posten", "In den Planer legen, dann „An Instagram geben“.", "3 Minuten"],
+  ["export:sec-publish", "Veröffentlichen", "Schritt 8: Plattform wählen, teilen, Caption einsetzen. Instagram, TikTok oder LinkedIn.", "2 Minuten"],
 ];
 const AREAS = [
   ["Start, Meine Marke, Mein Planer", [["home", "Start", "Deine Reels und der schnelle Weg zu einem neuen Video."], ["brand", "Meine Marke", "Dein Markenprofil mit Tabuwörtern, Keywords und Hashtags. Alle Texte halten sich daran."], ["plan", "Mein Planer", "Dein Kalender. Hier landen Reels, Karussells und Pläne aus den Werkzeugen."]]],
   ["Das Fundament", [["social:stimme", "Marke & Stimme", "Wie du sprichst. Wird an jeden Text und jeden Auftrag für Claude angehängt."], ["social:profil", "Profil-Check", "Prüft Name und Bio und gibt dir einen Wert bis 100, mit Vorschlag für eine bessere Bio."], ["social:prompts", "Prompt-Bibliothek", "15 fertige Aufträge für Claude. Tippen, und Claude öffnet sich mit dem Auftrag."]]],
   ["Social-Media-Werkzeuge", [["studio", "Cutting Studio", "Dein Reel schneiden. Oben die Schritte 1 bis 8, von Import bis Veröffentlichen."], ["social:repurpose", "Content-Remixer", "Macht aus einem fertigen Reel ein Karussell und eine Story-Reihe."], ["carousel", "Karussell-Studio", "Folien gestalten und als Bilder speichern."], ["text", "Text-Reel-Studio", "Reels ohne Sprechen: nur Text auf einem Video oder Bild."], ["social:story", "Story-Ablauf", "6 bis 7 Stories mit Umfrage und Frage-Sticker."], ["social:angebot", "Deine Begleitung", "Deine Begleitung klar in Worte fassen, mit Post-Text und Highlight."]]],
-  ["Instagram-Helfer", [["social", "Alle Helfer", "Alle Werkzeuge auf einer Seite."], ["social:caption", "Caption, Hook-Check, Viral-Check", "Texte schreiben und prüfen, bevor du postest."], ["social:plan", "Content-Plan und Audit", "Plan für mehrere Wochen, und ein Blick, was bei dir gut lief."], ["social:comment", "Kommentare, Antworten, Nachrichten", "Texte für den Austausch, die nicht nach Bot klingen."], ["social:human", "KI-Sprache entschärfen", "Macht einen Text wieder menschlich."]]],
+  ["Instagram-Helfer", [["social:bank", "Inhalts-Bank", "Über 150 Hooks, Ideen für jeden Wochentag, fertige Captions und Stories. Tippen, kopieren, fertig."], ["social", "Alle Helfer", "Alle Werkzeuge auf einer Seite."], ["social:caption", "Caption, Hook-Check, Viral-Check", "Texte schreiben und prüfen, bevor du postest."], ["social:plan", "Content-Plan und Audit", "Plan für mehrere Wochen, und ein Blick, was bei dir gut lief."], ["social:comment", "Kommentare, Antworten, Nachrichten", "Texte für den Austausch, die nicht nach Bot klingen."], ["social:human", "KI-Sprache entschärfen", "Macht einen Text wieder menschlich."]]],
   ["Feinschliff im Reel", [["look:sec-look", "Untertitel, Bild, Licht, Geräusche, Cover …", "Die Details im Reel. Brauchst du nur, wenn du etwas genauer einstellen willst."]]],
 ];
 function renderGuide() {

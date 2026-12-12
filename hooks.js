@@ -158,5 +158,7 @@ export function captionBuild({ style = "Frage an dich", topic, transcript, hook,
   else body = [sents[0] || soft[0], "Wenn du spürst, dass es Zeit für dich ist: Ich begleite dich."].filter(Boolean).join("\n\n");
   const cta = keyword.trim() ? `Kommentiere ${keyword.trim().toUpperCase()} und ich schicke dir mehr dazu.` : pick(CTAS);
   const tags = withTags ? String(hashtags || "").split(/\s+/).filter(x => x.startsWith("#")).slice(0, 5).join(" ") : "";
-  return [first, body, cta, sign, withKeywords ? keywords.trim() : "", tags].filter(Boolean).join("\n\n");
+  const nz = (t) => String(t || "").toLowerCase().replace(/[^a-zäöüß ]/g, "").trim();
+  const bodyClean = String(body || "").split(/\n\s*\n/).filter(x => nz(x) !== nz(first)).join("\n\n");
+  return [first, bodyClean, cta, sign, withKeywords ? keywords.trim() : "", tags].filter(Boolean).join("\n\n");
 }

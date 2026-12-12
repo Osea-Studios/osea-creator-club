@@ -67,7 +67,7 @@
         <button data-go="extras:sec-broll"><span>05</span>Effekte</button>
         <button data-go="extras:sec-musik"><span>06</span>Ton</button>
         <button data-go="export:sec-render"><span>07</span>Rendern</button>
-        <button data-go="hook:sec-caption"><span>08</span>Veröffentlichen</button>
+        <button data-go="export:sec-publish"><span>08</span>Veröffentlichen</button>
       </div>
       <button data-go="social:repurpose"><i>⟲</i>Content-Remixer</button>
       <button data-go="carousel"><i>▤</i>Karussell-Studio</button>
@@ -79,6 +79,7 @@
   <div class="grp" data-grp="insta">
     <button class="gh" type="button"><span class="gt">Instagram-Helfer</span><span class="car">⌄</span></button>
     <div class="gi">
+      <button data-go="social:bank"><i>❖</i>Inhalts-Bank</button>
       <button data-go="social"><i>✦</i>Alle Helfer</button>
       <button data-go="social:reel"><i>▶</i>Reel-Skript</button>
       <button data-go="social:caption"><i>✎</i>Caption</button>
@@ -102,6 +103,7 @@
       <button data-go="look:sec-licht"><i>☀</i>Licht &amp; Farbe</button>
       <button data-go="extras:sec-sfx"><i>◉</i>Geräusche</button>
       <button data-go="extras:sec-sticker"><i>★</i>Sticker &amp; GIFs</button>
+      <button data-go="hook:sec-caption"><i>✎</i>Caption</button>
       <button data-go="hook:sec-end"><i>▭</i>Endtafel</button>
       <button data-go="export:sec-cover"><i>▧</i>Cover</button>
       <button data-go="export:sec-tests"><i>⚖</i>Test-Reels</button>
@@ -181,7 +183,7 @@
         <button data-go="extras:sec-broll"><span>5</span>Effekte</button>
         <button data-go="extras:sec-musik"><span>6</span>Ton</button>
         <button data-go="export:sec-render"><span>7</span>Rendern</button>
-        <button data-go="hook:sec-caption"><span>8</span>Veröffentlichen</button>
+        <button data-go="export:sec-publish"><span>8</span>Veröffentlichen</button>
       </nav>
   <div class="editor">
     <div class="left">
@@ -411,6 +413,11 @@
           <div id="coverBox" class="hidden"><img id="coverImg" class="cover"><a class="btn ghost" id="dlCover">⬇ Cover herunterladen</a></div>
         </div>
 
+        <h3 id="sec-publish">Veröffentlichen <small>Instagram, TikTok, LinkedIn</small></h3>
+        <p class="sub">Dein Reel geht über das Teilen-Menü direkt in die App. Die Caption passe ich für jede Plattform an und kopiere sie mit.</p>
+        <div class="platrow"><span>Instagram</span><span>TikTok</span><span>LinkedIn</span></div>
+        <div class="row wrap"><button class="primary big" onclick="App.publishReel()">📲 Veröffentlichen</button><button class="ghost" onclick="App.planThisReel()">In den Planer</button></div>
+
         <h3 id="sec-tests">Test-Reels <small>Ein Reel, bis zu fünf Hooks</small></h3>
         <p class="hint">Gleicher Inhalt, aber anderer Hook oder Look. Poste sie als Test-Reels in Instagram und schau, welche am besten läuft.</p>
         <div id="varList" class="itemlist"></div>
@@ -575,7 +582,7 @@
           <label class="check"><input type="checkbox" id="carNumbers"> Seitenzahlen (1/7)</label>
         </div>
         <div class="row">
-          <button class="primary" onclick="App.exportCarousel()">Alle Folien sichern</button>
+          <button class="primary" onclick="App.publishCarousel()">📲 Veröffentlichen</button><button class="ghost" onclick="App.exportCarousel()">Alle Folien sichern</button>
           <button class="ghost" onclick="App.planCarousel()">In Planer eintragen</button>
           <button class="ghost" onclick="App.openCarousels()">Zur Übersicht</button>
         </div>

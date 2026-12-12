@@ -6,6 +6,7 @@ import { hookIdeas, guessTopic, captionDraft, hookCards, HOOK_KINDS, captionBuil
 import { PROFILE_TEXT, TABOO_TEXT, KEYWORDS_TEXT, HASHTAGS_TEXT, THEMES, findTaboo, matchTheme } from "./profil.js";
 import { initTextReel } from "./textreel.js";
 import { initStudio, openPlanner, carouselFromReel, newCarousel } from "./studio.js";
+import { initPublish, openPublish } from "./publish.js";
 import { initSocial, openSocial, chatClaude, openTour, voiceText } from "./social.js";
 import { FILTERS, filterCss, tintColor, analyzeLight, drawItems, syncItemVideos, drawBadge, drawFiltered, activeItems, isVideoKind,
          SFX, MUSIC, makeSfx, makeMusic, wavBlob, speakingAt } from "./media.js";
@@ -1522,6 +1523,14 @@ async function shareReel() {
     else $("dlReel").click();
   } catch (e) { if (e.name !== "AbortError") toast("Teilen hat nicht geklappt. Nimm „Herunterladen“."); }
 }
+async function publishReel() {
+  await saveNow();
+  openPublish({ title: S.project.name, caption: S.project.caption || "", kind: "reel", files: async () => {
+    const blob = await getBlob(S.project.id + ":reel");
+    if (!blob) throw new Error("Erstell zuerst dein Reel (Schritt 7 · Rendern). Dann kannst du es hier teilen.");
+    return [new File([blob], `${S.project.name}.${blob.type.includes("webm") ? "webm" : "mp4"}`, { type: blob.type })];
+  } });
+}
 async function cover() {
   const v = $("resultVideo"); const c = document.createElement("canvas"); c.width = W; c.height = H;
   c.getContext("2d").drawImage(v, 0, 0, W, H);
@@ -1705,7 +1714,7 @@ async function askText(prompt) { return (await ask(prompt, { type: "object", pro
 
 // ------------------------------------------------------------ Los geht's
 async function _debugWords(id, words) { const p = await getProject(id); p.words = words; p.status = "bereit"; await putProject(p); openProject(id); }
-window.App = { makeBackup, saveBackup, loadBackup, chat, openSocial, openTour, freeHooks, freeCaption, _stats: () => ({ swaps: S.swaps || 0, jumps: S.jumps || 0, segs: S.segments.length }), planThisReel: async () => { await saveNow(); pauseAll(); openPlanner({ title: S.project.name, kind: "Reel", ref: S.project.id, status: S.project.rendered ? "Fertig" : "In Arbeit", note: S.project.caption || "" }); },
+window.App = { publishReel, makeBackup, saveBackup, loadBackup, chat, openSocial, openTour, freeHooks, freeCaption, _stats: () => ({ swaps: S.swaps || 0, jumps: S.jumps || 0, segs: S.segments.length }), planThisReel: async () => { await saveNow(); pauseAll(); openPlanner({ title: S.project.name, kind: "Reel", ref: S.project.id, status: S.project.rendered ? "Fertig" : "In Arbeit", note: S.project.caption || "" }); },
   reelToCarousel: async () => { try { pauseAll(); await carouselFromReel(S.project.name, transcriptText()); } catch (e) { toast(e.message, 7000); } }, addVariant, variantsFromIdeas, renderVariants, autoLight, copyStyleFrom, whooshCuts, addTextSticker, gifSearch, saveCover, newVersion, nextPart, dictNow, setBoard, retry, _debugWords, home, openSettings, closeSettings, saveSettings, retranscribe, goSide, saveMood, togglePlay, resetCuts, kiHooks, kiCaption, copyCaption, render, cover, rename, shareReel };
 (async function init() {
   try { await loadSettings(); } catch (e) { toast("Der Speicher im Browser ist nicht verfügbar (privates Surfen?)."); return; }
@@ -1731,6 +1740,7 @@ window.App = { makeBackup, saveBackup, loadBackup, chat, openSocial, openTour, f
     musicOptions: async (sel, val) => { const songs = (await libList()).filter(x => x.kind === "audio");
       sel.innerHTML = `<option value="">Keine Musik</option>` + MUSIC.map(x => `<option value="built:${x.id}">${x.name}</option>`).join("") + songs.map(x => `<option value="lib:${x.id}">${esc(x.name)}</option>`).join("");
       sel.value = val || ""; } });
+  initPublish({ toast, settings: () => S.settings });
   initSocial({ kvGet, kvPut, settings: () => S.settings, toast, show, pause: pauseAll, markSide, getProject, goSide: (g) => goSide(g), listProjects: async () => (await allProjects()).sort((a, b) => b.created - a.created),
     newCarousel: (sl, n) => { pauseAll(); return newCarousel(sl, n); }, openPlanner: () => openPlanner(), askText });
   $("s_fontFile").onchange = (e) => e.target.files[0] && addFont(e.target.files[0]);
