@@ -454,7 +454,7 @@ function renderHome() {
 // ------------------------------------------------------------ Tour (wie ein kurzes Video)
 const TOUR = [
   ["1stimme", "Einmal festlegen, wie du klingst.", "Dann schreibt alles wie du.", "social:stimme"],
-  ["2viral", "Idee eintippen, Häkchen setzen.", "Ab 70 lohnt sich das Filmen.", "social:viral"],
+  ["2viral", "Idee eintippen, Häkchen setzen.", "Ab 75 lohnt sich das Filmen.", "social:viral"],
   ["3skript", "Thema antippen, „Vorschlag erstellen“.", "Dein Skript steht.", "social:reel"],
   ["4schnitt", "Video rein.", "Durchgestrichene Wörter fliegen raus.", "new"],
   ["5hook", "Einen Hook antippen.", "Er steht sofort im Video.", "hook:sec-hook"],
