@@ -410,6 +410,12 @@ async function loadReady(silent) {
     const used = new Set(list.map(e => e.ref).filter(Boolean));
     have = have.filter(c => !(c.id.startsWith("ready-") && !used.has("car:" + c.id)));
   }
+  // Neue Fassung der Inhalte (Kundinnenstimmen, Namensgeschichte, Kakao ohne Termin): unbenutzte Einträge frisch einspielen
+  if (!(await h.kvGet("planV3"))) {
+    list = list.filter(e => !(e.id.startsWith("rp2-") && !(e.media && e.media.length) && e.status !== "Gepostet"));
+    const keep = new Set(list.map(e => e.ref).filter(Boolean));
+    have = have.filter(c => !(c.id.startsWith("r2-") && !keep.has("car:" + c.id)));
+  }
   for (const c of CAROUSELS) {
     if (have.some(x => x.id === c.id)) continue;
     const tt = THEMES.find(x => x.id === c.theme) || THEMES[0];
@@ -423,7 +429,7 @@ async function loadReady(silent) {
     list.push({ id, date: p.date, time: "18:00", title: p.title, kind: p.kind, status: c ? "Fertig" : "Idee", goal: p.goal, hook: p.hook || "", week: p.week,
       how: planHow(p), note: c ? carCaption(c) : readyCaption(p.body, p.cta, p.hook), ref: c ? "car:" + c.id : "", media: [] }); addP++;
   }
-  await h.kvPut("carousels", have); await savePlan(list); await h.kvPut("planV2", true);
+  await h.kvPut("carousels", have); await savePlan(list); await h.kvPut("planV2", true); await h.kvPut("planV3", true);
   if (!silent) { const first = new Date(PLAN[0].date); month = new Date(first.getFullYear(), first.getMonth(), 1); }
   await drawMonth();
   const dups = list.filter(e => e.id.startsWith("rp2-") && dupOf(e, posted)).length;
@@ -439,7 +445,7 @@ const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0
 export async function openPlanner(prefill) {
   h.show("plan");
   if (!month) { const d = new Date(); month = new Date(d.getFullYear(), d.getMonth(), 1); }
-  if (!(await h.kvGet("planV2"))) await loadReady(true);
+  if (!(await h.kvGet("planV3"))) await loadReady(true);
   $("postedList").value = (await h.kvGet("posted")) || "";
   await drawMonth();
   if (prefill) editEntry(null, prefill); else $("planForm").classList.add("hidden");
