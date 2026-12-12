@@ -1,4 +1,5 @@
 import { openPublish } from "./publish.js";
+import { CAROUSELS, PLAN, PLAN_WEEKS, readyCaption, carCaption, planHow, similar } from "./ready.js";
 // Teil 3: Karussell-Studio und Planer. Alles bleibt auf dem Gerät (IndexedDB über die Helfer aus app.js).
 const $ = (id) => document.getElementById(id);
 const CW = 1080, CH = 1350;
@@ -16,7 +17,10 @@ const THEMES = [
   { id: "hell", name: "Hell", bg: "#f5f1ec", fg: "#350e13", accent: "#b5838d" },
   { id: "weiss", name: "Weiß", bg: "#ffffff", fg: "#350e13", accent: "#350e13" },
   { id: "rose", name: "Rosé", bg: "#f1e4e2", fg: "#350e13", accent: "#350e13" },
+  { id: "still", name: "Stille Körnung", bg: "#2a2625", fg: "#f4f1ec", accent: "#d9d1ca", style: "still", font: "Cormorant Garamond" },
+  { id: "leise", name: "Leise Gedanken", bg: "#e8e5e0", fg: "#6e6560", accent: "#350e13", style: "leise", font: "Cormorant Garamond" },
 ];
+export const CAR_THEMES = THEMES;
 
 // ------------------------------------------------------------ Zeichnen
 function rr(ctx, x, y, w, hh, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + hh, r); ctx.arcTo(x + w, y + hh, x, y + hh, r); ctx.arcTo(x, y + hh, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
@@ -43,7 +47,75 @@ async function slideImage(key) {
   const im = new Image(); im.src = URL.createObjectURL(blob); try { await im.decode(); } catch { return null; }
   imgCache.set(key, im); return im;
 }
+
+// Ruhige Looks (Stille Körnung / Leise Gedanken): kleine Serifenschrift, Kleinbuchstaben, *kursiv* betont, Körnung
+function richWrap(ctx, text, maxW, size, font, weight) {
+  const out = [];
+  for (const para of String(text || "").split("\n")) {
+    const toks = []; let it = false;
+    for (const part of para.split(/(\*)/)) { if (part === "*") { it = !it; continue; } for (const w of part.split(/\s+/).filter(Boolean)) toks.push({ w, it }); }
+    let line = [], lw = 0;
+    const meas = (t) => { ctx.font = `${t.it ? "italic " : ""}${weight} ${size}px "${font}", Georgia, serif`; return ctx.measureText(t.w).width; };
+    const sp = (() => { ctx.font = `${weight} ${size}px "${font}", Georgia, serif`; return ctx.measureText(" ").width; })();
+    for (const t of toks) { const w = meas(t); if (line.length && lw + sp + w > maxW) { out.push({ toks: line, w: lw }); line = []; lw = 0; } t.mw = w; lw += (line.length ? sp : 0) + w; line.push(t); }
+    out.push({ toks: line, w: lw, sp });
+    out.forEach(l => l.sp = sp);
+  }
+  return out;
+}
+function richFit(ctx, text, maxW, maxH, size, min, font, weight, lh) {
+  let s = size, ls;
+  for (; s >= min; s -= 2) { ls = richWrap(ctx, text, maxW, s, font, weight); if (ls.length * s * lh <= maxH) break; }
+  return { ls, size: Math.max(s, min), lh: Math.max(s, min) * lh };
+}
+function richDraw(ctx, r, y, color, font, weight) {
+  ctx.fillStyle = color; ctx.textAlign = "left";
+  for (const l of r.ls) {
+    y += r.lh; let x = (CW - l.w) / 2;
+    for (const t of l.toks) { ctx.font = `${t.it ? "italic " : ""}${weight} ${r.size}px "${font}", Georgia, serif`; ctx.fillText(t.w, x, y - r.lh * 0.25); x += t.mw + l.sp; }
+  }
+  return y;
+}
+function grain(ctx, amount, gray) {
+  const im = ctx.getImageData(0, 0, CW, CH), d = im.data;
+  for (let i = 0; i < d.length; i += 4) {
+    let r = d[i], g = d[i + 1], b = d[i + 2];
+    if (gray) { const l = 0.3 * r + 0.59 * g + 0.11 * b; r = g = b = l; }
+    const n = (Math.random() - 0.5) * amount; d[i] = r + n; d[i + 1] = g + n; d[i + 2] = b + n;
+  }
+  ctx.putImageData(im, 0, 0);
+}
+async function drawCalm(ctx, c, i) {
+  const s = c.slides[i], th = c.theme, font = th.font || "Cormorant Garamond", n = c.slides.length, still = th.style === "still";
+  const low = (t) => c.lower === false ? String(t || "") : String(t || "").toLowerCase();
+  ctx.fillStyle = th.bg; ctx.fillRect(0, 0, CW, CH);
+  if (still) {
+    const key = s.img || (c.slides.find(x => x.img) || {}).img, im = await slideImage(key);
+    if (im) { const k = Math.max(CW / im.naturalWidth, CH / im.naturalHeight), w = im.naturalWidth * k, hh = im.naturalHeight * k; ctx.drawImage(im, (CW - w) / 2, (CH - hh) / 2, w, hh); ctx.fillStyle = "rgba(0,0,0,0.38)"; ctx.fillRect(0, 0, CW, CH); }
+    else { const g = ctx.createRadialGradient(CW * 0.45, CH * 0.4, 80, CW / 2, CH / 2, CH * 0.75); g.addColorStop(0, "#77706b"); g.addColorStop(1, th.bg); ctx.fillStyle = g; ctx.fillRect(0, 0, CW, CH); }
+    grain(ctx, 46, true);
+  } else grain(ctx, 14, false);
+  const P = 120, maxW = CW - P * 2;
+  let main = [s.title, s.body].filter(Boolean).join("\n"), size = still ? 50 : 78, weight = 500;
+  if (s.layout === "titel") size = still ? 70 : 86;
+  if (s.layout === "cta") main = s.title || "";
+  if (s.layout === "zitat" && !still) main = `«${(s.body || s.title || "").replace(/^«|»$/g, "")}»`;
+  const r = richFit(ctx, low(main), maxW, CH * 0.5, size, still ? 34 : 44, font, weight, 1.22);
+  let y = CH * (still ? 0.42 : 0.4) - r.ls.length * r.lh / 2;
+  if (still && s.layout === "titel") { y = CH * 0.33 - r.ls.length * r.lh / 2; }
+  y = richDraw(ctx, r, y, th.fg, font, weight);
+  if (s.layout === "cta" && s.body) {
+    ctx.font = `600 30px Montserrat, Arial`; const t = String(s.body).replace(/\*/g, ""), w = Math.min(maxW, ctx.measureText(t).width + 70);
+    ctx.strokeStyle = th.fg; ctx.lineWidth = 2; rr(ctx, CW / 2 - w / 2, y + 50, w, 70, 35); ctx.stroke();
+    ctx.fillStyle = th.fg; ctx.textAlign = "center"; ctx.fillText(t, CW / 2, y + 96, maxW - 40); ctx.textAlign = "left";
+  }
+  ctx.globalAlpha = 0.8; ctx.fillStyle = th.fg; ctx.textAlign = "center";
+  ctx.font = `italic 500 36px "${font}", Georgia, serif`; ctx.fillText(c.brand || "oséa.", CW / 2, CH - 90);
+  if (c.numbers !== false && n > 1) { ctx.font = `500 26px Montserrat, Arial`; ctx.textAlign = "right"; ctx.fillText(`${i + 1}/${n}`, CW - 70, 90); }
+  ctx.textAlign = "left"; ctx.globalAlpha = 1;
+}
 export async function drawSlide(ctx, c, i) {
+  if (c.theme && (c.theme.style === "still" || c.theme.style === "leise")) return drawCalm(ctx, c, i);
   const s = c.slides[i], th = c.theme, font = th.font || "Montserrat", n = c.slides.length;
   const P = 96; let y = P + 40;
   ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
@@ -126,10 +198,10 @@ export async function openCarousels() {
     box.appendChild(d);
   }
 }
-export async function newCarousel(fromSlides, name) {
-  const st = h.settings();
+export async function newCarousel(fromSlides, name, themeId) {
+  const st = h.settings(), tt = THEMES.find(x => x.id === themeId);
   car = { id: uid(), name: name || "Karussell", created: Date.now(), handle: st.handle || "", numbers: true,
-          theme: { ...THEMES[0], font: st.font || "Montserrat" },
+          theme: tt ? { ...tt, font: tt.font || st.font || "Montserrat" } : { ...THEMES[0], font: st.font || "Montserrat" },
           slides: fromSlides || [{ layout: "titel", title: "Dein Titel", body: "" }, { layout: "text", title: "Punkt 1", body: "" }, { layout: "cta", title: "Speicher dir das!", body: "Und folge mir für mehr." }] };
   await saveCar(); openCar(car.id);
 }
@@ -139,7 +211,7 @@ async function openCar(id) {
   $("carName").value = car.name; $("carHandle").value = car.handle || ""; $("carNumbers").checked = car.numbers !== false;
   const fs = $("carFont"); fs.innerHTML = h.fonts().map(f => `<option>${esc(f)}</option>`).join(""); fs.value = car.theme.font || "Montserrat";
   $("carThemes").innerHTML = "";
-  for (const t of THEMES) { const b = document.createElement("button"); b.className = "chip"; b.textContent = t.name; b.onclick = () => { Object.assign(car.theme, { bg: t.bg, fg: t.fg, accent: t.accent }); fillThemeColors(); redraw(); saveSoon(); }; $("carThemes").appendChild(b); }
+  for (const t of THEMES) { const b = document.createElement("button"); b.className = "chip"; b.textContent = t.name; b.onclick = () => { Object.assign(car.theme, { bg: t.bg, fg: t.fg, accent: t.accent, style: t.style || "" }); if (t.font) { car.theme.font = t.font; $("carFont").value = t.font; } fillThemeColors(); redraw(); saveSoon(); }; $("carThemes").appendChild(b); }
   fillThemeColors(); showSlide();
 }
 function fillThemeColors() { $("carBg").value = car.theme.bg; $("carFg").value = car.theme.fg; $("carAccent").value = car.theme.accent; }
@@ -245,30 +317,99 @@ export async function carouselFromReel(name, transcript) {
 }
 
 // ------------------------------------------------------------ Planer
-let shareFiles = null;
-async function prepareShare(ref) {
-  shareFiles = null; const b = $("peShare");
-  if (!ref) { b.classList.add("hidden"); return; }
+let shareFiles = null, shareTok = 0;
+async function prepareShare(ref, media) {
+  shareFiles = null; const b = $("peShare"), tok = ++shareTok;
   b.classList.remove("hidden"); b.disabled = true; b.textContent = "Wird vorbereitet …";
+  let files = null;
   try {
-    if (ref.startsWith("car:")) { const cc = (await cars()).find(x => x.id === ref.slice(4)); if (cc) shareFiles = await carFiles(cc); }
-    else {
+    if (media && media.length) {
+      files = [];
+      for (const m of media) { const blob = await h.getBlob(m.key); if (blob) files.push(new File([blob], m.name || "beitrag", { type: blob.type || m.type })); }
+      if (!files.length) files = null;
+    } else if (ref && ref.startsWith("car:")) { const cc = (await cars()).find(x => x.id === ref.slice(4)); if (cc) files = await carFiles(cc); }
+    else if (ref && !ref.startsWith("tr:")) {
       const blob = await h.getBlob(ref + ":reel");
-      if (blob) shareFiles = [new File([blob], "reel." + (blob.type.includes("webm") ? "webm" : "mp4"), { type: blob.type })];
+      if (blob) files = [new File([blob], "reel." + (blob.type.includes("webm") ? "webm" : "mp4"), { type: blob.type })];
     }
   } catch {}
-  b.disabled = !shareFiles; b.textContent = shareFiles ? "📲 An Instagram geben" : "Reel zuerst erstellen (5 · Fertig)";
+  if (tok !== shareTok) return;
+  shareFiles = files;
+  b.disabled = !shareFiles; b.textContent = shareFiles ? "📲 Veröffentlichen" : ref && !ref.startsWith("car:") ? "Reel zuerst fertig machen (Schritt 7)" : "Erst Video oder Bild hinzufügen";
 }
 async function shareToInstagram() {
   if (!shareFiles) return;
-  const cap = $("peNote").value || "";
-  if (cap && navigator.clipboard) navigator.clipboard.writeText(cap).catch(() => {});
-  try {
-    if (navigator.canShare && navigator.canShare({ files: shareFiles })) await navigator.share({ files: shareFiles });
-    else { h.toast("Teilen geht in diesem Browser nicht. Nimm Safari auf dem iPad."); return; }
-    $("planHow").classList.remove("hidden");
-    h.toast(cap ? "Caption ist kopiert. In Instagram einfach einfügen." : "Geteilt.", 6000);
-  } catch (e) { if (e.name !== "AbortError") h.toast("Teilen hat nicht geklappt."); }
+  const f = shareFiles, isCar = $("peKind").value === "Karussell" || f.length > 1 || (f[0] && f[0].type.startsWith("image"));
+  openPublish({ title: $("peTitle").value || "Dein Beitrag", caption: $("peNote").value || "", kind: isCar ? "carousel" : "reel", files: async () => f });
+}
+// Eigenes Material (Video/Bild) direkt am Planer-Eintrag
+let curMedia = [];
+function drawMedia() {
+  const box = $("peMedia"); box.innerHTML = "";
+  curMedia.forEach((m, k) => {
+    const d = document.createElement("div"); d.className = "pem";
+    d.innerHTML = `<span>${m.type.startsWith("video") ? "🎬" : "🖼"} </span><b></b><small>${(m.size / 1048576).toFixed(1).replace(".", ",")} MB</small><button class="ghost small">✕</button>`;
+    d.querySelector("b").textContent = m.name;
+    d.querySelector("button").onclick = async () => { await h.delBlob(m.key); curMedia.splice(k, 1); drawMedia(); await persistMedia(); };
+    box.appendChild(d);
+  });
+  $("peMediaInfo").textContent = curMedia.length ? "" : "Noch nichts hinzugefügt.";
+}
+async function persistMedia() {
+  const list = await plan(), e = list.find(x => x.id === editId);
+  if (e) { e.media = curMedia; if (curMedia.length && e.status === "Idee") { e.status = "Fertig"; $("peStatus").value = "Fertig"; } await savePlan(list); drawMonth(); }
+  prepareShare($("peRef").value, curMedia);
+}
+async function addMedia(files) {
+  if (!files || !files.length) return;
+  if (!editId) { await saveEntry(true); }
+  $("peMediaInfo").textContent = "Wird gespeichert …";
+  for (const f of files) {
+    const key = `plan:${editId}:${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`;
+    await h.putBlob(key, f);
+    curMedia.push({ key, name: f.name || (f.type.startsWith("video") ? "video.mp4" : "bild.jpg"), type: f.type, size: f.size });
+  }
+  drawMedia(); await persistMedia(); h.toast("Gespeichert. Tippe jetzt auf „Veröffentlichen“.", 5000);
+}
+// Schon gepostet
+async function postedLines() {
+  const own = String((await h.kvGet("posted")) || "").split("\n").map(x => x.trim()).filter(Boolean);
+  const done = (await plan()).filter(e => e.status === "Gepostet").map(e => ({ id: e.id, t: [e.title, e.hook].filter(Boolean).join(" ") }));
+  return [...own.map(t => ({ id: null, t })), ...done];
+}
+function dupOf(e, posted) {
+  if (e.status === "Gepostet") return null;
+  const me = [e.title, e.hook].filter(Boolean).join(" ");
+  const hit = posted.find(p => p.id !== e.id && similar(me, p.t));
+  return hit ? hit.t : null;
+}
+async function savePosted() {
+  await h.kvPut("posted", $("postedList").value);
+  await drawMonth();
+  const posted = await postedLines(), d = (await plan()).filter(e => e.date && dupOf(e, posted));
+  $("postedInfo").textContent = d.length ? `⚠ ${d.length} geplante Beiträge ähneln etwas schon Gepostetem. Sie sind im Kalender markiert.` : "✓ Nichts doppelt.";
+}
+// Fertige Planung einspielen
+async function loadReady(silent) {
+  const st = h.settings(), have = await cars(), list = await plan(); let addC = 0, addP = 0;
+  for (const c of CAROUSELS) {
+    if (have.some(x => x.id === c.id)) continue;
+    const tt = THEMES.find(x => x.id === c.theme) || THEMES[0];
+    have.push({ id: c.id, name: c.name, created: Date.now() - addC, handle: st.handle || "", numbers: true, ready: true,
+      theme: { ...tt, font: tt.font || st.font || "Montserrat" }, slides: c.slides.map(x => ({ ...x })) }); addC++;
+  }
+  const posted = await postedLines();
+  for (const p of PLAN) {
+    const id = "rp-" + p.date; if (list.some(x => x.id === id)) continue;
+    const c = p.car && CAROUSELS.find(x => x.id === p.car);
+    list.push({ id, date: p.date, time: "18:00", title: p.title, kind: p.kind, status: c ? "Fertig" : "Idee", goal: p.goal, hook: p.hook || "",
+      how: planHow(c ? { ...p, goal: p.goal } : p), note: c ? carCaption(c) : readyCaption(p.body, p.cta, p.hook), ref: c ? "car:" + c.id : "", media: [] }); addP++;
+  }
+  await h.kvPut("carousels", have); await savePlan(list); await h.kvPut("planV1", true);
+  const first = new Date(PLAN[0].date); month = new Date(first.getFullYear(), first.getMonth(), 1);
+  await drawMonth();
+  const dups = list.filter(e => e.id.startsWith("rp-") && dupOf(e, posted)).length;
+  if (!silent || addP) h.toast(addP ? `Fertig: ${addP} Beiträge für 4 Wochen eingetragen, ${addC} Karussells fertig gestaltet.${dups ? ` ⚠ ${dups} ähneln schon Gepostetem.` : ""}` : "Die fertige Planung ist schon komplett da.", 7000);
 }
 const KINDS = ["Reel", "Karussell", "Story", "Live", "Post"];
 const STATES = ["Idee", "In Arbeit", "Fertig", "Gepostet"];
@@ -280,12 +421,17 @@ const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0
 export async function openPlanner(prefill) {
   h.show("plan");
   if (!month) { const d = new Date(); month = new Date(d.getFullYear(), d.getMonth(), 1); }
+  if (!(await h.kvGet("planV1"))) await loadReady(true);
+  $("postedList").value = (await h.kvGet("posted")) || "";
   await drawMonth();
   if (prefill) editEntry(null, prefill); else $("planForm").classList.add("hidden");
 }
 async function drawMonth() {
-  const list = await plan(), grid = $("planGrid");
+  const list = await plan(), grid = $("planGrid"), posted = await postedLines();
   $("planMonth").textContent = month.toLocaleDateString("de-DE", { month: "long", year: "numeric" });
+  const hasReady = list.some(e => e.id.startsWith("rp-"));
+  $("planReady").innerHTML = hasReady ? `<div class="eyebrow">Dein roter Faden bis 10. Januar</div><div class="pweeks">${PLAN_WEEKS.map(w => `<span>${w}</span>`).join("")}</div>
+    <p class="hint">Jede Woche: neue Frauen erreichen (Reichweite), Vertrauen schenken (Wissen, Studio), Nähe zeigen (du als Mensch), am Ende eine sanfte Einladung. Karussells sind fertig gestaltet. Bei Reels steht, was du filmst.</p>` : "";
   grid.innerHTML = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map(d => `<div class="dow">${d}</div>`).join("");
   const first = (month.getDay() + 6) % 7, days = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate(), today = iso(new Date());
   for (let i = 0; i < first; i++) grid.insertAdjacentHTML("beforeend", `<div class="day empty"></div>`);
@@ -294,8 +440,9 @@ async function drawMonth() {
     const cell = document.createElement("div"); cell.className = "day" + (date === today ? " today" : "");
     cell.innerHTML = `<span class="num">${d}</span>`;
     for (const e of list.filter(x => x.date === date).sort((a, b) => (a.time || "").localeCompare(b.time || ""))) {
-      const t = document.createElement("div"); t.className = "pe st-" + STATES.indexOf(e.status);
-      t.textContent = (e.time ? e.time + " " : "") + (e.title || e.kind);
+      const t = document.createElement("div"), dup = dupOf(e, posted); t.className = "pe st-" + STATES.indexOf(e.status) + (dup ? " dup" : "");
+      t.textContent = (dup ? "⚠ " : "") + ({ Reel: "🎬 ", Karussell: "▦ ", Post: "▢ ", Story: "◯ " }[e.kind] || "") + (e.title || e.kind);
+      if (dup) t.title = "Ähnlich wie schon gepostet: " + dup;
       t.onclick = (ev) => { ev.stopPropagation(); editEntry(e.id); }; cell.appendChild(t);
     }
     cell.onclick = () => editEntry(null, { date });
@@ -310,20 +457,29 @@ async function drawMonth() {
 }
 async function editEntry(id, pre) {
   const list = await plan(); const e = id ? list.find(x => x.id === id) : { id: null, date: "", time: "18:00", title: "", kind: "Reel", status: "Idee", note: "", ref: "", ...(pre || {}) };
+  editHow = e.how || ""; editGoal = e.goal || ""; editHook = e.hook || "";
+  $("peHow").classList.toggle("hidden", !editHow);
+  $("peHow").innerHTML = editHow ? `<div class="eyebrow">Dein Fahrplan für diesen Beitrag</div>` + esc(editHow).replace(/^(Ziel|Hook|Text im Bild|So machst du es):/gm, "<b>$1:</b>").replace(/\n/g, "<br>") : "";
+  const dup = dupOf(e, await postedLines()); $("peDup").classList.toggle("hidden", !dup); $("peDup").textContent = dup ? `⚠ Ähnlich wie schon gepostet: „${dup}“. Vielleicht ein anderes Thema nehmen?` : "";
+  curMedia = (e.media || []).slice(); drawMedia();
   editId = e.id; $("planForm").classList.remove("hidden");
   $("peDate").value = e.date || ""; $("peTime").value = e.time || ""; $("peTitle").value = e.title || "";
   $("peKind").innerHTML = KINDS.map(k => `<option>${k}</option>`).join(""); $("peKind").value = e.kind;
   $("peStatus").innerHTML = STATES.map(k => `<option>${k}</option>`).join(""); $("peStatus").value = e.status;
   $("peNote").value = e.note || ""; $("peRef").value = e.ref || "";
   $("peOpen").classList.toggle("hidden", !e.ref); $("peDel").classList.toggle("hidden", !id);
-  prepareShare(e.ref);
+  prepareShare(e.ref, curMedia);
   $("planForm").scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
-async function saveEntry() {
+let editHow = "", editGoal = "", editHook = "";
+async function saveEntry(keepOpen) {
   const list = await plan();
-  const e = { id: editId || uid(), date: $("peDate").value, time: $("peTime").value, title: $("peTitle").value.trim(), kind: $("peKind").value, status: $("peStatus").value, note: $("peNote").value, ref: $("peRef").value };
+  const e = { id: editId || uid(), date: $("peDate").value, time: $("peTime").value, title: $("peTitle").value.trim(), kind: $("peKind").value, status: $("peStatus").value, note: $("peNote").value, ref: $("peRef").value,
+    how: editHow, goal: editGoal, hook: editHook, media: curMedia };
   const i = list.findIndex(x => x.id === e.id); if (i >= 0) list[i] = e; else list.push(e);
-  await savePlan(list); editId = e.id; if (e.date) { const d = new Date(e.date); month = new Date(d.getFullYear(), d.getMonth(), 1); }
+  await savePlan(list); editId = e.id; $("peDel").classList.remove("hidden");
+  if (keepOpen === true) { drawMonth(); return; }
+  if (e.date) { const d = new Date(e.date); month = new Date(d.getFullYear(), d.getMonth(), 1); }
   await drawMonth(); $("planForm").classList.add("hidden"); h.toast("Im Planer gespeichert.");
 }
 async function fillWeek() {
@@ -337,7 +493,7 @@ async function fillWeek() {
   }
   await savePlan(list); drawMonth(); h.toast(added ? `${added} Termine für die nächsten 7 Tage eingetragen. Stories täglich 18–20 Uhr nicht vergessen.` : "Die nächsten 7 Tage sind schon eingetragen.", 6000);
 }
-async function delEntry() { if (!editId) return; await savePlan((await plan()).filter(x => x.id !== editId)); $("planForm").classList.add("hidden"); drawMonth(); }
+async function delEntry() { if (!editId) return; for (const m of curMedia) await h.delBlob(m.key); curMedia = []; await savePlan((await plan()).filter(x => x.id !== editId)); $("planForm").classList.add("hidden"); drawMonth(); }
 function icsFor(entries) {
   const pad = (s) => s.replace(/[,;\\]/g, m => "\\" + m).replace(/\n/g, "\\n");
   const ev = entries.filter(e => e.date).map(e => {
@@ -375,6 +531,7 @@ async function aiIdeas() {
 function bindPlanner() {
   $("planPrev").onclick = () => { month = new Date(month.getFullYear(), month.getMonth() - 1, 1); drawMonth(); };
   $("planNext").onclick = () => { month = new Date(month.getFullYear(), month.getMonth() + 1, 1); drawMonth(); };
+  $("peFile").onchange = (ev) => { const f = [...ev.target.files]; ev.target.value = ""; addMedia(f); };
   $("peOpen").onclick = async () => { const ref = $("peRef").value; if (ref.startsWith("car:")) openCar(ref.slice(4)); else if (ref.startsWith("tr:")) window.App.openTr(ref.slice(3)); else if (ref) h.openProject(ref); };
 }
 
@@ -382,7 +539,7 @@ export function initStudio(helpers) {
   h = helpers; bindCarousel(); bindPlanner();
   Object.assign(window.App, {
     openCarousels, newCarousel: () => newCarousel(), slideOp, exportCarousel, publishCarousel, aiCarouselClick,
-    openPlanner: () => openPlanner(), fillWeek, shareToInstagram, saveEntry, delEntry, icsDownload, aiIdeas, newIdea: () => editEntry(null, { date: "" }),
+    openPlanner: () => openPlanner(), fillWeek, loadReady: () => loadReady(false), savePosted, shareToInstagram, saveEntry, delEntry, icsDownload, aiIdeas, newIdea: () => editEntry(null, { date: "" }),
     planCarousel: () => { saveCar(); openPlanner({ title: car.name, kind: "Karussell", ref: "car:" + car.id, status: "Fertig", date: iso(new Date()) }); },
   });
 }

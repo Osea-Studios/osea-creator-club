@@ -600,8 +600,9 @@
       <button class="round" id="planPrev">‹</button><h2 id="planMonth" style="margin:0"></h2><button class="round" id="planNext">›</button>
     </div>
     <div class="cal" id="planGrid"></div>
-    <p class="hint">Tippe auf einen Tag, um einen Post zu planen. Ein fertiges Reel trägst du unter „Fertig machen“ mit „In Planer eintragen“ ein. Dann gibst du es hier mit einem Tipp samt Caption an Instagram.</p>
-    <div class="row wrap"><button class="primary" onclick="App.fillWeek()">Meinen Wochenrhythmus eintragen</button><button class="ghost" onclick="App.icsDownload(true)">Alle kommenden in meinen Kalender</button></div>
+    <p class="hint">Tippe auf einen Beitrag. Dort steht, was du filmst. Du fügst dein Video oder Bild hinzu und tippst auf „Veröffentlichen“. Caption und Hashtags sind schon fertig.</p>
+    <div class="planready" id="planReady"></div>
+    <div class="row wrap"><button class="primary" onclick="App.loadReady()">Fertige 4-Wochen-Planung laden</button><button class="ghost" onclick="App.fillWeek()">Meinen Wochenrhythmus eintragen</button><button class="ghost" onclick="App.icsDownload(true)">Alle kommenden in meinen Kalender</button></div>
     <p class="hint">Wochenrhythmus: Mo/Mi/Fr Podcast-Reel · Di Behandlung/Oséa Welt · Do Wissen · Sa Pain Point · So Inspiration · Stories täglich 18–20 Uhr.</p>
   </section>
   <section class="card hidden" id="planForm">
@@ -613,7 +614,13 @@
       <label>Format <select id="peKind"></select></label>
       <label>Stand <select id="peStatus"></select></label>
     </div>
-    <label>Caption <textarea id="peNote" rows="4"></textarea></label>
+    <div class="pehow hidden" id="peHow"></div>
+    <p class="pedup hidden" id="peDup"></p>
+    <div class="pemedia">
+      <div class="row wrap" style="align-items:center"><label class="ghostfile btn">＋ Dein Video oder Bild hinzufügen<input type="file" id="peFile" accept="video/*,image/*" multiple hidden></label><span class="hint" id="peMediaInfo"></span></div>
+      <div id="peMedia" class="pemlist"></div>
+    </div>
+    <label>Caption <textarea id="peNote" rows="8"></textarea></label>
     <input type="hidden" id="peRef">
     <div class="howto hidden" id="planHow">
       <b>So geht's in Instagram weiter:</b>
@@ -626,11 +633,17 @@
     </div>
     <div class="row wrap">
       <button class="primary" onclick="App.saveEntry()">Speichern</button>
-      <button class="primary hidden" id="peShare" onclick="App.shareToInstagram()">📲 An Instagram geben</button>
+      <button class="primary hidden" id="peShare" onclick="App.shareToInstagram()">📲 Veröffentlichen</button>
       <button class="ghost" id="peOpen">Öffnen</button>
       <button class="ghost" onclick="App.icsDownload(false)">Erinnerung in Kalender</button>
       <button class="ghost" id="peDel" onclick="App.delEntry()">Löschen</button>
     </div>
+  </section>
+  <section class="card">
+    <h2>Schon gepostet</h2>
+    <p class="hint">Damit sich nichts doppelt: Schreib hier Themen oder Hooks, die du schon gepostet hast, eine Zeile pro Beitrag. Alles, was im Planer auf „Gepostet“ steht, zählt automatisch mit. Ähnliche Beiträge im Planer bekommen ein ⚠.</p>
+    <textarea id="postedList" rows="6" placeholder="z. B. Was ist Maderotherapie?&#10;Schwere Beine am Abend"></textarea>
+    <div class="row wrap"><button onclick="App.savePosted()">Speichern und prüfen</button><span class="hint" id="postedInfo"></span></div>
   </section>
   <section class="card">
     <h2>Ideen-Speicher</h2>

@@ -563,3 +563,19 @@ h3.soc-grp { font-family: var(--serif); text-transform: none; letter-spacing: 0;
 #pubOpen { margin-top: 10px; }
 .pnote { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
 @media (max-width: 900px) { .pubgrid { grid-template-columns: 1fr; } }
+
+/* Fertige Planung */
+.planready { margin: 10px 0 4px; }
+.pweeks { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
+.pweeks span { background: #350e13; color: #eeeae7; border-radius: 999px; padding: 6px 14px; font-size: 13px; }
+.pehow { background: #f5f1ec; border-left: 3px solid #350e13; border-radius: 10px; padding: 14px 16px; margin: 10px 0 14px; line-height: 1.55; font-size: 14px; }
+.pehow .eyebrow { margin-bottom: 6px; }
+.pedup { background: #fbeee6; color: #7a2e1a; border-radius: 10px; padding: 10px 14px; font-size: 14px; }
+.pemedia { margin: 6px 0 12px; }
+.pemlist { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.pem { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #e6dfd8; border-radius: 10px; padding: 8px 12px; }
+.pem b { flex: 1; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pem small { color: #8a7d78; }
+.cal .pe.dup { outline: 2px solid #d9822b; }
+.bitem.karussell .btext { font-family: "Cormorant Garamond", Georgia, serif; font-size: 17px; }
+#peFile { display: none !important; }

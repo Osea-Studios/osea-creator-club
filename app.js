@@ -1742,7 +1742,7 @@ window.App = { publishReel, makeBackup, saveBackup, loadBackup, chat, openSocial
       sel.value = val || ""; } });
   initPublish({ toast, settings: () => S.settings });
   initSocial({ kvGet, kvPut, settings: () => S.settings, toast, show, pause: pauseAll, markSide, getProject, goSide: (g) => goSide(g), listProjects: async () => (await allProjects()).sort((a, b) => b.created - a.created),
-    newCarousel: (sl, n) => { pauseAll(); return newCarousel(sl, n); }, openPlanner: () => openPlanner(), askText });
+    newCarousel: (sl, n, th) => { pauseAll(); return newCarousel(sl, n, th); }, openPlanner: () => openPlanner(), askText });
   $("s_fontFile").onchange = (e) => e.target.files[0] && addFont(e.target.files[0]);
   document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
   document.querySelectorAll("#clickMode button").forEach(b => b.onclick = () => {

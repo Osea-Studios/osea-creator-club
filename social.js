@@ -2,6 +2,7 @@
 // Alles läuft kostenlos im Browser (Vorlagen + Prüfungen). Für jedes Werkzeug gibt es zusätzlich einen
 // fertigen Auftrag („Prompt“) für Claude zum Kopieren. Mit Claude-Schlüssel geht es auch direkt.
 import { THEMES, WEEK, CTAS, findTaboo, matchTheme, TABOO_TEXT, KEYWORDS_TEXT, HASHTAGS_TEXT } from "./profil.js";
+import { CAROUSELS, carCaption } from "./ready.js";
 import { BANK_THEMES, BANK_KINDS, WEEK_IDEAS, OFFERS, FRAMES, CTA_BANK, STORY_BANK } from "./bank.js";
 
 let h = null; // Helfer aus app.js
@@ -464,7 +465,7 @@ function renderHome() {
   $("socBody").querySelectorAll("[data-open]").forEach(b => b.onclick = () => openSocial(b.dataset.open).then(() => h.markSide("social:" + b.dataset.open)));
 }
 // ------------------------------------------------------------ Inhalts-Bank
-const BTABS = [["heute", "Heute dran"], ["hooks", "Hooks"], ["ideen", "Ideen"], ["captions", "Captions"], ["begleit", "Begleitungen"], ["stories", "Stories"], ["aufrufe", "Aufrufe"], ["saetze", "Meine Sätze"], ["fav", "★ Gemerkt"]];
+const BTABS = [["heute", "Heute dran"], ["hooks", "Hooks"], ["ideen", "Ideen"], ["captions", "Captions"], ["karussells", "Karussells"], ["begleit", "Begleitungen"], ["stories", "Stories"], ["aufrufe", "Aufrufe"], ["saetze", "Meine Sätze"], ["fav", "★ Gemerkt"]];
 let bTab = "heute", bTheme = "", bQuery = "", bItems = [], bUsed = new Set(), bFav = new Set(), bSeed = 0;
 const DAYS = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
 function themeBody(theme) {
@@ -500,6 +501,7 @@ function bankList() {
     ...o.hooks.map(x => ({ text: x, tag: o.name, kind: "hook" })),
     { text: fillFrame(FRAMES[9][1], o.name, o.hooks[0], o.text), title: "Caption", tag: o.name, kind: "caption", hook: o.hooks[0] },
     { text: o.story, tag: o.name, kind: "story" }]).filter(x => !bTheme || x.tag === bTheme);
+  else if (bTab === "karussells") list = CAROUSELS.map(c => ({ text: c.slides.map(x => [x.title, x.body].filter(Boolean).join(" ")).join("\n").replace(/\*/g, ""), title: c.name, tag: { still: "Stille Körnung", leise: "Leise Gedanken" }[c.theme] || "Marken-Look", how: "Ziel: " + c.goal + " · " + c.slides.length + " Folien, fertig gestaltet", kind: "karussell", car: c }));
   else if (bTab === "stories") list = STORY_BANK.map(x => ({ text: x, tag: "Story", kind: "story" }));
   else if (bTab === "aufrufe") list = CTA_BANK.map(x => ({ text: x, tag: "Aufruf", kind: "cta" }));
   else if (bTab === "saetze") list = lines(voice && voice.beispiel).map(x => ({ text: x, tag: "Meine Stimme", kind: "satz" }));
@@ -548,12 +550,15 @@ function drawBank() {
       <div class="row wrap bacts"><button class="small" data-a="copy" data-i="${i}">Kopieren</button>
         <button class="ghost small" data-a="fav" data-i="${i}">${bFav.has(x.text) ? "★ Gemerkt" : "☆ Merken"}</button>
         <button class="ghost small" data-a="used" data-i="${i}">${bUsed.has(x.text) ? "↺ Wieder frei" : "✓ Benutzt"}</button>
+        ${x.kind === "karussell" ? `<button class="small" data-a="car" data-i="${i}">Im Karussell-Studio öffnen →</button><button class="ghost small" data-a="capcar" data-i="${i}">Caption kopieren</button>` : ""}
         ${x.kind === "hook" || x.kind === "idee" ? `<button class="ghost small" data-a="cap" data-i="${i}">Caption dazu →</button>` : ""}
         <button class="ghost small" data-a="plan" data-i="${i}">In den Planer</button></div></div>`).join("") : `<p class="hint">Nichts gefunden.</p>`;
   $("bList").querySelectorAll("[data-a]").forEach(b => b.onclick = () => bankAct(b.dataset.a, bItems[+b.dataset.i]));
 }
 async function bankAct(a, x) {
   if (a === "copy") { copyText(x.text, "Kopiert."); return; }
+  if (a === "car") { h.newCarousel(x.car.slides.map(s => ({ ...s })), x.car.name, x.car.theme); return; }
+  if (a === "capcar") { copyText(carCaption(x.car), "Caption kopiert."); return; }
   if (a === "fav") { bFav.has(x.text) ? bFav.delete(x.text) : bFav.add(x.text); await h.kvPut("bankFav", [...bFav]); drawBank(); return; }
   if (a === "used") { bUsed.has(x.text) ? bUsed.delete(x.text) : bUsed.add(x.text); await h.kvPut("bankUsed", [...bUsed]); drawBank(); return; }
   if (a === "cap") { const th = BANK_THEMES[x.tag] ? x.tag : (matchTheme(x.text) || ""); state.caption = { ...(state.caption || {}), hook: x.text, thema: th }; await openSocial("caption"); h.markSide("social:caption"); return; }
