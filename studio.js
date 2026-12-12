@@ -1,5 +1,5 @@
 import { openPublish } from "./publish.js";
-import { CAROUSELS, PLAN, PLAN_WEEKS, readyCaption, carCaption, planHow, similar } from "./ready.js";
+import { CAROUSELS, PLAN, PLAN_WEEKS, POSTED_HOOKS, readyCaption, carCaption, planHow, similar } from "./ready.js";
 // Teil 3: Karussell-Studio und Planer. Alles bleibt auf dem Gerät (IndexedDB über die Helfer aus app.js).
 const $ = (id) => document.getElementById(id);
 const CW = 1080, CH = 1350;
@@ -53,11 +53,17 @@ function richWrap(ctx, text, maxW, size, font, weight) {
   const out = [];
   for (const para of String(text || "").split("\n")) {
     const toks = []; let it = false;
-    for (const part of para.split(/(\*)/)) { if (part === "*") { it = !it; continue; } for (const w of part.split(/\s+/).filter(Boolean)) toks.push({ w, it }); }
+    let prevEnd = true;
+    for (const part of para.split(/(\*)/)) {
+      if (part === "*") { it = !it; continue; }
+      if (!part) continue;
+      part.split(/\s+/).filter(Boolean).forEach((w, k) => toks.push({ w, it, glue: k === 0 && toks.length > 0 && !prevEnd && !/^\s/.test(part) }));
+      prevEnd = /\s$/.test(part);
+    }
     let line = [], lw = 0;
     const meas = (t) => { ctx.font = `${t.it ? "italic " : ""}${weight} ${size}px "${font}", Georgia, serif`; return ctx.measureText(t.w).width; };
     const sp = (() => { ctx.font = `${weight} ${size}px "${font}", Georgia, serif`; return ctx.measureText(" ").width; })();
-    for (const t of toks) { const w = meas(t); if (line.length && lw + sp + w > maxW) { out.push({ toks: line, w: lw }); line = []; lw = 0; } t.mw = w; lw += (line.length ? sp : 0) + w; line.push(t); }
+    for (const t of toks) { const w = meas(t); if (line.length && !t.glue && lw + sp + w > maxW) { out.push({ toks: line, w: lw }); line = []; lw = 0; } t.mw = w; lw += (line.length && !t.glue ? sp : 0) + w; line.push(t); }
     out.push({ toks: line, w: lw, sp });
     out.forEach(l => l.sp = sp);
   }
@@ -72,7 +78,7 @@ function richDraw(ctx, r, y, color, font, weight) {
   ctx.fillStyle = color; ctx.textAlign = "left";
   for (const l of r.ls) {
     y += r.lh; let x = (CW - l.w) / 2;
-    for (const t of l.toks) { ctx.font = `${t.it ? "italic " : ""}${weight} ${r.size}px "${font}", Georgia, serif`; ctx.fillText(t.w, x, y - r.lh * 0.25); x += t.mw + l.sp; }
+    l.toks.forEach((t, k) => { if (k && !t.glue) x += l.sp; ctx.font = `${t.it ? "italic " : ""}${weight} ${r.size}px "${font}", Georgia, serif`; ctx.fillText(t.w, x, y - r.lh * 0.25); x += t.mw; });
   }
   return y;
 }
@@ -391,7 +397,19 @@ async function savePosted() {
 }
 // Fertige Planung einspielen
 async function loadReady(silent) {
-  const st = h.settings(), have = await cars(), list = await plan(); let addC = 0, addP = 0;
+  const st = h.settings(); let have = await cars(), list = await plan(); let addC = 0, addP = 0;
+  // Sevdas Feed-Inventar einmal in „Schon gepostet“ übernehmen
+  if (!(await h.kvGet("postedV1"))) {
+    const own = String((await h.kvGet("posted")) || "").split("\n").map(x => x.trim()).filter(Boolean);
+    const all = [...own, ...POSTED_HOOKS.split("\n").filter(x => !own.includes(x))];
+    await h.kvPut("posted", all.join("\n")); await h.kvPut("postedV1", true);
+  }
+  // Alte erste Fassung (bis 10.1.) ersetzen, außer Sevda hat schon Material hinzugefügt oder gepostet
+  if (!(await h.kvGet("planV2"))) {
+    list = list.filter(e => !(e.id.startsWith("rp-") && !(e.media && e.media.length) && e.status !== "Gepostet"));
+    const used = new Set(list.map(e => e.ref).filter(Boolean));
+    have = have.filter(c => !(c.id.startsWith("ready-") && !used.has("car:" + c.id)));
+  }
   for (const c of CAROUSELS) {
     if (have.some(x => x.id === c.id)) continue;
     const tt = THEMES.find(x => x.id === c.theme) || THEMES[0];
@@ -400,16 +418,16 @@ async function loadReady(silent) {
   }
   const posted = await postedLines();
   for (const p of PLAN) {
-    const id = "rp-" + p.date; if (list.some(x => x.id === id)) continue;
+    const id = "rp2-" + p.date; if (list.some(x => x.id === id)) continue;
     const c = p.car && CAROUSELS.find(x => x.id === p.car);
-    list.push({ id, date: p.date, time: "18:00", title: p.title, kind: p.kind, status: c ? "Fertig" : "Idee", goal: p.goal, hook: p.hook || "",
-      how: planHow(c ? { ...p, goal: p.goal } : p), note: c ? carCaption(c) : readyCaption(p.body, p.cta, p.hook), ref: c ? "car:" + c.id : "", media: [] }); addP++;
+    list.push({ id, date: p.date, time: "18:00", title: p.title, kind: p.kind, status: c ? "Fertig" : "Idee", goal: p.goal, hook: p.hook || "", week: p.week,
+      how: planHow(p), note: c ? carCaption(c) : readyCaption(p.body, p.cta, p.hook), ref: c ? "car:" + c.id : "", media: [] }); addP++;
   }
-  await h.kvPut("carousels", have); await savePlan(list); await h.kvPut("planV1", true);
-  const first = new Date(PLAN[0].date); month = new Date(first.getFullYear(), first.getMonth(), 1);
+  await h.kvPut("carousels", have); await savePlan(list); await h.kvPut("planV2", true);
+  if (!silent) { const first = new Date(PLAN[0].date); month = new Date(first.getFullYear(), first.getMonth(), 1); }
   await drawMonth();
-  const dups = list.filter(e => e.id.startsWith("rp-") && dupOf(e, posted)).length;
-  if (!silent || addP) h.toast(addP ? `Fertig: ${addP} Beiträge für 4 Wochen eingetragen, ${addC} Karussells fertig gestaltet.${dups ? ` ⚠ ${dups} ähneln schon Gepostetem.` : ""}` : "Die fertige Planung ist schon komplett da.", 7000);
+  const dups = list.filter(e => e.id.startsWith("rp2-") && dupOf(e, posted)).length;
+  if (!silent || addP) h.toast(addP ? `Fertig: ${addP} Beiträge bis Ende Februar eingetragen, ${addC} Karussells fertig gestaltet.${dups ? ` ⚠ ${dups} ähneln schon Gepostetem.` : " Nichts doppelt mit deinem Feed."}` : "Die fertige Planung ist schon komplett da.", 7000);
 }
 const KINDS = ["Reel", "Karussell", "Story", "Live", "Post"];
 const STATES = ["Idee", "In Arbeit", "Fertig", "Gepostet"];
@@ -421,7 +439,7 @@ const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0
 export async function openPlanner(prefill) {
   h.show("plan");
   if (!month) { const d = new Date(); month = new Date(d.getFullYear(), d.getMonth(), 1); }
-  if (!(await h.kvGet("planV1"))) await loadReady(true);
+  if (!(await h.kvGet("planV2"))) await loadReady(true);
   $("postedList").value = (await h.kvGet("posted")) || "";
   await drawMonth();
   if (prefill) editEntry(null, prefill); else $("planForm").classList.add("hidden");
@@ -429,8 +447,9 @@ export async function openPlanner(prefill) {
 async function drawMonth() {
   const list = await plan(), grid = $("planGrid"), posted = await postedLines();
   $("planMonth").textContent = month.toLocaleDateString("de-DE", { month: "long", year: "numeric" });
-  const hasReady = list.some(e => e.id.startsWith("rp-"));
-  $("planReady").innerHTML = hasReady ? `<div class="eyebrow">Dein roter Faden bis 10. Januar</div><div class="pweeks">${PLAN_WEEKS.map(w => `<span>${w}</span>`).join("")}</div>
+  const hasReady = list.some(e => e.id.startsWith("rp2-"));
+  const mk = iso(month).slice(0, 7), wks = PLAN_WEEKS.map((w, i) => { const d = new Date(2026, 11, 14 + i * 7), e = new Date(2026, 11, 20 + i * 7); return { w, from: d, on: iso(d).slice(0, 7) === mk || iso(e).slice(0, 7) === mk }; }).filter(x => x.on);
+  $("planReady").innerHTML = hasReady ? `<div class="eyebrow">Dein roter Faden bis 28. Februar</div><div class="pweeks">${wks.map(x => `<span>${esc(x.w.replace(/^Woche \d+ · /, ""))} <small>ab ${x.from.getDate()}.${x.from.getMonth() + 1}.</small></span>`).join("")}</div>
     <p class="hint">Jede Woche: neue Frauen erreichen (Reichweite), Vertrauen schenken (Wissen, Studio), Nähe zeigen (du als Mensch), am Ende eine sanfte Einladung. Karussells sind fertig gestaltet. Bei Reels steht, was du filmst.</p>` : "";
   grid.innerHTML = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map(d => `<div class="dow">${d}</div>`).join("");
   const first = (month.getDay() + 6) % 7, days = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate(), today = iso(new Date());

@@ -2,7 +2,8 @@
 // Alles läuft kostenlos im Browser (Vorlagen + Prüfungen). Für jedes Werkzeug gibt es zusätzlich einen
 // fertigen Auftrag („Prompt“) für Claude zum Kopieren. Mit Claude-Schlüssel geht es auch direkt.
 import { THEMES, WEEK, CTAS, findTaboo, matchTheme, TABOO_TEXT, KEYWORDS_TEXT, HASHTAGS_TEXT } from "./profil.js";
-import { CAROUSELS, carCaption } from "./ready.js";
+import { CAROUSELS, carCaption, similar, POSTED_HOOKS } from "./ready.js";
+let bPosted = [];
 import { BANK_THEMES, BANK_KINDS, WEEK_IDEAS, OFFERS, FRAMES, CTA_BANK, STORY_BANK } from "./bank.js";
 
 let h = null; // Helfer aus app.js
@@ -517,7 +518,7 @@ function bankFilters() {
 }
 async function renderBank() {
   window.scrollTo(0, 0);
-  bUsed = new Set((await h.kvGet("bankUsed")) || []); bFav = new Set((await h.kvGet("bankFav")) || []);
+  bUsed = new Set((await h.kvGet("bankUsed")) || []); bPosted = String((await h.kvGet("posted")) || POSTED_HOOKS).split("\n").filter(Boolean); bFav = new Set((await h.kvGet("bankFav")) || []);
   const d = new Date().getDay(), w = WEEK_IDEAS.find(x => x.day === d);
   $("socBody").innerHTML = `
     <section class="hero"><div class="eyebrow">Inhalts-Bank</div><h1>Alles für deine Posts. <em>In deiner Stimme.</em></h1>
@@ -544,15 +545,16 @@ function drawBank() {
   $("bFilt").querySelectorAll("[data-bf]").forEach(b => b.onclick = () => { bTheme = b.dataset.bf; drawBank(); });
   if ($("bMix")) $("bMix").onclick = () => { bSeed++; drawBank(); };
   bItems = bankList();
-  $("bList").innerHTML = bItems.length ? bItems.map((x, i) => `<div class="bitem ${x.kind}${bUsed.has(x.text) ? " used" : ""}">
-      <div class="bmeta"><span>${esc(x.tag)}</span>${x.title ? `<b>${esc(x.title)}</b>` : ""}${bUsed.has(x.text) ? `<em>schon benutzt</em>` : ""}</div>
+  const isPosted = (x) => x.kind === "hook" && bPosted.some(p => similar(x.text, p));
+  $("bList").innerHTML = bItems.length ? bItems.map((x, i) => { const pd = isPosted(x); return `<div class="bitem ${x.kind}${bUsed.has(x.text) || pd ? " used" : ""}">
+      <div class="bmeta"><span>${esc(x.tag)}</span>${x.title ? `<b>${esc(x.title)}</b>` : ""}${bUsed.has(x.text) ? `<em>schon benutzt</em>` : pd ? `<em>ähnlich schon gepostet</em>` : ""}</div>
       ${x.how ? `<p class="bhow">${esc(x.how)}</p>` : ""}<div class="btext">${esc(x.text).replace(/\n/g, "<br>")}</div>
       <div class="row wrap bacts"><button class="small" data-a="copy" data-i="${i}">Kopieren</button>
         <button class="ghost small" data-a="fav" data-i="${i}">${bFav.has(x.text) ? "★ Gemerkt" : "☆ Merken"}</button>
         <button class="ghost small" data-a="used" data-i="${i}">${bUsed.has(x.text) ? "↺ Wieder frei" : "✓ Benutzt"}</button>
         ${x.kind === "karussell" ? `<button class="small" data-a="car" data-i="${i}">Im Karussell-Studio öffnen →</button><button class="ghost small" data-a="capcar" data-i="${i}">Caption kopieren</button>` : ""}
         ${x.kind === "hook" || x.kind === "idee" ? `<button class="ghost small" data-a="cap" data-i="${i}">Caption dazu →</button>` : ""}
-        <button class="ghost small" data-a="plan" data-i="${i}">In den Planer</button></div></div>`).join("") : `<p class="hint">Nichts gefunden.</p>`;
+        <button class="ghost small" data-a="plan" data-i="${i}">In den Planer</button></div></div>`; }).join("") : `<p class="hint">Nichts gefunden.</p>`;
   $("bList").querySelectorAll("[data-a]").forEach(b => b.onclick = () => bankAct(b.dataset.a, bItems[+b.dataset.i]));
 }
 async function bankAct(a, x) {
