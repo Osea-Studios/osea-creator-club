@@ -6,7 +6,7 @@ import { hookIdeas, guessTopic, captionDraft, hookCards, HOOK_KINDS, captionBuil
 import { PROFILE_TEXT, TABOO_TEXT, KEYWORDS_TEXT, HASHTAGS_TEXT, THEMES, findTaboo, matchTheme } from "./profil.js";
 import { initTextReel } from "./textreel.js";
 import { initStudio, openPlanner, carouselFromReel, newCarousel } from "./studio.js";
-import { initSocial, openSocial, chatClaude, openTour } from "./social.js";
+import { initSocial, openSocial, chatClaude, openTour, voiceText } from "./social.js";
 import { FILTERS, filterCss, tintColor, analyzeLight, drawItems, syncItemVideos, drawBadge, drawFiltered, activeItems, isVideoKind,
          SFX, MUSIC, makeSfx, makeMusic, wavBlob, speakingAt } from "./media.js";
 
@@ -138,7 +138,14 @@ async function loadSettings() {
       hashtags: HASHTAGS_TEXT, look: "osea", hookBg: "#F5F1EC", hookText: "#350E13", handle: saved.handle || "@oseastudios" });
     await kvPut("settings", saved);
   }
-  if (!saved.nameV2) { saved.nameV2 = true; if (!saved.appName || /cutter/i.test(saved.appName)) saved.appName = "Oséa Creator Club"; }
+  if (!saved.tabooV3) { // Stimm-Profil 12.12.: alle Verbotslisten zusammen, „weich werden“ ist erlaubt
+    saved.tabooV3 = true; const seen = new Set(), out = [];
+    for (const w of [...String(saved.taboo || "").split("\n"), ...TABOO_TEXT.split("\n")].map(x => x.trim()).filter(Boolean)) {
+      if (/^weich werden$/i.test(w) || seen.has(w.toLowerCase())) continue; seen.add(w.toLowerCase()); out.push(w);
+    }
+    saved.taboo = out.join("\n"); await kvPut("settings", saved);
+  }
+  if (!saved.nameV2) { saved.nameV2 = true; if (!saved.appName || /cutter/i.test(saved.appName)) saved.appName = "Oséa Creator Club"; await kvPut("settings", saved); }
   if (!saved.asrV2) { // genauere Spracherkennung als Standard
     saved.asrV2 = true; if (!saved.whisperModel || saved.whisperModel === "schnell") saved.whisperModel = "genau";
     if (!/Maderotherapie/i.test(saved.dictionary || "")) saved.dictionary = ((saved.dictionary || "Oséa") + "\nMaderotherapie\nLymphaktivierung\nKakaozeremonie\nOséa Studios\nMainz").trim();
@@ -1309,7 +1316,7 @@ async function ask(prompt, schema) {
   if (resp.stop_reason === "refusal") throw new Error("Claude hat diese Anfrage abgelehnt.");
   return JSON.parse(resp.content.find(b => b.type === "text").text);
 }
-const brandCtx = () => (S.settings.brand || "keine Angaben") + (S.settings.taboo ? "\nDiese Wörter NIEMALS verwenden: " + S.settings.taboo.split("\n").filter(Boolean).join(", ") : "");
+const brandCtx = () => (S.settings.brand || "keine Angaben") + (S.settings.taboo ? "\nDiese Wörter NIEMALS verwenden: " + S.settings.taboo.split("\n").filter(Boolean).join(", ") : "") + "\n\n" + voiceText();
 const transcriptText = () => S.project.words.filter(w => !w.cut).map(w => w.t).join(" ");
 // Warnung, wenn ein Wort aus deiner „Niemals“-Liste im Text steht
 function tabooCheck(id, text) {

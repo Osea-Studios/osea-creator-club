@@ -14,20 +14,35 @@ Caption-Ende: Keywords in GROSSBUCHSTABEN, dann höchstens 5 Hashtags. Keine Pre
 export const TABOO_TEXT = `Abnehmen
 Cellulite
 Problemzonen
+Bodyforming
 Vorher/Nachher
 Vorher-Nachher
-Detox
-Garantie
-Rabatt
-Druck
-weich werden
-leisten
+Sommer-Body
 Anti-Aging
 Verjüngen
-Bodyforming
-Sommer-Body
+straffen
+perfekt
+Detox
+Entgiftung
+Toxine
+Garantie
+Rabatt
+Angebot
+Druck
+leisten
+kaputt
+reparieren
+Gast im eigenen Körper
 warmes Holz
 erwärmtes Holz
+Energie
+Chakren
+Aura
+Trance
+Manifestieren
+Heilung
+heilen
+Coach
 Nieder-Olm
 Raum`;
 
@@ -38,7 +53,7 @@ export const HASHTAGS_TEXT = "#oseastudios #maderotherapiemainz #lymphmassagemai
 export const THEMES = {
   "Schwere Beine": {
     hooks: ["Deine Beine fühlen sich abends an wie Blei?", "Wenn deine Beine mehr tragen als nur dich", "Schwere Beine sind kein Zufall", "Was deine schweren Beine dir sagen wollen"],
-    body: ["Schwere Beine erzählen oft von einem Körper, der den ganzen Tag funktioniert.", "Auf meiner Liege arbeite ich langsam mit meinen Tools und dem Lymphfluss, damit dein Gewebe wieder in Bewegung kommt.", "Viele Frauen sagen danach: Ich spüre meine Beine wieder, nur leichter."],
+    body: ["Schwere Beine erzählen oft von einem Körper, der den ganzen Tag funktioniert.", "Auf meiner Liege arbeite ich langsam mit meinen Tools und dem Lymphfluss, damit dein Gewebe wieder in Bewegung kommt.", "Vielleicht spürst du deine Beine danach wieder, nur leichter."],
   },
   "Harter Bauch": {
     hooks: ["Dein Bauch ist immer angespannt, auch wenn du sitzt?", "Ein harter Bauch hält oft mehr fest, als du denkst", "Wann hat dein Bauch das letzte Mal losgelassen?"],
