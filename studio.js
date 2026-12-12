@@ -336,7 +336,7 @@ function icsFor(entries) {
     return ["BEGIN:VEVENT", `UID:${e.id}@osea-cutter`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`, `DTSTART:${dt}`, "DURATION:PT30M",
       `SUMMARY:${pad(e.kind + ": " + (e.title || ""))}`, `DESCRIPTION:${pad(e.note || "")}`, "BEGIN:VALARM", "TRIGGER:-PT30M", "ACTION:DISPLAY", "DESCRIPTION:Posten", "END:VALARM", "END:VEVENT"].join("\r\n");
   });
-  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Osea Cutter//DE", ...ev, "END:VCALENDAR"].join("\r\n");
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Osea Creator Club//DE", ...ev, "END:VCALENDAR"].join("\r\n");
 }
 async function icsDownload(all) {
   const list = await plan(); const entries = all ? list.filter(e => e.date && e.status !== "Gepostet" && e.date >= iso(new Date())) : list.filter(e => e.id === editId);

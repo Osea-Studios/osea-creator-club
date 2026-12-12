@@ -1,4 +1,4 @@
-// Oséa Cutter – läuft komplett im Browser (iPad-Safari). Videos und Projekte bleiben auf dem Gerät (IndexedDB).
+// Oséa Creator Club – läuft komplett im Browser (iPad-Safari). Videos und Projekte bleiben auf dem Gerät (IndexedDB).
 import { W, H, remapWords, chunkWords, drawOverlay, drawEndCard, drawSafeZones, zoomFor } from "./overlay.js";
 import { renderReel, pickMime, loadMedia } from "./render.js";
 import { decodeLong } from "./audio-extract.js";
@@ -28,7 +28,7 @@ const FILLERS = new Set(["äh","ähm","öh","öhm","ähh","ähmm","hm","hmm","mh
 const norm = (t) => t.toLowerCase().replace(/[.,!?;:„“"'»«()\-–]/g, "");
 
 const DEFAULTS = {
-  appName: "Oséa Cutter", brand: "", textColor: "#EEEAE7", accentColor: "#E8B4B8", boxColor: "#350E13",
+  appName: "Oséa Creator Club", brand: "", textColor: "#EEEAE7", accentColor: "#E8B4B8", boxColor: "#350E13",
   hookBg: "#EEEAE7", hookText: "#350E13", font: "Montserrat", hookFont: "", look: "box", cutMode: "natuerlich",
   whisperModel: "schnell", taboo: TABOO_TEXT, keywords: KEYWORDS_TEXT, hashtags: HASHTAGS_TEXT, apiKey: "", captionExamples: "", dictionary: "Oséa", giphyKey: "", handle: "",
 };
@@ -138,6 +138,7 @@ async function loadSettings() {
       hashtags: HASHTAGS_TEXT, look: "osea", hookBg: "#F5F1EC", hookText: "#350E13", handle: saved.handle || "@oseastudios" });
     await kvPut("settings", saved);
   }
+  if (!saved.nameV2) { saved.nameV2 = true; if (!saved.appName || /cutter/i.test(saved.appName)) saved.appName = "Oséa Creator Club"; }
   if (!saved.asrV2) { // genauere Spracherkennung als Standard
     saved.asrV2 = true; if (!saved.whisperModel || saved.whisperModel === "schnell") saved.whisperModel = "genau";
     if (!/Maderotherapie/i.test(saved.dictionary || "")) saved.dictionary = ((saved.dictionary || "Oséa") + "\nMaderotherapie\nLymphaktivierung\nKakaozeremonie\nOséa Studios\nMainz").trim();
@@ -149,7 +150,7 @@ async function loadSettings() {
   for (const f of custom) { try { const ff = new FontFace(f.family, f.data); await ff.load(); document.fonts.add(ff); } catch {} }
   S.fonts = [...custom.map(f => f.family), ...SYSTEM_FONTS].filter((v, i, a) => a.indexOf(v) === i);
   S.customFonts = custom;
-  $("appName").textContent = S.settings.appName; $("sideName").textContent = S.settings.appName.replace(/\s*cutter\s*$/i, "") || S.settings.appName; document.title = S.settings.appName;
+  $("appName").textContent = S.settings.appName; { const nm = S.settings.appName.trim().split(/\s+/); $("sideName").textContent = nm[0]; $("sideSub").textContent = nm.slice(1).join(" "); } document.title = S.settings.appName;
   S.cutMode = S.settings.cutMode || "natuerlich";
 }
 async function addFont(file) {
