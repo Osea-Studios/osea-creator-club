@@ -6,7 +6,7 @@ import { hookIdeas, guessTopic, captionDraft, hookCards, HOOK_KINDS, captionBuil
 import { PROFILE_TEXT, TABOO_TEXT, KEYWORDS_TEXT, HASHTAGS_TEXT, THEMES, findTaboo, matchTheme } from "./profil.js";
 import { initTextReel } from "./textreel.js";
 import { initStudio, openPlanner, carouselFromReel, newCarousel } from "./studio.js";
-import { initSocial, openSocial, chatClaude } from "./social.js";
+import { initSocial, openSocial, chatClaude, openTour } from "./social.js";
 import { FILTERS, filterCss, tintColor, analyzeLight, drawItems, syncItemVideos, drawBadge, drawFiltered, activeItems, isVideoKind,
          SFX, MUSIC, makeSfx, makeMusic, wavBlob, speakingAt } from "./media.js";
 
@@ -1617,7 +1617,7 @@ async function askText(prompt) { return (await ask(prompt, { type: "object", pro
 
 // ------------------------------------------------------------ Los geht's
 async function _debugWords(id, words) { const p = await getProject(id); p.words = words; p.status = "bereit"; await putProject(p); openProject(id); }
-window.App = { chat, openSocial, freeHooks, freeCaption, _stats: () => ({ swaps: S.swaps || 0, jumps: S.jumps || 0, segs: S.segments.length }), planThisReel: async () => { await saveNow(); pauseAll(); openPlanner({ title: S.project.name, kind: "Reel", ref: S.project.id, status: S.project.rendered ? "Fertig" : "In Arbeit", note: S.project.caption || "" }); },
+window.App = { chat, openSocial, openTour, freeHooks, freeCaption, _stats: () => ({ swaps: S.swaps || 0, jumps: S.jumps || 0, segs: S.segments.length }), planThisReel: async () => { await saveNow(); pauseAll(); openPlanner({ title: S.project.name, kind: "Reel", ref: S.project.id, status: S.project.rendered ? "Fertig" : "In Arbeit", note: S.project.caption || "" }); },
   reelToCarousel: async () => { try { pauseAll(); await carouselFromReel(S.project.name, transcriptText()); } catch (e) { toast(e.message, 7000); } }, addVariant, variantsFromIdeas, renderVariants, autoLight, copyStyleFrom, whooshCuts, addTextSticker, gifSearch, saveCover, newVersion, nextPart, dictNow, setBoard, retry, _debugWords, home, openSettings, closeSettings, saveSettings, retranscribe, goSide, saveMood, togglePlay, resetCuts, kiHooks, kiCaption, copyCaption, render, cover, rename, shareReel };
 (async function init() {
   try { await loadSettings(); } catch (e) { toast("Der Speicher im Browser ist nicht verfügbar (privates Surfen?)."); return; }
@@ -1653,4 +1653,5 @@ window.App = { chat, openSocial, freeHooks, freeCaption, _stats: () => ({ swaps:
   document.fonts.load('800 20px "Montserrat"').catch(() => {});
   tick();
   home();
+  try { if (!localStorage.getItem("osea-tour")) setTimeout(openTour, 900); } catch {}
 })();

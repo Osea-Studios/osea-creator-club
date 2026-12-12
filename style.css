@@ -503,3 +503,28 @@ h3.soc-grp { font-family: var(--serif); text-transform: none; letter-spacing: 0;
 .arow span { color: var(--muted); font-size: 14px; line-height: 1.45; }
 .banner .ghost-l { background: transparent; color: #eeeae7; border-color: rgba(238,234,231,.5); }
 @media (max-width: 900px) { .arow { grid-template-columns: 1fr; gap: 2px; } .flowstep { grid-template-columns: 44px 1fr; } .flowstep em { display: none; } .flowstep > span { font-size: 40px; } }
+
+/* Tour */
+.tourbtn { margin-top: 18px; padding: 16px 30px 16px 18px; font-size: 17px; font-weight: 600; gap: 14px; }
+.tourbtn span { width: 34px; height: 34px; border-radius: 50%; background: #eeeae7; color: #350e13; display: grid; place-items: center; font-size: 13px; }
+.tour { position: fixed; inset: 0; z-index: 60; background: #350e13; color: #eeeae7; display: grid; grid-template-rows: auto 1fr auto; padding: 18px 26px 26px; gap: 16px; }
+.tbars { display: flex; gap: 6px; padding-right: 50px; }
+.tbars i { flex: 1; height: 4px; border-radius: 4px; background: rgba(238,234,231,.25); overflow: hidden; }
+.tbars i b { display: block; height: 100%; width: 0; background: #eeeae7; }
+.tbars i.done b { width: 100%; }
+.tbars i.now b { animation: tbar 5s linear forwards; }
+.tour.paused .tbars i.now b { animation-play-state: paused; }
+@keyframes tbar { to { width: 100%; } }
+.tclose { position: absolute; top: 8px; right: 16px; z-index: 3; background: none; border: none; color: #eeeae7; font-size: 24px; padding: 6px 10px; }
+.timg { min-height: 0; display: flex; align-items: center; justify-content: center; }
+.timg img { max-width: 100%; max-height: 100%; border-radius: 18px; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.tcap { text-align: center; position: relative; z-index: 3; }
+.tcap small { color: #e8b4b8; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; }
+.tcap h2 { color: #eeeae7; font-size: 40px; margin: 8px 0 4px; }
+.tcap p { margin: 0 0 16px; font-size: 18px; color: rgba(238,234,231,.8); }
+.tcap .row { justify-content: center; }
+.tcap .tgo { background: #eeeae7; color: #350e13; border-color: #eeeae7; font-weight: 600; }
+.tcap .ghost { color: #eeeae7; border-color: rgba(238,234,231,.4); }
+.tprev, .tnext { position: absolute; top: 40px; bottom: 190px; width: 30%; background: none; border: none; border-radius: 0; z-index: 2; }
+.tprev { left: 0; } .tnext { right: 0; }
+@media (max-width: 900px) { .tcap h2 { font-size: 30px; } }

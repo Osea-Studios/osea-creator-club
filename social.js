@@ -451,14 +451,56 @@ function renderHome() {
     <h3 class="soc-grp">Bibliothek</h3><div class="tools"><button class="tool" data-open="prompts"><i>❡</i><b>Prompt-Bibliothek</b><small>15 erprobte Aufträge für Claude, mit deinen Angaben gefüllt.</small></button></div>`;
   $("socBody").querySelectorAll("[data-open]").forEach(b => b.onclick = () => openSocial(b.dataset.open).then(() => h.markSide("social:" + b.dataset.open)));
 }
+// ------------------------------------------------------------ Tour (wie ein kurzes Video)
+const TOUR = [
+  ["1stimme", "Einmal festlegen, wie du klingst.", "Dann schreibt alles wie du.", "social:stimme"],
+  ["2viral", "Idee eintippen, Häkchen setzen.", "Ab 70 lohnt sich das Filmen.", "social:viral"],
+  ["3skript", "Thema antippen, „Vorschlag erstellen“.", "Dein Skript steht.", "social:reel"],
+  ["4schnitt", "Video rein.", "Durchgestrichene Wörter fliegen raus.", "new"],
+  ["5hook", "Einen Hook antippen.", "Er steht sofort im Video.", "hook:sec-hook"],
+  ["6look", "Einen Look antippen.", "Schrift, Farbe und Licht passen zusammen.", "look:sec-mood"],
+  ["7caption", "Stil wählen, kopieren.", "Deine Hashtags sind schon dabei.", "hook:sec-caption"],
+  ["8planer", "Ab in den Planer.", "Von dort gibst du es an Instagram.", "plan"],
+];
+export function openTour() {
+  let i = 0, timer = null, paused = false;
+  const el = document.createElement("div"); el.className = "tour";
+  el.innerHTML = `<div class="tbars">${TOUR.map(() => "<i><b></b></i>").join("")}</div>
+    <button class="tclose" aria-label="Schließen">✕</button>
+    <div class="timg"><img alt=""></div>
+    <div class="tcap"><small></small><h2></h2><p></p>
+      <div class="row wrap"><button class="tgo">Hier ausprobieren →</button><button class="ghost tpause">❚❚ Pause</button></div></div>
+    <button class="tprev" aria-label="Zurück"></button><button class="tnext" aria-label="Weiter"></button>`;
+  document.body.appendChild(el);
+  TOUR.forEach(t => { const im = new Image(); im.src = `tour/${t[0]}.jpg`; });
+  const close = () => { clearTimeout(timer); el.remove(); try { localStorage.setItem("osea-tour", "1"); } catch {} };
+  const show = (k) => {
+    if (k >= TOUR.length) return close();
+    i = Math.max(0, k); const [img, a, b] = TOUR[i];
+    el.querySelector("img").src = `tour/${img}.jpg`;
+    el.querySelector("small").textContent = `Schritt ${i + 1} von ${TOUR.length}`;
+    el.querySelector("h2").textContent = a; el.querySelector("p").textContent = b;
+    el.querySelectorAll(".tbars i").forEach((x, j) => { x.className = j < i ? "done" : j === i ? "now" : ""; });
+    const bar = el.querySelectorAll(".tbars i")[i]; bar.classList.remove("now"); void bar.offsetWidth; bar.classList.add("now");
+    el.classList.toggle("paused", paused);
+    clearTimeout(timer); if (!paused) timer = setTimeout(() => show(i + 1), 5000);
+  };
+  el.querySelector(".tclose").onclick = close;
+  el.querySelector(".tprev").onclick = () => show(i - 1);
+  el.querySelector(".tnext").onclick = () => show(i + 1);
+  el.querySelector(".tpause").onclick = (e) => { paused = !paused; e.target.textContent = paused ? "▶ Weiter" : "❚❚ Pause"; show(i); };
+  el.querySelector(".tgo").onclick = () => { const go = TOUR[i][3]; close(); h.goSide(go); };
+  show(0);
+}
+
 // ------------------------------------------------------------ So geht's (Einführung)
 const FLOW = [
-  ["social:stimme", "Stimme einrichten", "Einmal am Anfang. Schreib unter „Marke & Stimme“ ein paar echte Sätze von dir rein und tipp auf Speichern. Ab dann klingt jedes Werkzeug nach dir.", "10 Minuten, nur einmal"],
-  ["social:viral", "Idee prüfen", "Du hast eine Idee? Gib sie im Viral-Check ein. Er sagt dir, ob sie stark genug ist und was fehlt.", "2 Minuten"],
-  ["social:reel", "Skript schreiben", "Im Reel-Skript wählst du Thema und Länge. Du bekommst Hook, Gefühl, Tipp und Aufruf. Die Häkchen zeigen, was schon passt.", "5 Minuten"],
-  ["new", "Reel filmen und schneiden", "Film dich mit dem iPad und tipp auf „Neues Reel“. Die App schneidet Ähs und Pausen raus. Oben im Cutting Studio gehst du die Schritte 1 bis 8 einfach der Reihe nach durch.", "10 bis 20 Minuten"],
-  ["hook:sec-caption", "Caption fertig machen", "Schritt 8 „Veröffentlichen“: Stil wählen, Keyword eintragen, kopieren. Deine Hashtags sind schon dabei.", "2 Minuten"],
-  ["plan", "Planen und posten", "Leg das Reel in den Planer. Dort tippst du auf „An Instagram geben“, fügst die Caption ein und planst es in Instagram.", "3 Minuten"],
+  ["social:stimme", "Stimme einrichten", "Einmal ein paar echte Sätze von dir eintragen. Dann klingt alles nach dir.", "10 Minuten, nur einmal"],
+  ["social:viral", "Idee prüfen", "Der Viral-Check sagt dir, ob sich das Filmen lohnt.", "2 Minuten"],
+  ["social:reel", "Skript schreiben", "Thema antippen, Vorschlag erstellen. Fertig.", "5 Minuten"],
+  ["new", "Reel filmen und schneiden", "„Neues Reel“ antippen. Dann oben die Schritte 1 bis 8 durchgehen.", "10 bis 20 Minuten"],
+  ["hook:sec-caption", "Caption fertig machen", "Stil wählen, kopieren. Hashtags sind dabei.", "2 Minuten"],
+  ["plan", "Planen und posten", "In den Planer legen, dann „An Instagram geben“.", "3 Minuten"],
 ];
 const AREAS = [
   ["Start, Meine Marke, Mein Planer", [["home", "Start", "Deine Reels und der schnelle Weg zu einem neuen Video."], ["brand", "Meine Marke", "Dein Markenprofil mit Tabuwörtern, Keywords und Hashtags. Alle Texte halten sich daran."], ["plan", "Mein Planer", "Dein Kalender. Hier landen Reels, Karussells und Pläne aus den Werkzeugen."]]],
@@ -471,7 +513,9 @@ function renderGuide() {
   window.scrollTo(0, 0);
   $("socBody").innerHTML = `
     <section class="hero"><div class="eyebrow">So geht's</div><h1>Dein Weg zum <em>fertigen Beitrag</em></h1>
-      <p class="sub">Du musst nicht alles nutzen. Folge einfach diesen sechs Schritten. Tipp auf einen Schritt, dann springt die App genau dorthin.</p></section>
+      <p class="sub">Schau dir die Tour an. Sie dauert 40 Sekunden.</p>
+      <button class="tourbtn" id="tourBtn"><span>▶</span>Tour ansehen</button></section>
+    <h3 class="soc-grp">Oder Schritt für Schritt</h3>
     <div class="flow">${FLOW.map(([go, t, d, z], i) => `<button class="flowstep" data-go="${go}"><span>${i + 1}</span><div><b>${t}</b><p>${d}</p><small>${z}</small></div><em>Öffnen →</em></button>`).join("")}</div>
     <section class="card howto2"><div class="eyebrow">Gut zu wissen</div>
       <p><b>„Vorschlag erstellen“</b> ist kostenlos und geht sofort. <b>„In Claude öffnen“</b> öffnet die Claude-App mit einem fertigen Auftrag. Steht er dort nicht schon drin, tippst du lange ins Eingabefeld und wählst „Einsetzen“.</p>
@@ -480,7 +524,7 @@ function renderGuide() {
     <h3 class="soc-grp">Was steckt wo?</h3>
     ${AREAS.map(([g, items]) => `<div class="area"><div class="eyebrow">${g}</div>${items.map(([go, n, d]) => `<button class="arow" data-go="${go}"><b>${n}</b><span>${d}</span></button>`).join("")}</div>`).join("")}`;
   $("socBody").querySelectorAll("[data-go]").forEach(b => b.onclick = () => h.goSide(b.dataset.go));
-  try { localStorage.setItem("osea-guide", "1"); } catch {}
+  $("tourBtn").onclick = openTour;
 }
 
 function renderVoice() {
