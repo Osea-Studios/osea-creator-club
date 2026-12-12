@@ -1643,7 +1643,7 @@ window.App = { chat, openSocial, freeHooks, freeCaption, _stats: () => ({ swaps:
     musicOptions: async (sel, val) => { const songs = (await libList()).filter(x => x.kind === "audio");
       sel.innerHTML = `<option value="">Keine Musik</option>` + MUSIC.map(x => `<option value="built:${x.id}">${x.name}</option>`).join("") + songs.map(x => `<option value="lib:${x.id}">${esc(x.name)}</option>`).join("");
       sel.value = val || ""; } });
-  initSocial({ kvGet, kvPut, settings: () => S.settings, toast, show, pause: pauseAll, markSide, getProject, listProjects: async () => (await allProjects()).sort((a, b) => b.created - a.created),
+  initSocial({ kvGet, kvPut, settings: () => S.settings, toast, show, pause: pauseAll, markSide, getProject, goSide: (g) => goSide(g), listProjects: async () => (await allProjects()).sort((a, b) => b.created - a.created),
     newCarousel: (sl, n) => { pauseAll(); return newCarousel(sl, n); }, openPlanner: () => openPlanner(), askText });
   $("s_fontFile").onchange = (e) => e.target.files[0] && addFont(e.target.files[0]);
   document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => showTab(b.dataset.tab));

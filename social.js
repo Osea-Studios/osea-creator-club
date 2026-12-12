@@ -428,6 +428,7 @@ export async function openSocial(tool) {
   if (!tool || tool === "home") return renderHome();
   if (tool === "stimme") return renderVoice();
   if (tool === "prompts") return renderPrompts();
+  if (tool === "guide") return renderGuide();
   openTool(tool);
 }
 function renderHome() {
@@ -450,6 +451,38 @@ function renderHome() {
     <h3 class="soc-grp">Bibliothek</h3><div class="tools"><button class="tool" data-open="prompts"><i>❡</i><b>Prompt-Bibliothek</b><small>15 erprobte Aufträge für Claude, mit deinen Angaben gefüllt.</small></button></div>`;
   $("socBody").querySelectorAll("[data-open]").forEach(b => b.onclick = () => openSocial(b.dataset.open).then(() => h.markSide("social:" + b.dataset.open)));
 }
+// ------------------------------------------------------------ So geht's (Einführung)
+const FLOW = [
+  ["social:stimme", "Stimme einrichten", "Einmal am Anfang. Schreib unter „Marke & Stimme“ ein paar echte Sätze von dir rein und tipp auf Speichern. Ab dann klingt jedes Werkzeug nach dir.", "10 Minuten, nur einmal"],
+  ["social:viral", "Idee prüfen", "Du hast eine Idee? Gib sie im Viral-Check ein. Er sagt dir, ob sie stark genug ist und was fehlt.", "2 Minuten"],
+  ["social:reel", "Skript schreiben", "Im Reel-Skript wählst du Thema und Länge. Du bekommst Hook, Gefühl, Tipp und Aufruf. Die Häkchen zeigen, was schon passt.", "5 Minuten"],
+  ["new", "Reel filmen und schneiden", "Film dich mit dem iPad und tipp auf „Neues Reel“. Die App schneidet Ähs und Pausen raus. Oben im Cutting Studio gehst du die Schritte 1 bis 8 einfach der Reihe nach durch.", "10 bis 20 Minuten"],
+  ["hook:sec-caption", "Caption fertig machen", "Schritt 8 „Veröffentlichen“: Stil wählen, Keyword eintragen, kopieren. Deine Hashtags sind schon dabei.", "2 Minuten"],
+  ["plan", "Planen und posten", "Leg das Reel in den Planer. Dort tippst du auf „An Instagram geben“, fügst die Caption ein und planst es in Instagram.", "3 Minuten"],
+];
+const AREAS = [
+  ["Start, Meine Marke, Mein Planer", [["home", "Start", "Deine Reels und der schnelle Weg zu einem neuen Video."], ["brand", "Meine Marke", "Dein Markenprofil mit Tabuwörtern, Keywords und Hashtags. Alle Texte halten sich daran."], ["plan", "Mein Planer", "Dein Kalender. Hier landen Reels, Karussells und Pläne aus den Werkzeugen."]]],
+  ["Das Fundament", [["social:stimme", "Marke & Stimme", "Wie du sprichst. Wird an jeden Text und jeden Auftrag für Claude angehängt."], ["social:profil", "Profil-Check", "Prüft Name und Bio und gibt dir einen Wert bis 100, mit Vorschlag für eine bessere Bio."], ["social:prompts", "Prompt-Bibliothek", "15 fertige Aufträge für Claude. Tippen, und Claude öffnet sich mit dem Auftrag."]]],
+  ["Social-Media-Werkzeuge", [["studio", "Cutting Studio", "Dein Reel schneiden. Oben die Schritte 1 bis 8, von Import bis Veröffentlichen."], ["social:repurpose", "Content-Remixer", "Macht aus einem fertigen Reel ein Karussell und eine Story-Reihe."], ["carousel", "Karussell-Studio", "Folien gestalten und als Bilder speichern."], ["text", "Text-Reel-Studio", "Reels ohne Sprechen: nur Text auf einem Video oder Bild."], ["social:story", "Story-Ablauf", "6 bis 7 Stories mit Umfrage und Frage-Sticker."], ["social:angebot", "Dein Angebot", "Dein Angebot klar in Worte fassen, mit Post-Text und Highlight."]]],
+  ["Instagram-Helfer", [["social", "Alle Helfer", "Alle Werkzeuge auf einer Seite."], ["social:caption", "Caption, Hook-Check, Viral-Check", "Texte schreiben und prüfen, bevor du postest."], ["social:plan", "Content-Plan und Audit", "Plan für mehrere Wochen, und ein Blick, was bei dir gut lief."], ["social:comment", "Kommentare, Antworten, Nachrichten", "Texte für den Austausch, die nicht nach Bot klingen."], ["social:human", "KI-Sprache entschärfen", "Macht einen Text wieder menschlich."]]],
+  ["Feinschliff im Reel", [["look:sec-look", "Untertitel, Bild, Licht, Geräusche, Cover …", "Die Details im Reel. Brauchst du nur, wenn du etwas genauer einstellen willst."]]],
+];
+function renderGuide() {
+  window.scrollTo(0, 0);
+  $("socBody").innerHTML = `
+    <section class="hero"><div class="eyebrow">So geht's</div><h1>Dein Weg zum <em>fertigen Beitrag</em></h1>
+      <p class="sub">Du musst nicht alles nutzen. Folge einfach diesen sechs Schritten. Tipp auf einen Schritt, dann springt die App genau dorthin.</p></section>
+    <div class="flow">${FLOW.map(([go, t, d, z], i) => `<button class="flowstep" data-go="${go}"><span>${i + 1}</span><div><b>${t}</b><p>${d}</p><small>${z}</small></div><em>Öffnen →</em></button>`).join("")}</div>
+    <section class="card howto2"><div class="eyebrow">Gut zu wissen</div>
+      <p><b>„Vorschlag erstellen“</b> ist kostenlos und geht sofort. <b>„In Claude öffnen“</b> öffnet die Claude-App mit einem fertigen Auftrag. Steht er dort nicht schon drin, tippst du lange ins Eingabefeld und wählst „Einsetzen“.</p>
+      <p><b>Chat mit Claude</b> (unten im Cutting Studio und in den Werkzeugen): Frag etwas, und Claude bekommt deine Stimme und dein Reel gleich mit.</p>
+      <p>Alles wird nur auf diesem iPad gespeichert.</p></section>
+    <h3 class="soc-grp">Was steckt wo?</h3>
+    ${AREAS.map(([g, items]) => `<div class="area"><div class="eyebrow">${g}</div>${items.map(([go, n, d]) => `<button class="arow" data-go="${go}"><b>${n}</b><span>${d}</span></button>`).join("")}</div>`).join("")}`;
+  $("socBody").querySelectorAll("[data-go]").forEach(b => b.onclick = () => h.goSide(b.dataset.go));
+  try { localStorage.setItem("osea-guide", "1"); } catch {}
+}
+
 function renderVoice() {
   window.scrollTo(0, 0);
   $("socBody").innerHTML = `<button class="ghost small back" id="socBack">← Alle Werkzeuge</button>
