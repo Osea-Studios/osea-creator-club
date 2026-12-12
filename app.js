@@ -5,7 +5,8 @@ import { decodeLong } from "./audio-extract.js";
 import { hookIdeas, guessTopic, captionDraft, hookCards, HOOK_KINDS, captionBuild, CAPTION_STYLES } from "./hooks.js";
 import { PROFILE_TEXT, TABOO_TEXT, KEYWORDS_TEXT, HASHTAGS_TEXT, THEMES, findTaboo, matchTheme } from "./profil.js";
 import { initTextReel } from "./textreel.js";
-import { initStudio, openPlanner, carouselFromReel } from "./studio.js";
+import { initStudio, openPlanner, carouselFromReel, newCarousel } from "./studio.js";
+import { initSocial, openSocial, chatClaude } from "./social.js";
 import { FILTERS, filterCss, tintColor, analyzeLight, drawItems, syncItemVideos, drawBadge, drawFiltered, activeItems, isVideoKind,
          SFX, MUSIC, makeSfx, makeMusic, wavBlob, speakingAt } from "./media.js";
 
@@ -125,7 +126,8 @@ async function libRemove(id) {
 }
 
 function toast(msg, ms = 3500) { const t = $("toast"); t.textContent = msg; t.classList.remove("hidden"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.add("hidden"), ms); }
-function show(view) { for (const v of ["home", "prep", "edit", "carousel", "plan", "text"]) $("view-" + v).classList.toggle("hidden", v !== view); }
+function show(view) { for (const v of ["home", "prep", "edit", "carousel", "plan", "text", "social"]) $("view-" + v).classList.toggle("hidden", v !== view); document.body.dataset.view = view;
+  const cb = $("chatbar"); if (cb) { const host = view === "edit" ? document.querySelector("#view-edit .right") : document.body; if (cb.parentElement !== host) host.appendChild(cb); } }
 const fmt = (t) => { t = Math.max(0, t || 0); return Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0"); };
 
 // ------------------------------------------------------------ Einstellungen & Schriften
@@ -877,7 +879,7 @@ function showTab(name) {
   else if (S.cvV) { S.cvV.removeAttribute("src"); S.cvV.load(); S.cvV = null; } // Speicher freigeben
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("hidden", t.id !== "tab-" + name));
-  markSide({ schnitt: "schnitt", look: "look:sec-mood", extras: "extras:sec-musik", hook: "hook:sec-hook", export: "export:sec-render" }[name]);
+  markSide({ schnitt: "schnitt:sec-import", look: "look:sec-mood", extras: "extras:sec-broll", hook: "hook:sec-hook", export: "export:sec-render" }[name]);
 }
 // ------------------------------------------------------------ Teil 2: Felder, Versionen, Serie
 function ensureFields(p) {
@@ -1547,6 +1549,9 @@ async function saveSettings() {
 
 // ------------------------------------------------------------ Seitenleiste: alle Funktionen auf einen Blick
 function markSide(go) {
+  document.querySelectorAll("#stepbar button").forEach(b => b.classList.toggle("active", b.dataset.go === go));
+  const inStudio = go && /^(schnitt|look|extras|hook|export)/.test(go);
+  const st = document.querySelector('#side [data-go="studio"]'); if (st) st.classList.toggle("open", !!inStudio);
   document.querySelectorAll("#side .gi button").forEach(b => {
     const on = b.dataset.go === go; b.classList.toggle("active", on);
     if (on) { const g = b.closest(".grp"); if (g && !g.classList.contains("open")) toggleGrp(g, true); }
@@ -1561,9 +1566,10 @@ function initSide() {
   let closed = []; try { closed = JSON.parse(localStorage.getItem("osea-side") || "[]"); } catch {}
   document.querySelectorAll("#side .grp").forEach(g => {
     g.classList.toggle("open", !closed.includes(g.dataset.grp));
-    g.querySelector(".gh").onclick = () => toggleGrp(g, !g.classList.contains("open"));
+    const gh = g.querySelector(".gh"); if (!gh) { g.classList.add("open"); return; }
+    gh.onclick = () => toggleGrp(g, !g.classList.contains("open"));
   });
-  document.querySelectorAll("#side [data-go]").forEach(b => b.onclick = () => goSide(b.dataset.go));
+  document.querySelectorAll("#side [data-go], #stepbar [data-go]").forEach(b => b.onclick = () => goSide(b.dataset.go));
 }
 function closeSide() { document.body.classList.remove("side-open"); }
 async function goSide(go) {
@@ -1573,6 +1579,8 @@ async function goSide(go) {
   if (go === "text") { pauseAll(); window.App.openTextReels(); markSide(go); return; }
   if (go === "carousel") { pauseAll(); window.App.openCarousels(); markSide(go); return; }
   if (go === "plan") { pauseAll(); openPlanner(); markSide(go); return; }
+  if (go === "social" || go.startsWith("social:")) { await openSocial(go.split(":")[1] || "home"); markSide(go); return; }
+  if (go === "studio") go = "schnitt:sec-import";
   if (go === "settings") { openSettings(); setTimeout(() => $("settings").scrollTo(0, $("sec-brand").nextElementSibling.offsetTop - 20), 30); return; }
   if (go === "brand") { openSettings(); $("settings").scrollTo(0, 0); return; }
   // Funktionen im Reel: falls keins offen ist, das zuletzt bearbeitete öffnen
@@ -1587,12 +1595,29 @@ async function goSide(go) {
   if (tab === "schnitt") setBoard(sec === "board" ? "board" : "text");
   markSide(go);
   const el = sec && sec.startsWith("sec-") ? $(sec) : null;
-  setTimeout(() => (el || $("tabs")).scrollIntoView({ behavior: "smooth", block: "start" }), 30);
+  setTimeout(() => (el && sec !== "sec-import" ? el : $("projName")).scrollIntoView({ behavior: "smooth", block: "start" }), 30);
 }
+
+// ------------------------------------------------------------ Chat mit Claude
+async function chat(e) {
+  e.preventDefault();
+  const q = $("chatIn").value.trim(); if (!q) { $("chatIn").focus(); return; }
+  let ctx = "";
+  if (S.project && !$("view-edit").classList.contains("hidden")) {
+    ctx = `Es geht um mein Reel „${S.project.name}“.\nGesprochener Text: ${transcriptText().slice(0, 3000)}` +
+      (S.project.hook && S.project.hook.text ? `\nHook: ${S.project.hook.text}` : "") + (S.project.caption ? `\nCaption: ${S.project.caption.slice(0, 1500)}` : "");
+  }
+  const r = chatClaude(q, ctx);
+  if (!r) { $("chatIn").value = ""; return; }
+  $("chatAns").classList.remove("hidden"); $("chatText").textContent = "Claude denkt nach …";
+  try { $("chatText").textContent = await r; $("chatIn").value = ""; }
+  catch (err) { $("chatText").textContent = "Das hat nicht geklappt: " + err.message; }
+}
+async function askText(prompt) { return (await ask(prompt, { type: "object", properties: { text: { type: "string" } }, required: ["text"], additionalProperties: false })).text; }
 
 // ------------------------------------------------------------ Los geht's
 async function _debugWords(id, words) { const p = await getProject(id); p.words = words; p.status = "bereit"; await putProject(p); openProject(id); }
-window.App = { freeHooks, freeCaption, _stats: () => ({ swaps: S.swaps || 0, jumps: S.jumps || 0, segs: S.segments.length }), planThisReel: async () => { await saveNow(); pauseAll(); openPlanner({ title: S.project.name, kind: "Reel", ref: S.project.id, status: S.project.rendered ? "Fertig" : "In Arbeit", note: S.project.caption || "" }); },
+window.App = { chat, openSocial, freeHooks, freeCaption, _stats: () => ({ swaps: S.swaps || 0, jumps: S.jumps || 0, segs: S.segments.length }), planThisReel: async () => { await saveNow(); pauseAll(); openPlanner({ title: S.project.name, kind: "Reel", ref: S.project.id, status: S.project.rendered ? "Fertig" : "In Arbeit", note: S.project.caption || "" }); },
   reelToCarousel: async () => { try { pauseAll(); await carouselFromReel(S.project.name, transcriptText()); } catch (e) { toast(e.message, 7000); } }, addVariant, variantsFromIdeas, renderVariants, autoLight, copyStyleFrom, whooshCuts, addTextSticker, gifSearch, saveCover, newVersion, nextPart, dictNow, setBoard, retry, _debugWords, home, openSettings, closeSettings, saveSettings, retranscribe, goSide, saveMood, togglePlay, resetCuts, kiHooks, kiCaption, copyCaption, render, cover, rename, shareReel };
 (async function init() {
   try { await loadSettings(); } catch (e) { toast("Der Speicher im Browser ist nicht verfügbar (privates Surfen?)."); return; }
@@ -1618,6 +1643,8 @@ window.App = { freeHooks, freeCaption, _stats: () => ({ swaps: S.swaps || 0, jum
     musicOptions: async (sel, val) => { const songs = (await libList()).filter(x => x.kind === "audio");
       sel.innerHTML = `<option value="">Keine Musik</option>` + MUSIC.map(x => `<option value="built:${x.id}">${x.name}</option>`).join("") + songs.map(x => `<option value="lib:${x.id}">${esc(x.name)}</option>`).join("");
       sel.value = val || ""; } });
+  initSocial({ kvGet, kvPut, settings: () => S.settings, toast, show, pause: pauseAll, markSide, getProject, listProjects: async () => (await allProjects()).sort((a, b) => b.created - a.created),
+    newCarousel: (sl, n) => { pauseAll(); return newCarousel(sl, n); }, openPlanner: () => openPlanner(), askText });
   $("s_fontFile").onchange = (e) => e.target.files[0] && addFont(e.target.files[0]);
   document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
   document.querySelectorAll("#clickMode button").forEach(b => b.onclick = () => {

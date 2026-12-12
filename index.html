@@ -39,63 +39,76 @@
 <aside class="side" id="side">
   <div class="side-brand" onclick="App.home()"><img src="icons/logo.png" alt=""><div><b id="sideName">Oséa</b><em>Cutter</em></div></div>
   <button class="side-cta" data-go="new">＋ Neues Reel</button>
-  <div class="grp" data-grp="start">
-    <button class="gh" type="button"><span class="gt">Übersicht</span><span class="car">⌄</span></button>
+  <div class="grp open flat" data-grp="top">
     <div class="gi">
-      <button data-go="home"><i>▣</i>Meine Reels</button>
-      <button data-go="text"><i>T</i>Text-Reel ohne Sprechen</button>
+      <button data-go="home"><i>⌂</i>Start</button>
+      <button data-go="brand"><i>♢</i>Meine Marke</button>
+      <button data-go="plan"><i>◷</i>Mein Planer</button>
     </div>
   </div>
-  <div class="grp" data-grp="schnitt">
-    <button class="gh" type="button"><span class="n">01</span><span class="gt">Schnitt &amp; Ton</span><span class="car">⌄</span></button>
+  <div class="grp" data-grp="fundament">
+    <button class="gh" type="button"><span class="gt">Das Fundament</span><span class="car">⌄</span></button>
     <div class="gi">
-      <button data-go="schnitt"><i>✂</i>Wörter antippen</button>
+      <button data-go="social:stimme"><i>❦</i>Marke &amp; Stimme</button>
+      <button data-go="social:profil"><i>◉</i>Profil-Check</button>
+      <button data-go="social:prompts"><i>❡</i>Prompt-Bibliothek</button>
+    </div>
+  </div>
+  <div class="grp" data-grp="werkzeuge">
+    <button class="gh" type="button"><span class="gt">Social-Media-Werkzeuge</span><span class="car">⌄</span></button>
+    <div class="gi">
+      <button data-go="studio"><i>✂</i>Cutting Studio</button>
+      <div class="sub" id="sideSteps">
+        <button data-go="schnitt:sec-import"><span>01</span>Import</button>
+        <button data-go="hook:sec-hook"><span>02</span>Hooks</button>
+        <button data-go="look:sec-mood"><span>03</span>Look</button>
+        <button data-go="schnitt:sec-words"><span>04</span>Schnitt</button>
+        <button data-go="extras:sec-broll"><span>05</span>Effekte</button>
+        <button data-go="extras:sec-musik"><span>06</span>Ton</button>
+        <button data-go="export:sec-render"><span>07</span>Rendern</button>
+        <button data-go="hook:sec-caption"><span>08</span>Veröffentlichen</button>
+      </div>
+      <button data-go="social:repurpose"><i>⟲</i>Content-Remixer</button>
+      <button data-go="carousel"><i>▤</i>Karussell-Studio</button>
+      <button data-go="text"><i>T</i>Text-Reel-Studio</button>
+      <button data-go="social:story"><i>◐</i>Story-Ablauf</button>
+      <button data-go="social:angebot"><i>◇</i>Dein Angebot</button>
+    </div>
+  </div>
+  <div class="grp" data-grp="insta">
+    <button class="gh" type="button"><span class="gt">Instagram-Helfer</span><span class="car">⌄</span></button>
+    <div class="gi">
+      <button data-go="social"><i>✦</i>Alle Helfer</button>
+      <button data-go="social:reel"><i>▶</i>Reel-Skript</button>
+      <button data-go="social:caption"><i>✎</i>Caption</button>
+      <button data-go="social:hook"><i>★</i>Hook-Check</button>
+      <button data-go="social:viral"><i>◎</i>Viral-Check</button>
+      <button data-go="social:plan"><i>▦</i>Content-Plan</button>
+      <button data-go="social:audit"><i>⚖</i>Audit</button>
+      <button data-go="social:comment"><i>❝</i>Kommentare</button>
+      <button data-go="social:reply"><i>↩</i>Antworten</button>
+      <button data-go="social:dm"><i>✉</i>Nachrichten</button>
+      <button data-go="social:human"><i>✧</i>KI-Sprache entschärfen</button>
+    </div>
+  </div>
+  <div class="grp" data-grp="fein">
+    <button class="gh" type="button"><span class="gt">Feinschliff im Reel</span><span class="car">⌄</span></button>
+    <div class="gi">
       <button data-go="schnitt:board"><i>▦</i>Storyboard</button>
-      <button data-go="extras:sec-musik"><i>♪</i>Musik</button>
-      <button data-go="extras:sec-sfx"><i>◉</i>Geräusche</button>
-    </div>
-  </div>
-  <div class="grp" data-grp="text">
-    <button class="gh" type="button"><span class="n">02</span><span class="gt">Text im Bild</span><span class="car">⌄</span></button>
-    <div class="gi">
-      <button data-go="look:sec-mood"><i>◈</i>Dein Look</button>
+      <button data-go="schnitt:sec-cuts"><i>◌</i>Schnitte reinhören</button>
       <button data-go="look:sec-look"><i>Aa</i>Untertitel</button>
-      <button data-go="hook:sec-hook"><i>❝</i>Hooks</button>
-      <button data-go="hook:sec-end"><i>▭</i>Endtafel</button>
-    </div>
-  </div>
-  <div class="grp" data-grp="gestalt">
-    <button class="gh" type="button"><span class="n">03</span><span class="gt">Gestaltung</span><span class="car">⌄</span></button>
-    <div class="gi">
       <button data-go="look:sec-bild"><i>◐</i>Bild &amp; Zoom</button>
       <button data-go="look:sec-licht"><i>☀</i>Licht &amp; Farbe</button>
-      <button data-go="extras:sec-broll"><i>▶</i>B-Roll &amp; Bilder</button>
+      <button data-go="extras:sec-sfx"><i>◉</i>Geräusche</button>
       <button data-go="extras:sec-sticker"><i>★</i>Sticker &amp; GIFs</button>
-    </div>
-  </div>
-  <div class="grp" data-grp="fertig">
-    <button class="gh" type="button"><span class="n">04</span><span class="gt">Fertig machen</span><span class="car">⌄</span></button>
-    <div class="gi">
-      <button data-go="hook:sec-caption"><i>✎</i>Caption</button>
+      <button data-go="hook:sec-end"><i>▭</i>Endtafel</button>
       <button data-go="export:sec-cover"><i>▧</i>Cover</button>
-      <button data-go="export:sec-render"><i>⬇</i>Reel erstellen</button>
+      <button data-go="export:sec-tests"><i>⚖</i>Test-Reels</button>
       <button data-go="export:sec-versions"><i>⧉</i>Versionen &amp; Serie</button>
     </div>
   </div>
-  <div class="grp" data-grp="posten">
-    <button class="gh" type="button"><span class="n">05</span><span class="gt">Posten &amp; Planen</span><span class="car">⌄</span></button>
-    <div class="gi">
-      <button data-go="export:sec-tests"><i>⚖</i>Test-Reels</button>
-      <button data-go="carousel"><i>▤</i>Karussell</button>
-      <button data-go="plan"><i>◷</i>Content-Planer</button>
-    </div>
-  </div>
-  <div class="grp" data-grp="marke">
-    <button class="gh" type="button"><span class="gt">Marke</span><span class="car">⌄</span></button>
-    <div class="gi">
-      <button data-go="brand"><i>♢</i>Meine Marke</button>
-      <button data-go="settings"><i>⚙</i>Einstellungen</button>
-    </div>
+  <div class="grp open flat" data-grp="bottom">
+    <div class="gi"><button data-go="settings"><i>⚙</i>Einstellungen</button></div>
   </div>
 </aside>
 <div class="side-back" id="sideBack"></div>
@@ -112,6 +125,8 @@
       <div><span>4</span><b>Einplanen</b><small>Caption steht schon da.</small></div>
     </div>
   </section>
+
+  <section class="banner soc-banner"><div><b>Neu: Social-Media-Studio</b><br><small>Skripte, Captions, Stories, Angebot, Kommentare und Pläne. In deiner Stimme, kostenlos.</small></div><button onclick="App.goSide('social')">Öffnen →</button></section>
 
   <section class="card">
     <div class="eyebrow">Schritt 1</div><h2>Wie soll <em>geschnitten</em> werden?</h2>
@@ -157,6 +172,16 @@
 
 <!-- Editor -->
 <main id="view-edit" class="view hidden">
+  <nav class="stepbar" id="stepbar">
+        <button data-go="schnitt:sec-import"><span>1</span>Import</button>
+        <button data-go="hook:sec-hook"><span>2</span>Hooks</button>
+        <button data-go="look:sec-mood"><span>3</span>Look</button>
+        <button data-go="schnitt:sec-words"><span>4</span>Schnitt</button>
+        <button data-go="extras:sec-broll"><span>5</span>Effekte</button>
+        <button data-go="extras:sec-musik"><span>6</span>Ton</button>
+        <button data-go="export:sec-render"><span>7</span>Rendern</button>
+        <button data-go="hook:sec-caption"><span>8</span>Veröffentlichen</button>
+      </nav>
   <div class="editor">
     <div class="left">
       <div class="phone" id="phone">
@@ -175,7 +200,7 @@
 
     <div class="right">
       <input class="title-input" id="projName" onchange="App.rename(this.value)">
-      <div class="tabs" id="tabs">
+      <div class="tabs hidden" id="tabs">
         <button data-tab="schnitt" class="active"><span>01</span>Schnitt</button>
         <button data-tab="look"><span>02</span>Look</button>
         <button data-tab="extras"><span>03</span>Extras</button>
@@ -185,7 +210,9 @@
 
       <!-- Schnitt -->
       <section class="tab" id="tab-schnitt">
+        <h3 id="sec-import">Import <small>Dein Video ist drin. Hier wählst du, wie streng geschnitten wird.</small></h3>
         <div class="row wrap" id="cutModesSmall"></div>
+        <div class="row wrap"><button class="ghost small" onclick="App.goSide('new')">＋ Anderes Video</button><button class="ghost small" onclick="App.retranscribe()">Text neu erkennen</button></div>
         <div class="tool-row">
           <span class="lbl">Ansicht:</span>
           <div class="seg" id="viewMode">
@@ -195,6 +222,7 @@
         </div>
         <div id="board" class="board hidden"></div>
         <div id="textView">
+        <h3 id="sec-words">Schnitt <small>Tipp ein Wort an. Durchgestrichen fliegt raus.</small></h3>
         <div class="tool-row">
           <span class="lbl">Wort antippen:</span>
           <div class="seg" id="clickMode">
@@ -556,6 +584,7 @@
 </main>
 
 <!-- Planer -->
+<main id="view-social" class="view hidden"><div id="socBody"></div></main>
 <main id="view-plan" class="view hidden">
   <section class="hero"><div class="eyebrow">Posten &amp; Planen</div><h1>Content <em>einplanen</em></h1><p class="sub" id="planStats"></p></section>
   <section class="card">
@@ -604,6 +633,13 @@
 </main>
 
 <!-- Einstellungen -->
+<!-- Chat mit Claude -->
+<form class="chatbar" id="chatbar" onsubmit="App.chat(event)">
+  <img src="icons/logo.png" alt="">
+  <input id="chatIn" autocomplete="off" placeholder="Chat mit Claude: frag etwas zu deinem Reel oder Post …">
+  <button type="submit">Fragen</button>
+</form>
+<div class="chatans hidden" id="chatAns"><button class="ghost small" onclick="document.getElementById('chatAns').classList.add('hidden')">✕</button><div class="eyebrow">Claude</div><div id="chatText"></div></div>
 <div class="modal hidden" id="settings">
   <div class="modal-box">
     <div class="brandhead" id="sec-brand">

@@ -1,0 +1,581 @@
+// Social-Media-Studio: Werkzeuge für Instagram in deiner Stimme.
+// Alles läuft kostenlos im Browser (Vorlagen + Prüfungen). Für jedes Werkzeug gibt es zusätzlich einen
+// fertigen Auftrag („Prompt“) für Claude zum Kopieren. Mit Claude-Schlüssel geht es auch direkt.
+import { THEMES, WEEK, CTAS, findTaboo, matchTheme } from "./profil.js";
+
+let h = null; // Helfer aus app.js
+const $ = (id) => document.getElementById(id);
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+const shuffle = (a) => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
+const esc = (t) => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const uid = () => Math.random().toString(36).slice(2, 9);
+const lines = (t) => String(t || "").split("\n").map(x => x.trim()).filter(Boolean);
+const words = (t) => String(t || "").split(/\s+/).filter(Boolean);
+
+// ------------------------------------------------------------ Meine Stimme (wie voice.md)
+const VOICE_FIELDS = [
+  ["ansprache", "Ansprache", "Duzt du? Wie sprichst du deine Leserin an?"],
+  ["nie", "Wörter, die ich nie benutze", "Ein Wort pro Zeile"],
+  ["typisch", "Wörter, die typisch für mich sind", "Ein Wort pro Zeile"],
+  ["anfaenge", "So fange ich Sätze an", "Ein Satzanfang pro Zeile"],
+  ["thema", "Mein Thema", "Worüber du sprichst"],
+  ["zielgruppe", "Für wen ich schreibe", "Deine Wunschkundin"],
+  ["nogos", "Was ich nie tun würde", "Ein Punkt pro Zeile"],
+  ["beispiel", "So klinge ich (2–3 echte Sätze von mir)", "Kopier hier ein paar Sätze aus Captions oder Sprachnachrichten rein"],
+];
+function defaultVoice(settings) {
+  return {
+    ansprache: "Ich duze. Ich spreche jede Frau direkt an, ruhig und warm, aus meiner Sicht („auf meiner Liege“, „meine Tools“).",
+    nie: (settings.taboo || "").trim(),
+    typisch: "ankommen\nloslassen\nspüren\nNervensystem\nGewebe\nRhythmus\nEntlastung\nRegulation\nKörpergefühl\nStille\nOséa Welt",
+    anfaenge: "Kennst du das …\nAuf meiner Liege …\nDein Körper …\nVielleicht …\nIch sehe oft …",
+    thema: "Maderotherapie und Lymphaktivierung in Mainz, mit Fokus auf Körper und Nervensystem. Dazu Kakao-Rituale und Auszeiten für Frauen.",
+    zielgruppe: "Frauen zwischen 30 und 55 in Mainz und Umgebung, die funktionieren, viel tragen und sich kaum noch spüren.",
+    nogos: "keine gespielte Begeisterung\nkeine Versprechen, die ich nicht halten kann\nkeine Preise in Posts\nkeine Abnehm- oder Beauty-Versprechen\nkein Verkaufsstress",
+    beispiel: "Du wirst nicht verändert, du wirst begleitet, bis du dich wieder spürst.\nKomm an. Lass los. Spür dich.",
+  };
+}
+let voice = null;
+async function loadVoice() { voice = (await h.kvGet("voice")) || defaultVoice(h.settings()); return voice; }
+function voiceMd(v = voice) {
+  const list = (t) => lines(t).map(x => "- " + x).join("\n") || "- …";
+  return `# So klinge ich\n\n## Ansprache\n${v.ansprache || "…"}\n\n## Wörter, die ich nie benutze\n${list(v.nie)}\n\n## Wörter, die typisch für mich sind\n${list(v.typisch)}\n\n## So fange ich Sätze an\n${list(v.anfaenge)}\n\n## Mein Thema\n${v.thema || "…"}\n\n## Für wen ich schreibe\n${v.zielgruppe || "…"}\n\n## Was ich nie tun würde\n${list(v.nogos)}\n\n## So klinge ich wirklich\n${v.beispiel || "…"}`;
+}
+function voiceFill(v = voice) {
+  const done = VOICE_FIELDS.filter(([k]) => String(v[k] || "").trim().length > 8).length;
+  return Math.round(done / VOICE_FIELDS.length * 100);
+}
+const wunsch = () => (voice && voice.zielgruppe) || "Frauen, die viel tragen";
+const tabooList = () => [h.settings().taboo || "", voice ? voice.nie : ""].join("\n");
+
+// ------------------------------------------------------------ 26 Hook-Formeln (eigene Worte, Thema bleibt grammatisch sicher)
+export const HOOK_FORMULAS = [
+  ["Der Fehler", "Der häufigste Fehler beim Thema {T}"],
+  ["Mythos", "{T}: Das stimmt so leider nicht"],
+  ["Geständnis", "Beim Thema {T} lag ich lange falsch"],
+  ["POV", "POV: Du verstehst beim Thema {T} endlich deinen Körper"],
+  ["Warum-Frage", "{T}: Warum hilft Ausruhen allein nicht?"],
+  ["Zahl", "3 Dinge zum Thema {T}, die dir keiner sagt"],
+  ["Gegen den Rat", "Alle sagen: Reiß dich zusammen. Ich sage: Spür hin"],
+  ["Neugier", "Was beim Thema {T} in deinem Körper passiert"],
+  ["Zeichen", "5 Zeichen, dass dein Körper beim Thema {T} Hilfe braucht"],
+  ["Vorher-Gefühl", "So fühlt es sich an, wenn {T} endlich leichter wird"],
+  ["Du-Spiegel", "Du funktionierst. Aber spürst du dich noch?"],
+  ["Erlaubnis", "Du darfst beim Thema {T} langsamer machen"],
+  ["Liege-Moment", "Auf meiner Liege höre ich beim Thema {T} immer denselben Satz"],
+  ["Ehrlich", "Ehrlich gesagt: {T} ist kein Zeichen von Schwäche"],
+  ["Stopp", "Stopp. Lies das, bevor du heute wieder alles trägst"],
+  ["Frage an dich", "Wann hast du dich zuletzt wirklich gespürt?"],
+  ["Kontrast", "Nicht mehr Disziplin, sondern mehr Ruhe. Beim Thema {T} zählt das"],
+  ["Kleines Ritual", "Ein Ritual für heute Abend, wenn {T} dich begleitet"],
+  ["Wissen", "Was dein Gewebe mit dem Thema {T} zu tun hat"],
+  ["Geheimtipp", "Das mache ich selbst, wenn {T} zurückkommt"],
+  ["Missverständnis", "Das größte Missverständnis beim Thema {T}"],
+  ["Erwartung", "Ich dachte, {T} wäre normal. Dann kam dieser Moment"],
+  ["Für dich, wenn", "Für dich, wenn {T} dich gerade begleitet"],
+  ["Vergleich", "Kaffee oder Pause? Was beim Thema {T} wirklich hilft"],
+  ["Abend", "Wenn es abends ruhig wird und {T} lauter wird"],
+  ["Einladung", "Lass uns heute über {T} reden. Ganz in Ruhe"],
+];
+const fillT = (tpl, t) => tpl.replace(/\{T\}/g, t || "Anspannung");
+
+// ------------------------------------------------------------ Lokale Prüfungen
+const AI_PHRASES = [
+  ["in der heutigen schnelllebigen welt", 3], ["tauche ein", 3], ["tauch ein", 3], ["entdecke die", 2], ["entdecke, wie", 2], ["es ist wichtig zu beachten", 3],
+  ["zusammenfassend", 2], ["nicht nur", 1], ["sondern auch", 1], ["ganzheitlich", 1], ["game-changer", 3], ["gamechanger", 3], ["revolutionär", 2],
+  ["auf das nächste level", 3], ["aufs nächste level", 3], ["unvergesslich", 2], ["eintauchen", 2], ["vielfältig", 1], ["maßgeschneidert", 2],
+  ["in diesem beitrag", 2], ["lass uns gemeinsam", 2], ["du bist nicht allein", 1], ["optimal", 1], ["innovativ", 2], ["nahtlos", 2],
+  ["zudem", 1], ["darüber hinaus", 2], ["letztendlich", 1], ["es lohnt sich", 1], ["egal ob", 1], ["entfessle", 3], ["transformiere", 2], ["transformation", 1],
+  ["reise", 1], ["schlüssel zu", 2], ["ultimative", 2], ["bahnbrechend", 3], ["essenziell", 2], ["von entscheidender bedeutung", 3], ["in einer welt, in der", 3],
+];
+export function aiCheck(text) {
+  const t = " " + String(text || "").toLowerCase() + " ";
+  const hits = []; let pts = 0;
+  for (const [p, w] of AI_PHRASES) if (t.includes(p)) { hits.push(p); pts += w; }
+  const dashes = (text.match(/—|–/g) || []).length; if (dashes) { hits.push(`${dashes}× Gedankenstrich`); pts += Math.min(4, dashes); }
+  const bangs = (text.match(/!/g) || []).length; if (bangs > 3) { hits.push(`${bangs}× Ausrufezeichen`); pts += 2; }
+  const emo = (text.match(/🚀|✨|💡|🔥|👉|✅/gu) || []).length; if (emo > 4) { hits.push(`${emo} Werbe-Emojis`); pts += 2; }
+  const wc = Math.max(20, words(text).length);
+  const score = Math.min(100, Math.round(pts / wc * 400));
+  return { score, hits };
+}
+const HUMAN_MAP = [
+  [/in der heutigen schnelllebigen welt,?\s*/gi, ""], [/in einer welt, in der/gi, "Wenn"], [/tauch(e)? ein in/gi, "Schau dir"], [/entdecke,? wie/gi, "So"],
+  [/es ist wichtig zu beachten,? dass/gi, "Wichtig:"], [/zusammenfassend( lässt sich sagen)?,?/gi, "Kurz gesagt:"], [/game-?changer/gi, "große Hilfe"],
+  [/revolutionär(e|en|es)?/gi, "neu"], [/auf(s| das) nächste level/gi, "weiter"], [/darüber hinaus/gi, "Außerdem"], [/letztendlich/gi, "am Ende"],
+  [/entfessle/gi, "zeig"], [/ultimative(n|r|s)?/gi, ""], [/bahnbrechend(e|en|es)?/gi, "neu"], [/essenziell/gi, "wichtig"],
+  [/von entscheidender bedeutung/gi, "wichtig"], [/maßgeschneidert(e|en|es)?/gi, "passend"], [/nahtlos(e|en|es)?/gi, "einfach"],
+  [/\s?[—–]\s?/g, ". "], [/!{2,}/g, "!"], [/ {2,}/g, " "],
+];
+export function humanize(text) {
+  let t = String(text || "");
+  for (const [a, b] of HUMAN_MAP) t = t.replace(a, b);
+  // nicht nur … sondern auch → zwei kurze Sätze
+  t = t.replace(/nicht nur ([^,.]+?),? sondern auch ([^,.]+)/gi, "$1. Und $2");
+  t = t.replace(/\.\s*\./g, ".").replace(/\.\s+([a-zäöü])/g, (m, c) => ". " + c.toUpperCase());
+  return t.trim();
+}
+export function hookScore(hook) {
+  const t = String(hook || "").trim(), lw = t.toLowerCase(), n = words(t).length, tips = [], good = [];
+  let s = 50;
+  if (!t) return { score: 0, good, tips: ["Schreib zuerst einen Hook."] };
+  if (n >= 4 && n <= 12) { s += 12; good.push("Gute Länge"); } else if (n > 16) { s -= 12; tips.push("Kürzer: höchstens 12 Wörter, damit man ihn in 2 Sekunden liest."); } else if (n < 4) { s -= 6; tips.push("Etwas mehr Inhalt, sonst versteht man nicht, worum es geht."); }
+  if (/\b(du|dein|deine|dich|dir)\b/i.test(t)) { s += 8; good.push("Spricht dich direkt an"); } else tips.push("Sprich sie direkt an („du“, „dein“).");
+  if (/\?/.test(t)) { s += 6; good.push("Offene Frage"); }
+  if (/\d/.test(t)) { s += 6; good.push("Konkrete Zahl"); }
+  if (/(fehler|nie|niemand|keiner|ehrlich|warum|endlich|geheim|stopp|missverständnis|wirklich|falsch|statt|sondern)/i.test(lw)) { s += 8; good.push("Weckt Neugier"); } else tips.push("Mehr Spannung: ein Widerspruch, ein Fehler oder eine offene Frage.");
+  if (/(müde|erschöpft|schwer|leicht|spür|ruhe|anspann|trag|abend|körper|beine|bauch|nerv)/i.test(lw)) { s += 6; good.push("Körperlich konkret"); }
+  if (/^(hallo|hey|hi|heute|in diesem video|willkommen|so ihr lieben)/i.test(lw)) { s -= 15; tips.push("Nicht mit „Hallo“ oder „Heute“ starten, direkt mit dem Kern."); }
+  const ai = aiCheck(t); if (ai.hits.length) { s -= 10; tips.push("Klingt nach KI: " + ai.hits.join(", ")); }
+  const tb = findTaboo(t, tabooList()); if (tb.length) { s -= 20; tips.push("Passt nicht zu deiner Marke: " + tb.join(", ")); }
+  return { score: Math.max(0, Math.min(100, s)), good, tips };
+}
+function beatsCheck(script, seconds) {
+  const t = String(script || "").toLowerCase(), out = [];
+  const has = (re) => re.test(t);
+  out.push([has(/hook|^.{0,140}\?/m) || true, "Hook in den ersten 2 Sekunden"]);
+  out.push([has(/(kennst du|vielleicht|oft|problem|wenn du|fühlt sich)/), "Problem oder Gefühl wird benannt"]);
+  out.push([has(/(aber|doch|statt|sondern|dabei|eigentlich)/), "Wendung („aber“, „statt“)"]);
+  out.push([has(/(1\.|erstens|tipp|so geht|schritt|ritual|probier)/), "Konkreter Nutzen oder Tipp"]);
+  out.push([has(/(kommentier|speicher|schick|folg|link|termin)/), "Klarer Aufruf am Ende"]);
+  const wc = words(String(script).split("\n\nFormel:")[0].replace(/\[.*?\]/g, "")).length, max = Math.round(seconds * 2.6);
+  out.push([wc <= max, `Länge passt (${wc} Wörter, für ${seconds} s höchstens ca. ${max})`]);
+  return out;
+}
+function captionCheck(text) {
+  const ls = String(text || "").split("\n"), first = ls[0] || "", tags = (text.match(/#\S+/g) || []).length;
+  return [
+    [first.length > 0 && first.length <= 125, `Erste Zeile kurz genug (${first.length} von 125 Zeichen vor „mehr“)`],
+    [ls.length >= 4, "Luftig, mit Absätzen"],
+    [/(kommentier|speicher|schick|folg|link|termin|schreib)/i.test(text), "Aufruf (CTA) vorhanden"],
+    [tags <= 5, `Höchstens 5 Hashtags (${tags})`],
+    [!findTaboo(text, tabooList()).length, "Keine Tabuwörter" + (findTaboo(text, tabooList()).length ? ": " + findTaboo(text, tabooList()).join(", ") : "")],
+  ];
+}
+function swipeCheck(slides) {
+  const out = [];
+  out.push([slides.length >= 5 && slides.length <= 10, `5–10 Folien (${slides.length})`]);
+  out.push([slides[0] && words(slides[0].title).length <= 10, "Erste Folie: kurzer, starker Titel"]);
+  const long = slides.filter(s => words(s.title + " " + s.body).length > 45).length;
+  out.push([!long, long ? `${long} Folie(n) mit zu viel Text (max. ca. 45 Wörter)` : "Wenig Text pro Folie"]);
+  const loops = slides.slice(0, -1).filter(s => /(\?|:|…|→|weiter|nächste)/.test(s.title + " " + s.body)).length;
+  out.push([loops >= Math.floor((slides.length - 1) / 2), "Folien machen neugierig auf die nächste"]);
+  out.push([slides.length && /(speicher|kommentier|folg|schick|teil)/i.test(slides[slides.length - 1].title + slides[slides.length - 1].body), "Letzte Folie mit Aufruf"]);
+  return out;
+}
+
+// ------------------------------------------------------------ Werkzeuge
+const LENGTHS = [["15", "15 Sekunden"], ["30", "30 Sekunden"], ["45", "45 Sekunden"], ["60", "60 Sekunden"]];
+const themeNames = () => Object.keys(THEMES);
+const themeOf = (t) => THEMES[t] ? t : matchTheme(t || "");
+const kw = (v) => (v.keyword || "").trim().toUpperCase();
+const ctaFor = (v) => kw(v) ? `Kommentiere ${kw(v)} und ich schicke dir mehr dazu.` : pick(CTAS);
+
+const POST_TYPES = ["Tipp / Wissen", "Persönliche Geschichte", "Ankündigung", "Erfolg / Meilenstein", "Frage an die Community", "Meinung", "Humor", "Blick hinter die Kulissen", "Zitat / Inspiration"];
+const COMMENT_T = {
+  "Tipp / Wissen": ["Das mit {D} nehme ich mir heute Abend direkt mit. Danke fürs so klare Erklären.", "{D}: genau das erlebe ich auch bei meinen Kundinnen. Schön, dass du es so ruhig auf den Punkt bringst.", "Gespeichert. Vor allem {D} hätte ich gern früher gewusst."],
+  "Persönliche Geschichte": ["Danke, dass du das so offen teilst. {D} hat mich gerade sehr berührt.", "Man spürt, wie viel hinter {D} steckt. Alles Liebe auf deinem Weg.", "So ehrlich. {D} werde ich heute noch öfter denken."],
+  "Ankündigung": ["Wie schön! {D} klingt nach genau dem Richtigen zur richtigen Zeit. Ich drück dir die Daumen.", "Glückwunsch zu {D}. Man merkt, wie viel Herz drinsteckt.", "Ich freu mich mit dir. Auf {D} bin ich gespannt."],
+  "Erfolg / Meilenstein": ["Von Herzen Glückwunsch zu {D}. Hast du dir verdient.", "{D}: wow. Feier das bitte richtig.", "Schön zu sehen, wie {D} aufgeht. Weiter so, in deinem Tempo."],
+  "Frage an die Community": ["Bei mir ist es {D}. Und bei dir selbst?", "Ehrlich? {D}. Spannende Frage, danke dafür.", "{D}, ganz klar. Ich bin gespannt auf die anderen Antworten."],
+  "Meinung": ["Seh ich genauso, vor allem {D}.", "{D}: danke, dass du das aussprichst.", "Ein Gedanke dazu: {D}. Trotzdem sehr stark geschrieben."],
+  "Humor": ["{D} 😂 ich fühl mich ertappt.", "Ich lach immer noch über {D}.", "{D}, zu wahr. Danke für das Lachen heute."],
+  "Blick hinter die Kulissen": ["Ich liebe solche Einblicke. {D} hätte ich nicht gedacht.", "So schön zu sehen, wie {D} entsteht.", "{D}: danke, dass du uns mitnimmst."],
+  "Zitat / Inspiration": ["{D}: das schreibe ich mir auf.", "Genau das brauchte ich heute: {D}.", "Wie wahr. {D} bleibt hängen."],
+};
+const REPLY_TYPES = ["Lob", "Frage", "Kritik", "Keyword-Kommentar", "Nur Emojis", "Eigene Erfahrung"];
+const REPLY_T = {
+  "Lob": ["Danke dir, {N}. Das freut mich wirklich sehr.", "Wie schön, dass es dich erreicht hat, {N}. Hab einen ruhigen Abend.", "Danke, {N}. Was davon nimmst du dir mit?"],
+  "Frage": ["Gute Frage, {N}. Kurz gesagt: … Wenn du magst, schreib mir, dann erkläre ich es dir genauer.", "Danke fürs Fragen, {N}. Das ist bei jeder ein bisschen anders. Magst du mir mehr erzählen?", "{N}, darüber mache ich gern ein eigenes Video. Bis dahin: …"],
+  "Kritik": ["Danke für deine ehrliche Sicht, {N}. Ich sehe es etwas anders, weil … Aber gut, dass wir darüber reden.", "Verstehe ich, {N}. Für mich ist wichtig, dass … Danke, dass du es so offen schreibst.", "Danke, {N}. Das nehme ich mit."],
+  "Keyword-Kommentar": ["Ich schick es dir gleich per Nachricht, {N}. Schau in deine Anfragen, falls es dort landet.", "Ist unterwegs, {N}. Viel Freude damit.", "Gern, {N}. Du findest es gleich in deinen Nachrichten."],
+  "Nur Emojis": ["🤍 danke dir, {N}.", "Schön, dass du da bist, {N} 🤍", "Danke, {N}. Fühl dich gedrückt."],
+  "Eigene Erfahrung": ["Danke, dass du das teilst, {N}. Du bist damit nicht allein.", "{N}, das klingt nach viel. Schön, dass du hier bist.", "Das berührt mich, {N}. Wenn du magst, schreib mir."],
+};
+const DM_SIT = ["Neue Followerin", "Keyword im Kommentar", "Fragt nach Termin", "Nachfassen nach ein paar Tagen", "Danke nach dem Termin", "Kooperation anfragen"];
+const DM_T = {
+  "Neue Followerin": ["Hey {N}, schön, dass du da bist. Was hat dich zu mir geführt?", "Hallo {N}, danke fürs Folgen. Wenn dich etwas zu Körper und Nervensystem beschäftigt, schreib mir gern.", "Hey {N}, herzlich willkommen in der Oséa Welt. Erzähl mal, wie geht es dir gerade?"],
+  "Keyword im Kommentar": ["Hey {N}, hier ist dein Guide: [Link]. Schreib mir gern, wie es dir damit geht.", "Hallo {N}, wie versprochen: [Link]. Viel Ruhe beim Lesen.", "Hey {N}, danke für deinen Kommentar. Hier kommt dein Guide: [Link]. Welcher Teil spricht dich am meisten an?"],
+  "Fragt nach Termin": ["Hey {N}, wie schön. Magst du mir kurz erzählen, was dich gerade am meisten belastet? Dann schauen wir, was passt.", "Hallo {N}, danke für deine Nachricht. Termine findest du über den Link in meiner Bio. Wenn du vorher Fragen hast, schreib mir.", "Hey {N}, gern. Für den Anfang passt oft Oséa First Touch. Soll ich dir erzählen, wie das abläuft?"],
+  "Nachfassen nach ein paar Tagen": ["Hey {N}, ich wollte kurz nachfragen: Konntest du schon in den Guide schauen?", "Hallo {N}, wie geht es dir inzwischen? Ich denke noch an unsere Nachricht.", "Hey {N}, kein Stress, nur eine kurze Frage: Ist noch etwas offen, bei dem ich helfen kann?"],
+  "Danke nach dem Termin": ["Liebe {N}, danke, dass du heute bei mir warst. Wie fühlt sich dein Körper jetzt an?", "Hey {N}, ich hoffe, du hattest einen ruhigen Abend nach der Behandlung. Trink heute viel Wasser.", "Danke dir, {N}. Es war schön, dich zu begleiten."],
+  "Kooperation anfragen": ["Hey {N}, ich mag deine Arbeit sehr, vor allem {D}. Hättest du Lust, gemeinsam etwas für Frauen in Mainz zu machen?", "Hallo {N}, ich bin Sevda von Oséa Studios. Ich glaube, unsere Welten passen gut zusammen. Darf ich dir eine Idee schicken?", "Hey {N}, kurze Frage: Bist du offen für eine kleine Zusammenarbeit rund um {D}?"],
+};
+
+const TOOLS = [
+  // ---- Content erstellen
+  { id: "reel", grp: "Content erstellen", icon: "▶", name: "Reel-Skript", desc: "Komplettes Skript mit einer von 26 Hook-Formeln.",
+    fields: [{ k: "thema", label: "Thema", type: "theme" }, { k: "punkte", label: "Was willst du sagen? (Stichpunkte, optional)", type: "area" },
+      { k: "laenge", label: "Länge", type: "select", options: LENGTHS, def: "30" }, { k: "formel", label: "Hook-Formel", type: "select", options: [["", "Überrasch mich"], ...HOOK_FORMULAS.map(([n], i) => [String(i), n])] },
+      { k: "keyword", label: "Keyword für den Aufruf (optional)", type: "text", ph: "z. B. ANKOMMEN" }],
+    local(v) {
+      const t = v.thema || "Anspannung", th = themeOf(t), sec = +v.laenge || 30;
+      const f = v.formel !== "" && v.formel != null ? HOOK_FORMULAS[+v.formel] : pick(HOOK_FORMULAS);
+      const hook = fillT(f[1], t);
+      const pts = lines(v.punkte).length ? lines(v.punkte) : (th ? THEMES[th].body : ["Dein Körper sendet dir Signale.", "Gib ihm Zeit und Ruhe.", "Kleine Rituale helfen mehr als große Pläne."]);
+      const n = sec <= 15 ? 1 : sec <= 30 ? 2 : 3;
+      const body = pts.slice(0, n).map((p, i) => `[${i === 0 ? "Kern" : "Tipp"}] ${p}`).join("\n");
+      const text = `[Hook · 0–2 s] ${hook}\n[Gefühl] Kennst du das? ${th ? THEMES[th].hooks[0] : "Du funktionierst, aber spürst dich kaum noch."}\n[Wendung] Aber es liegt nicht an dir. Dein Körper braucht etwas anderes.\n${body}${n === 1 ? "\n[Tipp] Probier es heute Abend aus." : ""}\n[Aufruf] ${kw(v) ? ctaFor(v) : "Speicher dir das und schick es einer Frau, die das gerade braucht."}\n\nFormel: ${f[0]} · Länge: ${sec} s · Text im Bild: „${hook}“`;
+      return { text, checks: [...beatsCheck(text, sec)], score: hookScore(hook) };
+    },
+    prompt: (v) => `Schreib mir ein Instagram-Reel-Skript (${v.laenge || 30} Sekunden) zum Thema „${v.thema || "…"}“.\nWas ich sagen will: ${lines(v.punkte).join("; ") || "(überlass ich dir)"}\nAufbau: Hook (max. 2 Sekunden, nutze die Hook-Formel „${v.formel !== "" && v.formel != null ? HOOK_FORMULAS[+v.formel][0] : "die stärkste für dieses Thema"}“), Gefühl/Problem, Wendung, Nutzen, klarer Aufruf${kw(v) ? ` mit dem Keyword ${kw(v)}` : ""}.\nGib mir außerdem 3 alternative Hooks und den Text fürs Bild.` },
+  { id: "viral", grp: "Content erstellen", icon: "◎", name: "Viral-Check", desc: "Prüft eine Idee, bevor du sie filmst.",
+    fields: [{ k: "idee", label: "Deine Idee in 1–2 Sätzen", type: "area" },
+      { k: "checks", label: "Trifft das zu?", type: "checks", options: ["Eine klare Wunschkundin fühlt sich angesprochen", "Löst ein Gefühl aus (Erleichterung, Aha, Gänsehaut)", "Etwas Überraschendes oder ein Widerspruch", "Man will es speichern oder weiterschicken", "Der Kern passt in einen Satz", "In den ersten 2 Sekunden ist klar, worum es geht", "Ich habe es so noch nicht gepostet", "Es passt zu meiner Marke"] }],
+    local(v) {
+      const c = (v.checks || []).length, idea = v.idee || "";
+      let s = Math.round(c / 8 * 80) + (words(idea).length > 5 && words(idea).length < 40 ? 10 : 0) + (/\?|\d|nicht|statt|warum|fehler/i.test(idea) ? 10 : 0);
+      const tb = findTaboo(idea, tabooList()); if (tb.length) s -= 20;
+      s = Math.max(0, Math.min(100, s));
+      const verdict = s >= 75 ? "Hat Potenzial. Film es!" : s >= 50 ? "Gute Basis. Schärf den Hook und den Nutzen nach." : "Noch nicht stark genug. Mach es konkreter und überraschender.";
+      const missing = ["Eine klare Wunschkundin fühlt sich angesprochen", "Löst ein Gefühl aus (Erleichterung, Aha, Gänsehaut)", "Etwas Überraschendes oder ein Widerspruch", "Man will es speichern oder weiterschicken", "Der Kern passt in einen Satz", "In den ersten 2 Sekunden ist klar, worum es geht", "Ich habe es so noch nicht gepostet", "Es passt zu meiner Marke"].filter(x => !(v.checks || []).includes(x));
+      return { text: `${verdict}\n\n${missing.length ? "Daran kannst du noch arbeiten:\n" + missing.map(x => "• " + x).join("\n") : "Alles abgehakt."}${tb.length ? "\n\n⚠ Tabuwörter: " + tb.join(", ") : ""}`, score: { score: s, good: [], tips: [] } };
+    },
+    prompt: (v) => `Prüfe diese Reel-Idee ehrlich, bevor ich sie produziere: „${v.idee || "…"}“.\nBewerte auf einer Skala von 0 bis 100, ob sie Potenzial hat, sich zu verbreiten (Speichern, Teilen, Kommentare). Nenn die 3 größten Schwächen und mach die Idee stärker. Keine Schmeicheleien.` },
+  { id: "caption", grp: "Content erstellen", icon: "✎", name: "Caption", desc: "Hook in der ersten Zeile, klarer Aufruf, deine Hashtags.",
+    fields: [{ k: "thema", label: "Thema", type: "theme" }, { k: "hook", label: "Erste Zeile (Hook, optional)", type: "text" }, { k: "punkte", label: "Inhalt in Stichpunkten", type: "area" },
+      { k: "stil", label: "Stil", type: "select", options: [["frage", "Frage an dich"], ["geschichte", "Kleine Geschichte"], ["liste", "Tipp-Liste"], ["kurz", "Ruhig & kurz"]] },
+      { k: "keyword", label: "Keyword für den Aufruf", type: "text", ph: "z. B. ANKOMMEN" }],
+    local(v) {
+      const th = themeOf(v.thema), st = h.settings();
+      const first = v.hook || (th ? pick(THEMES[th].hooks) : fillT(pick(HOOK_FORMULAS)[1], v.thema));
+      const pts = lines(v.punkte).length ? lines(v.punkte) : (th ? THEMES[th].body : []);
+      const opener = pick(lines(voice.anfaenge).map(x => x.replace(/…$/, "").trim()).filter(Boolean)) || "Kennst du das";
+      let body = v.stil === "liste" ? pts.slice(0, 4).map((p, i) => `${i + 1}. ${p}`).join("\n")
+        : v.stil === "geschichte" ? [`${opener} …`, ...pts.slice(0, 2)].join("\n\n")
+        : v.stil === "kurz" ? (pts[0] || "")
+        : [pts[0], "Wie ist das gerade bei dir?"].filter(Boolean).join("\n\n");
+      const tags = String(st.hashtags || "").split(/\s+/).filter(x => x.startsWith("#")).slice(0, 5).join(" ");
+      const text = [first, body, ctaFor(v), (st.keywords || "").trim(), tags].filter(Boolean).join("\n\n");
+      return { text, checks: captionCheck(text), score: hookScore(first) };
+    },
+    prompt: (v) => `Schreib mir eine Instagram-Caption zum Thema „${v.thema || "…"}“.\nInhalt: ${lines(v.punkte).join("; ") || "(überlass ich dir)"}\n${v.hook ? `Erste Zeile: „${v.hook}“\n` : "Die erste Zeile muss als Hook funktionieren (max. 125 Zeichen).\n"}Danach kurze Absätze, ein klarer Aufruf${kw(v) ? ` mit dem Keyword ${kw(v)}` : ""}, am Ende meine Keywords in GROSSBUCHSTABEN (${h.settings().keywords || "…"}) und höchstens 5 Hashtags (${h.settings().hashtags || "…"}).` },
+  { id: "carousel", grp: "Content erstellen", icon: "▤", name: "Karussell", desc: "Slide für Slide, mit Swipe-Logik. Direkt ins Karussell-Studio.",
+    fields: [{ k: "thema", label: "Thema", type: "theme" }, { k: "punkte", label: "Deine Punkte (einer pro Zeile, optional)", type: "area" },
+      { k: "anzahl", label: "Anzahl Folien", type: "select", options: [["5", "5"], ["7", "7"], ["9", "9"]] }, { k: "keyword", label: "Keyword für den Aufruf", type: "text", ph: "optional" }],
+    local(v) {
+      const t = v.thema || "Anspannung", th = themeOf(t), n = +v.anzahl || 7;
+      let pts = lines(v.punkte); if (!pts.length) pts = th ? [...THEMES[th].body, ...THEMES[th].hooks.slice(1)] : ["Dein Körper spricht leise.", "Ruhe ist keine Belohnung.", "Kleine Rituale wirken."];
+      const mid = n - 3;
+      const slides = [{ layout: "titel", title: fillT(pick(HOOK_FORMULAS.filter(f => /Zeichen|Zahl|Fehler|Missverständnis|Wissen/.test(f[0])))[1], t), body: "Wisch weiter →" },
+        { layout: "text", title: "Kennst du das?", body: (th ? THEMES[th].hooks[0] : "Du funktionierst, aber spürst dich kaum.") + " Dann ist die nächste Folie für dich." },
+        ...pts.slice(0, mid).map((p, i) => ({ layout: "text", title: `${i + 1}.`, body: p + (i < mid - 1 ? " …" : "") })),
+        { layout: "cta", title: "Speicher dir das.", body: ctaFor(v) }];
+      while (slides.length < n) slides.splice(slides.length - 1, 0, { layout: "text", title: "Und noch etwas:", body: "Du musst nicht alles allein tragen." });
+      const text = slides.map((s, i) => `Folie ${i + 1}: ${s.title}${s.body ? "\n" + s.body : ""}`).join("\n\n");
+      return { text, slides, checks: swipeCheck(slides) };
+    },
+    prompt: (v) => `Bau mir ein Instagram-Karussell mit ${v.anzahl || 7} Folien zum Thema „${v.thema || "…"}“.\nPunkte: ${lines(v.punkte).join("; ") || "(überlass ich dir)"}\nFolie 1 ist ein starker Titel, jede Folie endet so, dass man weiterwischen will (Swipe-Logik), letzte Folie mit Aufruf${kw(v) ? ` (Keyword ${kw(v)})` : ""}. Max. 40 Wörter pro Folie. Gib pro Folie Titel und Text aus.` },
+  { id: "story", grp: "Content erstellen", icon: "◐", name: "Story-Ablauf", desc: "5–7 Stories mit Umfrage, Frage und Übergang zum Reel.",
+    fields: [{ k: "thema", label: "Thema", type: "theme" }, { k: "ziel", label: "Ziel", type: "select", options: [["reel", "Neues Reel pushen"], ["termin", "Termine / Anfragen"], ["guide", "Free Guide (Keyword)"], ["naehe", "Nähe & Vertrauen"]] }],
+    local(v) {
+      const t = v.thema || "Anspannung", th = themeOf(t);
+      const end = { reel: "Story 6 · Übergang: „Das ganze Video dazu ist gerade online.“ + Beitrag teilen", termin: "Story 6 · Link-Sticker zu deinen Terminen: „Wenn du spürst, dass es Zeit für dich ist.“", guide: "Story 6 · „Schreib mir ANKOMMEN und ich schick dir den Guide.“", naehe: "Story 6 · Ein ruhiges Foto von dir mit einem Satz, wie es dir heute geht." }[v.ziel || "reel"];
+      const text = [`Story 1 · Einstieg (Video von dir): „Ich muss dir was erzählen, über ${t}.“`,
+        `Story 2 · Umfrage-Sticker: „Kennst du das?“ → „Ja, total“ / „Eher nicht“`,
+        `Story 3 · Einblick: ${th ? THEMES[th].body[0] : "Was ich bei meinen Kundinnen oft sehe."}`,
+        `Story 4 · Frage-Sticker: „Was hilft dir, wenn ${t} dich begleitet?“`,
+        `Story 5 · Mini-Tipp: ${th ? (THEMES[th].body[1] || THEMES[th].body[0]) : "Ein kleines Ritual für heute Abend."}`, end,
+        `Story 7 · Antworten aus dem Frage-Sticker teilen (am nächsten Tag)`].join("\n\n");
+      return { text };
+    },
+    prompt: (v) => `Plan mir eine Instagram-Story-Sequenz (6–7 Stories) zum Thema „${v.thema || "…"}“. Ziel: ${({ reel: "neues Reel pushen", termin: "Terminanfragen", guide: "Free Guide per Keyword", naehe: "Nähe und Vertrauen" })[v.ziel || "reel"]}.\nMit Umfrage-Sticker, Frage-Sticker, einem Einblick und einem sanften Übergang zum Ziel. Pro Story: was man sieht und den Text.` },
+  { id: "angebot", grp: "Content erstellen", icon: "◇", name: "Dein Angebot", desc: "Angebot klar machen: für wen, was sich verändert, nächster Schritt. Mit Text für Post und Highlight.",
+    fields: [{ k: "name", label: "Name des Angebots", type: "text", ph: "z. B. Ankommen-Behandlung" },
+      { k: "was", label: "Was passiert dabei? (Stichpunkte)", type: "area", ph: "60 Minuten Maderotherapie\nLymphaktivierung\nRuhige Musik, Kakao danach" },
+      { k: "fuer", label: "Für wen ist es?", type: "text", ph: "Frauen, die viel tragen" },
+      { k: "gefuehl", label: "Wie fühlt sie sich danach?", type: "text", ph: "leicht, ruhig, wieder bei sich" },
+      { k: "schritt", label: "Nächster Schritt", type: "select", options: [["termin", "Termin buchen (Link in Bio)"], ["dm", "Nachricht schreiben"], ["keyword", "Keyword kommentieren"]] },
+      { k: "keyword", label: "Keyword (wenn gewählt)", type: "text", ph: "z. B. ANKOMMEN" }],
+    local(v) {
+      const n = v.name || "meine Behandlung", fuer = v.fuer || "Frauen, die viel tragen", gef = v.gefuehl || "ruhig und leicht";
+      const pts = lines(v.was).length ? lines(v.was) : ["Maderotherapie und Lymphaktivierung", "Zeit nur für dich", "Ein ruhiger Ort ohne Erwartungen"];
+      const step = { termin: "Termine findest du über den Link in meiner Bio.", dm: "Schreib mir einfach eine Nachricht, dann finden wir deinen Termin.", keyword: `Kommentiere ${kw(v) || "ANKOMMEN"} und ich schicke dir alle Infos.` }[v.schritt || "termin"];
+      const text = `ANGEBOT IN EINEM SATZ\n${n.replace(/^./, c => c.toUpperCase())}: für ${fuer}, die sich ${gef} fühlen wollen.\n\nWAS DICH ERWARTET\n${pts.map(p => "• " + p).join("\n")}\n\nPOST-TEXT\nKennst du das, wenn du funktionierst und dich selbst kaum noch spürst?\nGenau dafür gibt es ${n}.\n${pts.slice(0, 3).join(". ")}.\nDanach fühlst du dich ${gef}.\n${step}\n\nHIGHLIGHT „ANGEBOT“ (3 Stories)\n1 · ${n.replace(/^./, c => c.toUpperCase())}: Was ist das?\n2 · ${pts.slice(0, 2).join(" + ")}\n3 · ${step}`;
+      const checks = [[!!v.fuer, "Klar, für wen es ist"], [!!v.gefuehl, "Sagt, wie sie sich danach fühlt"], [lines(v.was).length >= 2, "Mindestens 2 konkrete Punkte"], [true, "Ein klarer nächster Schritt"]];
+      return { text, checks };
+    },
+    prompt: (v) => `Hilf mir, mein Angebot für Instagram klar zu formulieren.\nName: ${v.name || "…"}\nWas passiert: ${lines(v.was).join(", ") || "…"}\nFür wen: ${v.fuer || wunsch()}\nGefühl danach: ${v.gefuehl || "…"}\nNächster Schritt: ${({ termin: "Termin über Link in Bio", dm: "Nachricht schreiben", keyword: "Keyword " + (kw(v) || "…") + " kommentieren" })[v.schritt || "termin"]}\n\nGib mir: einen Satz, der das Angebot erklärt, einen Post-Text (Hook, 4–6 Zeilen, Aufruf), drei Story-Texte für ein Highlight und 5 Einwände meiner Wunschkundinnen mit ruhigen Antworten. Keine Preise, keine Versprechen.` },
+  // ---- Profil & Planung
+  { id: "profil", grp: "Profil & Planung", icon: "◉", name: "Profil-Check", desc: "12 Punkte, Wert bis 100. Was deine Bio bremst.",
+    fields: [{ k: "name", label: "Name-Feld (der fett gedruckte Name)", type: "text", ph: "z. B. Sevda | Maderotherapie Mainz" }, { k: "bio", label: "Deine Bio", type: "area" },
+      { k: "checks", label: "Trifft das zu?", type: "checks", options: ["Profilbild: mein Gesicht, hell, freundlich", "Link in Bio führt direkt zu Terminen oder Guide", "Highlights mit klaren Namen (z. B. Über mich, Behandlung, Stimmen)", "3 angepinnte Beiträge, die zeigen, wofür ich stehe", "Ich poste mindestens 3× pro Woche", "Die letzten 9 Beiträge sehen zusammen stimmig aus"] }],
+    local(v) {
+      const bio = v.bio || "", name = v.name || "", pts = [];
+      const add = (ok, txt) => pts.push([!!ok, txt]);
+      add(/(mainz|maderotherapie|lymph|nerv)/i.test(name), "Name-Feld enthält Suchwort (z. B. Maderotherapie Mainz)");
+      add(/(für frauen|für dich|frauen)/i.test(bio), "Bio sagt, für wen du da bist");
+      add(/(hilf|begleite|entlast|spür|ankommen|loslassen)/i.test(bio), "Bio sagt, was sich für sie verändert");
+      add(/(👇|link|termin|guide|ankommen)/i.test(bio), "Bio hat einen klaren nächsten Schritt");
+      add(/mainz/i.test(bio + name), "Ort ist sichtbar");
+      add(bio.length > 0 && bio.length <= 150, `Bio kurz genug (${bio.length}/150 Zeichen)`);
+      for (const c of ["Profilbild: mein Gesicht, hell, freundlich", "Link in Bio führt direkt zu Terminen oder Guide", "Highlights mit klaren Namen (z. B. Über mich, Behandlung, Stimmen)", "3 angepinnte Beiträge, die zeigen, wofür ich stehe", "Ich poste mindestens 3× pro Woche", "Die letzten 9 Beiträge sehen zusammen stimmig aus"]) add((v.checks || []).includes(c), c);
+      const score = Math.round(pts.filter(p => p[0]).length / pts.length * 100);
+      const bioIdea = `Maderotherapie & Lymphaktivierung in Mainz\nFür Frauen, die viel tragen und sich wieder spüren wollen\nKomm an. Lass los. Spür dich.\n👇 Termin & Free Guide`;
+      return { text: `Dein Profil-Wert: ${score} von 100\n\nVorschlag für deine Bio:\n${bioIdea}\n\nName-Feld-Idee: ${name.includes("|") ? name : "Sevda | Maderotherapie Mainz"}`, checks: pts, score: { score, good: [], tips: [] } };
+    },
+    prompt: (v) => `Prüfe mein Instagram-Profil nach 12 Punkten und gib mir einen Wert bis 100.\nName-Feld: ${v.name || "…"}\nBio: ${v.bio || "…"}\nZeig mir, was meine Bio bremst, und schreib mir 3 bessere Versionen (max. 150 Zeichen).` },
+  { id: "plan", grp: "Profil & Planung", icon: "▦", name: "Content-Plan", desc: "Mehrere Wochen, Themen verteilt, ohne Wiederholung. Direkt in den Planer.",
+    fields: [{ k: "wochen", label: "Wie viele Wochen?", type: "select", options: [["1", "1 Woche"], ["2", "2 Wochen"], ["4", "4 Wochen"]] }],
+    local(v) {
+      const n = +v.wochen || 2, th = shuffle(themeNames()); let k = 0; const entries = [];
+      const start = new Date(); start.setDate(start.getDate() + ((8 - start.getDay()) % 7 || 7)); // nächster Montag
+      for (let wk = 0; wk < n; wk++) for (const r of [...WEEK].sort((a, b) => ((a.day + 6) % 7) - ((b.day + 6) % 7))) {
+        const d = new Date(start); d.setDate(start.getDate() + wk * 7 + ((r.day + 6) % 7));
+        const theme = th[k++ % th.length], hook = pick(THEMES[theme].hooks);
+        entries.push({ date: d.toISOString().slice(0, 10), kind: r.kind, title: `${r.title}: ${theme}`, note: `Hook: ${hook}` });
+      }
+      const text = entries.map(e => `${new Date(e.date).toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" })} · ${e.kind} · ${e.title}\n   ${e.note}`).join("\n");
+      return { text: text + "\n\nStories jeden Tag zwischen 18 und 20 Uhr nicht vergessen.", plan: entries };
+    },
+    prompt: (v) => `Erstell mir einen Instagram-Content-Plan für ${v.wochen || 2} Wochen. Mein Wochenrhythmus: ${WEEK.map(w => ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][w.day] + " " + w.title + " (" + w.kind + ")").join(", ")}.\nVerteil meine Themen (${themeNames().join(", ")}) so, dass ich mich nicht wiederhole. Pro Tag: Format, Thema, Hook, Aufruf.` },
+  { id: "audit", grp: "Profil & Planung", icon: "⚖", name: "Audit", desc: "Was funktioniert, was du streichen solltest.",
+    fields: [{ k: "posts", label: "Deine letzten Beiträge, einer pro Zeile: Titel | Aufrufe", type: "area", ph: "Schwere Beine abends | 2400\nKakao-Abend | 800" }],
+    local(v) {
+      const rows = lines(v.posts).map(l => { const [t, n] = l.split("|"); return { t: (t || "").trim(), n: +String(n || "0").replace(/\D/g, "") || 0 }; }).filter(r => r.t);
+      if (!rows.length) return { text: "Trag zuerst ein paar Beiträge ein (Titel | Aufrufe)." };
+      const avg = rows.reduce((s, r) => s + r.n, 0) / rows.length, sorted = [...rows].sort((a, b) => b.n - a.n);
+      const byTheme = {}; for (const r of rows) { const th = matchTheme(r.t) || "Sonstiges"; (byTheme[th] = byTheme[th] || []).push(r.n); }
+      const themes = Object.entries(byTheme).map(([k, a]) => [k, Math.round(a.reduce((s, x) => s + x, 0) / a.length), a.length]).sort((a, b) => b[1] - a[1]);
+      return { text: `Durchschnitt: ${Math.round(avg)} Aufrufe\n\nMehr davon:\n${sorted.slice(0, 3).map(r => `• ${r.t} (${r.n})`).join("\n")}\n\nLass das eher weg oder mach es anders:\n${sorted.slice(-3).reverse().map(r => `• ${r.t} (${r.n})`).join("\n")}\n\nThemen im Vergleich:\n${themes.map(([k, a, c]) => `• ${k}: ⌀ ${a} (${c} Beiträge)`).join("\n")}` };
+    },
+    prompt: (v) => `Du bist Instagram-Analystin. Prüf meine Inhalte und nenn mir die drei Muster, die mich unsichtbar machen. Vor allem die Stellen, an denen niemand einen Grund hat, mir zu folgen statt nur zu liken.\nMeine letzten Beiträge (Titel | Aufrufe):\n${v.posts || "…"}\nMeine Wunschkundinnen: ${wunsch()}.` },
+  // ---- Interaktion
+  { id: "comment", grp: "Interaktion", icon: "❝", name: "Kommentare", desc: "Kommentare bei anderen, die nicht nach Bot klingen. 9 Post-Arten.",
+    fields: [{ k: "art", label: "Was für ein Beitrag?", type: "select", options: POST_TYPES.map(x => [x, x]) }, { k: "detail", label: "Was ist dir aufgefallen? (ein Detail aus dem Post)", type: "text", ph: "z. B. der Satz über Pausen" }],
+    local(v) { if (!v.detail) return { text: "Schreib oben kurz ein Detail aus dem Beitrag rein (z. B. „der Satz über Pausen“). Nur so klingt dein Kommentar echt und nicht nach Bot." }; const D = v.detail; return { text: (COMMENT_T[v.art || POST_TYPES[0]] || []).map(x => x.replace(/\{D\}/g, D).replace(/^./, c => c.toUpperCase())).join("\n\n") }; },
+    prompt: (v) => `Schreib mir 3 Kommentare für einen Instagram-Beitrag (Art: ${v.art || POST_TYPES[0]}). Detail, das mir aufgefallen ist: ${v.detail || "…"}.\nSie sollen persönlich klingen, nicht nach Bot, kein „Toller Beitrag!“, höchstens 2 Sätze.` },
+  { id: "reply", grp: "Interaktion", icon: "↩", name: "Antworten", desc: "Antworten auf Kommentare unter deinen Beiträgen.",
+    fields: [{ k: "art", label: "Was für ein Kommentar?", type: "select", options: REPLY_TYPES.map(x => [x, x]) }, { k: "name", label: "Ihr Vorname (optional)", type: "text" }, { k: "kommentar", label: "Der Kommentar (für Claude)", type: "area" }],
+    local(v) { const N = v.name || "du"; return { text: (REPLY_T[v.art || REPLY_TYPES[0]] || []).map(x => x.replace(/\{N\}/g, N).replace(/, du\b/g, "").replace(/du, /g, "")).join("\n\n") }; },
+    prompt: (v) => `Schreib mir 3 mögliche Antworten auf diesen Kommentar unter meinem Beitrag: „${v.kommentar || "…"}“${v.name ? ` (von ${v.name})` : ""}. Warm, kurz, ohne Floskeln, gern mit einer Rückfrage.` },
+  { id: "dm", grp: "Interaktion", icon: "✉", name: "Nachrichten (DMs)", desc: "Nachrichten wie von einem Menschen, nicht wie von einer Verkäuferin.",
+    fields: [{ k: "sit", label: "Situation", type: "select", options: DM_SIT.map(x => [x, x]) }, { k: "name", label: "Vorname", type: "text" }, { k: "detail", label: "Detail (optional)", type: "text" }],
+    local(v) { const N = v.name || "du", D = v.detail || "deine Arbeit"; return { text: (DM_T[v.sit || DM_SIT[0]] || []).map(x => x.replace(/\{N\}/g, N).replace(/\{D\}/g, D)).join("\n\n") }; },
+    prompt: (v) => `Schreib mir 3 Instagram-Nachrichten für diese Situation: ${v.sit || DM_SIT[0]}. Name: ${v.name || "…"}. Detail: ${v.detail || "–"}.\nSie sollen klingen wie von einem Menschen, nicht wie von einer Verkäuferin. Kurz, warm, mit einer offenen Frage.` },
+  // ---- Wiederverwerten
+  { id: "repurpose", grp: "Wiederverwerten", icon: "⟲", name: "Wiederverwerten", desc: "Aus einem Reel ein Karussell und Stories machen.",
+    fields: [{ k: "reel", label: "Aus welchem Reel?", type: "reel" }, { k: "text", label: "…oder Text einfügen", type: "area" }],
+    async local(v) {
+      let src = v.text || "";
+      if (!src && v.reel) { const p = await h.getProject(v.reel); src = p && p.words ? p.words.filter(w => !w.cut).map(w => w.t).join(" ") : ""; }
+      if (!src) return { text: "Wähl ein Reel oder füg Text ein." };
+      const sents = src.replace(/\s+/g, " ").split(/(?<=[.!?])\s+/).filter(s => words(s).length >= 4).slice(0, 7);
+      const title = sents[0] || "Dein Thema";
+      const slides = [{ layout: "titel", title: title.length > 70 ? title.slice(0, 67) + " …" : title, body: "Wisch weiter →" }, ...sents.slice(1, 6).map((s, i) => ({ layout: "text", title: `${i + 1}.`, body: s })), { layout: "cta", title: "Speicher dir das.", body: ctaFor(v) }];
+      const stories = [`Story 1 · „Neues Reel ist online!“ + Ausschnitt`, `Story 2 · Umfrage: „${title.slice(0, 60)}“ → Ja / Nein`, `Story 3 · ${sents[1] || "Ein Satz aus dem Reel"}`, `Story 4 · Frage-Sticker: „Wie ist das bei dir?“`, `Story 5 · Beitrag teilen: „Ganzes Video hier“`];
+      return { text: `KARUSSELL\n${slides.map((s, i) => `Folie ${i + 1}: ${s.title}\n${s.body}`).join("\n\n")}\n\nSTORIES\n${stories.join("\n")}`, slides, checks: swipeCheck(slides) };
+    },
+    prompt: (v) => `Mach aus diesem Reel-Text ein Karussell (7 Folien, mit Swipe-Logik) und eine Story-Sequenz (5 Stories mit Umfrage und Frage-Sticker):\n${v.text || "(Text aus meinem Reel)"}` },
+  { id: "human", grp: "Wiederverwerten", icon: "✧", name: "KI-Sprache entschärfen", desc: "Findet typische KI-Formulierungen und macht den Text menschlich.",
+    fields: [{ k: "text", label: "Dein Text", type: "area", rows: 8 }],
+    local(v) {
+      const a = aiCheck(v.text || ""), out = humanize(v.text || ""), b = aiCheck(out);
+      return { text: out, checks: [[a.score < 25, `KI-Anteil vorher: ${a.score} %${a.hits.length ? " (" + a.hits.join(", ") + ")" : ""}`], [b.score < 25, `KI-Anteil nachher: ${b.score} %`], [!findTaboo(out, tabooList()).length, "Keine Tabuwörter"]] };
+    },
+    prompt: (v) => `Nimm diesen Text und zieh alle typischen KI-Formulierungen raus (z. B. „Tauche ein“, „nicht nur … sondern auch“, Gedankenstriche, Floskeln). Er soll klingen, als hätte ich ihn selbst gesprochen:\n\n${v.text || "…"}` },
+  { id: "hook", grp: "Wiederverwerten", icon: "★", name: "Hook-Check", desc: "Bewertet deinen Hook mit einer Zahl und sagt, was fehlt.",
+    fields: [{ k: "hook", label: "Dein Hook", type: "text" }],
+    local(v) {
+      const s = hookScore(v.hook), th = themeOf(v.hook) || themeNames()[0];
+      const alts = shuffle(HOOK_FORMULAS).slice(0, 4).map(f => fillT(f[1], th));
+      return { text: `${s.good.length ? "Stark: " + s.good.join(", ") + "\n" : ""}${s.tips.length ? "\nBesser machen:\n" + s.tips.map(x => "• " + x).join("\n") : ""}\n\nAlternativen:\n${alts.map(x => `• ${x} (${hookScore(x).score})`).join("\n")}`, score: s };
+    },
+    prompt: (v) => `Bewerte diesen Instagram-Hook von 0 bis 100 und sag mir ehrlich, was fehlt: „${v.hook || "…"}“. Schreib mir danach 12 bessere erste Sätze in vier Arten: Spannung, Widerspruch zum Gewohnten, das genaue Gefühl meiner Wunschkundinnen, eine offene Frage.` },
+];
+
+// Prompt-Bibliothek: Aufträge zum Kopieren (Klammern werden mit deinen Angaben gefüllt)
+const PROMPTS = [
+  ["Instagram", "Das ehrliche Audit", "Du bist Instagram-Analystin. Prüf meine Inhalte und nenn mir die drei Muster, die mich unsichtbar machen. Vor allem die Stellen, an denen niemand einen Grund hat, mir zu folgen statt nur zu liken. So poste ich gerade: [beschreiben]. Meine Wunschkundinnen: [wer]."],
+  ["Instagram", "Der erste Satz", "Du schreibst für Instagram und weißt: Der erste Satz entscheidet. Schreib mir zu meiner Idee 12 erste Sätze in vier Arten: Spannung, Widerspruch zum Gewohnten, das genaue Gefühl meiner Wunschkundinnen und eine offene Frage. Idee: [einsetzen]. Wunschkundinnen: [wer]. Ton: [wie ich spreche]."],
+  ["Instagram", "Ohne Gesicht", "Mach aus meiner Idee zwei Formate, für die niemand vor die Kamera muss: ein Karussell mit 7 Folien samt Text pro Folie und ein Reel nur mit Text, Szene für Szene. Idee: [einsetzen]. Wunschkundinnen: [wer]. Look: [meine Farben und mein Stil]."],
+  ["Instagram", "Wo die Leute wegwischen", "Geh meinen Text Zeile für Zeile durch und markier jede Stelle, an der jemand wegwischen würde, mit Grund. Dann schreib alles neu, sodass jede Zeile neugierig auf die nächste macht. Inhalt: [einfügen]. Format: [Reel, Karussell oder Post]. Wunschkundinnen: [wer]."],
+  ["Instagram", "Dein Standpunkt", "Schreib meinen Text in drei Fassungen, ohne Angeberei: eine mit genauen Details, eine mit ruhiger Klarheit, eine mit einer klaren Meinung, für oder gegen die man sich entscheidet. Inhalt: [einfügen]. Wunschkundinnen: [wer]. Wie ich spreche: [beschreiben]."],
+  ["Denken", "Der Denkpartner", "Antworte nicht sofort. Finde erst heraus, was ich eigentlich lösen will, und stell mir die 3 wichtigsten Fragen für eine bessere Antwort. Mein Thema: [einsetzen]."],
+  ["Denken", "Die ehrliche Kritikerin", "Ich stelle dir eine Idee vor. Du sollst mir nicht zustimmen. Nenn ihre 5 größten Schwächen, hinterfrag meine Annahmen und sag mir, woran sie scheitern könnte. Idee: [einsetzen]."],
+  ["Denken", "Vom Ziel rückwärts", "Ich will [Ergebnis] erreichen. Arbeite vom Ziel rückwärts: Welche Schritte, Werkzeuge und Entscheidungen brauche ich, und was ist der kürzeste Weg?"],
+  ["Denken", "Die Expertin", "Sei eine erfahrene Expertin für [Bereich]. Bewerte mein Vorgehen und sag mir, was Anfängerinnen falsch machen und was Profis anders machen. Mein Vorgehen: [beschreiben]."],
+  ["Denken", "Die Entscheidungshilfe", "Ich schwanke zwischen [A] und [B]. Vergleich beides in einer Tabelle nach meinen Prioritäten, Risiken und Folgen und sag mir, was besser passt."],
+  ["Denken", "Die Chancen-Finderin", "Analysier [mein Business]. Nenn mir 10 Chancen, die die meisten übersehen, warum es sie gibt und wie ich sie praktisch nutzen kann."],
+  ["Denken", "Schneller lernen", "Ich will [Fähigkeit] lernen. Bau mir einen Lernplan mit gezieltem Üben, Selbstabfragen, Wiederholung in Abständen und echten Praxisprojekten."],
+  ["Denken", "Das System", "Hilf mir, [Ziel] dauerhaft zu erreichen. Keine Motivationssprüche, sondern ein System mit täglichen Schritten, festen Auslösern und messbarem Fortschritt."],
+  ["Denken", "Mehr als eine Zusammenfassung", "Hier ist ein [Artikel/Buch/Transkript]. Fass es nicht nur zusammen. Zieh die wertvollsten Erkenntnisse raus, die ich sofort umsetzen kann: [einfügen]."],
+  ["Denken", "Die Beraterin", "Sei meine strategische Beraterin. Meine Situation: [Kontext]. Mein Ziel: [Ziel]. Was sind meine größten Hebel, was sollte ich lassen und was sind die nächsten 3 Schritte?"],
+];
+
+// ------------------------------------------------------------ Auftrag für Claude bauen
+function fullPrompt(task) {
+  const st = h.settings();
+  return `${task}\n\n---\nSo klinge ich (bitte genau so schreiben):\n${voiceMd()}\n\nÜber meine Marke:\n${(st.brand || "").slice(0, 1800)}\n\nWichtig: Schreib auf Deutsch, in meiner Stimme. Verwende NIE diese Wörter: ${lines(tabooList()).join(", ")}. Keine Gedankenstriche, keine KI-Floskeln.`;
+}
+function copyText(t, msg = "Kopiert.") {
+  // ohne await, damit Safari das Kopieren als Fingertipp erkennt
+  const fallback = () => { const ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch {} ta.remove(); };
+  try { navigator.clipboard.writeText(t).then(() => h.toast(msg), () => { fallback(); h.toast(msg); }); }
+  catch { fallback(); h.toast(msg); }
+}
+function openInClaude(prompt) {
+  copyText(prompt, "Auftrag kopiert. Falls er in Claude nicht schon drinsteht: einfach einfügen.");
+  const url = prompt.length < 6000 ? "https://claude.ai/new?q=" + encodeURIComponent(prompt) : "https://claude.ai/new";
+  window.open(url, "_blank");
+}
+
+// ------------------------------------------------------------ Ansicht
+let cur = null, lastResult = null;
+const state = {}; // Eingaben je Werkzeug merken
+export async function openSocial(tool) {
+  h.pause(); await loadVoice(); h.show("social");
+  if (!tool || tool === "home") return renderHome();
+  if (tool === "stimme") return renderVoice();
+  if (tool === "prompts") return renderPrompts();
+  openTool(tool);
+}
+function renderHome() {
+  cur = null; window.scrollTo(0, 0);
+  const groups = [...new Set(TOOLS.map(t => t.grp))];
+  const fill = voiceFill();
+  $("socBody").innerHTML = `
+    <section class="hero"><div class="eyebrow">Social-Media-Studio</div><h1>Alles für Instagram. <em>In deiner Stimme.</em></h1>
+      <p class="sub">Skripte, Captions, Karussells, Stories, Kommentare und Pläne. Kostenlos aus deinen Vorlagen, und für jedes Werkzeug ein fertiger Auftrag für Claude.</p></section>
+    <section class="card voicecard ${fill >= 75 ? "ok" : ""}"><div><div class="eyebrow">Der wichtigste Schritt</div><h2>Meine <em>Stimme</em></h2>
+      <p class="sub">Ohne sie klingt alles nach Standard. Mit ihr klingt es nach dir. Zu ${fill} % ausgefüllt.</p></div>
+      <div class="vbar"><div style="width:${fill}%"></div></div><button data-open="stimme">${fill >= 75 ? "Stimme ansehen" : "Stimme festlegen"} →</button></section>
+    <section class="steps4 soc-steps">
+      <div data-open="profil"><span>1</span><b>Profil prüfen</b><small>Wert bis 100, Bio in Ordnung bringen.</small></div>
+      <div data-open="stimme"><span>2</span><b>Stimme festlegen</b><small>Ohne sie bringt der Rest wenig.</small></div>
+      <div data-open="reel"><span>3</span><b>Erstes Skript</b><small>Reel-Skript und Caption dazu.</small></div>
+      <div data-open="plan"><span>4</span><b>Plan</b><small>Die nächsten Wochen, direkt im Planer.</small></div>
+    </section>
+    ${groups.map(g => `<h3 class="soc-grp">${g}</h3><div class="tools">${TOOLS.filter(t => t.grp === g).map(t => `<button class="tool" data-open="${t.id}"><i>${t.icon}</i><b>${t.name}</b><small>${t.desc}</small></button>`).join("")}</div>`).join("")}
+    <h3 class="soc-grp">Bibliothek</h3><div class="tools"><button class="tool" data-open="prompts"><i>❡</i><b>Prompt-Bibliothek</b><small>15 erprobte Aufträge für Claude, mit deinen Angaben gefüllt.</small></button></div>`;
+  $("socBody").querySelectorAll("[data-open]").forEach(b => b.onclick = () => openSocial(b.dataset.open).then(() => h.markSide("social:" + b.dataset.open)));
+}
+function renderVoice() {
+  window.scrollTo(0, 0);
+  $("socBody").innerHTML = `<button class="ghost small back" id="socBack">← Alle Werkzeuge</button>
+    <section class="hero"><div class="eyebrow">Meine Stimme</div><h1>So <em>klinge</em> ich.</h1><p class="sub">Jedes Werkzeug und jeder Auftrag für Claude nutzt diese Angaben. Je genauer, desto mehr klingt es nach dir.</p></section>
+    <section class="card">${VOICE_FIELDS.map(([k, l, ph]) => `<label>${l}<textarea data-v="${k}" rows="${["nie", "typisch", "anfaenge", "nogos", "beispiel"].includes(k) ? 4 : 2}" placeholder="${esc(ph)}"></textarea></label>`).join("")}
+      <div class="row wrap"><button id="vSave">Speichern</button><button class="ghost" id="vCopy">Als voice.md kopieren</button><button class="ghost" id="vReset">Aus meinem Markenprofil füllen</button></div></section>`;
+  $("socBody").querySelectorAll("[data-v]").forEach(t => t.value = voice[t.dataset.v] || "");
+  const read = () => { $("socBody").querySelectorAll("[data-v]").forEach(t => voice[t.dataset.v] = t.value); };
+  $("vSave").onclick = async () => { read(); await h.kvPut("voice", voice); h.toast("Deine Stimme ist gespeichert."); };
+  $("vCopy").onclick = () => { read(); copyText(voiceMd(), "voice.md kopiert."); };
+  $("vReset").onclick = () => { voice = defaultVoice(h.settings()); renderVoice(); };
+  $("socBack").onclick = () => { renderHome(); h.markSide("social"); };
+}
+function renderPrompts() {
+  window.scrollTo(0, 0);
+  const fillP = (p) => p.replace(/\[wer\]/g, wunsch()).replace(/\[wie ich spreche\]|\[beschreiben\](?=\.\s*$)/g, voice.ansprache || "[wie ich spreche]").replace(/\[meine Farben und mein Stil\]/g, "Oséa-Farben #350e13 und #eeeae7, ruhig, warm, Montserrat").replace(/\[mein Business\]/g, "Oséa Studios, Maderotherapie in Mainz");
+  $("socBody").innerHTML = `<button class="ghost small back" id="socBack">← Alle Werkzeuge</button>
+    <section class="hero"><div class="eyebrow">Bibliothek</div><h1>Aufträge für <em>Claude</em></h1><p class="sub">Tipp auf „Kopieren“ oder „In Claude öffnen“. Was in [Klammern] steht, ersetzt du durch deine Angaben. Deine Stimme hängt automatisch dran.</p></section>
+    ${["Instagram", "Denken"].map(g => `<h3 class="soc-grp">${g === "Instagram" ? "Für Instagram" : "Zum Denken und Planen"}</h3><div class="prompts">${PROMPTS.filter(p => p[0] === g).map((p, i) => `<div class="pcard"><b>${esc(p[1])}</b><p>${esc(fillP(p[2]))}</p><div class="row"><button class="ghost small" data-c="${PROMPTS.indexOf(p)}">Kopieren</button><button class="small" data-o="${PROMPTS.indexOf(p)}">In Claude öffnen</button></div></div>`).join("")}</div>`).join("")}`;
+  $("socBody").querySelectorAll("[data-c]").forEach(b => b.onclick = () => copyText(fullPrompt(fillP(PROMPTS[+b.dataset.c][2])), "Auftrag kopiert."));
+  $("socBody").querySelectorAll("[data-o]").forEach(b => b.onclick = () => openInClaude(fullPrompt(fillP(PROMPTS[+b.dataset.o][2]))));
+  $("socBack").onclick = () => { renderHome(); h.markSide("social"); };
+}
+async function fieldHtml(f, val) {
+  if (val == null && f.def != null) val = f.def;
+  const id = "sf_" + f.k;
+  if (f.type === "area") return `<label>${f.label}<textarea id="${id}" rows="${f.rows || 4}" placeholder="${esc(f.ph || "")}">${esc(val || "")}</textarea></label>`;
+  if (f.type === "select") return `<label>${f.label}<select id="${id}">${f.options.map(([v, l]) => `<option value="${esc(v)}"${String(val ?? "") === v ? " selected" : ""}>${esc(l)}</option>`).join("")}</select></label>`;
+  if (f.type === "theme") return `<label>${f.label}<input id="${id}" value="${esc(val || "")}" placeholder="z. B. Schwere Beine"></label><div class="row wrap chips-sm">${themeNames().map(t => `<button class="chip${val === t ? " active" : ""}" data-theme="${esc(t)}">${esc(t)}</button>`).join("")}</div>`;
+  if (f.type === "checks") return `<div class="lbl" style="margin-top:10px">${f.label}</div><div class="checks">${f.options.map((o, i) => `<label class="check"><input type="checkbox" data-ck="${f.k}" value="${esc(o)}"${(val || []).includes(o) ? " checked" : ""}> ${esc(o)}</label>`).join("")}</div>`;
+  if (f.type === "reel") { const ps = await h.listProjects(); return `<label>${f.label}<select id="${id}"><option value="">– kein Reel –</option>${ps.map(p => `<option value="${p.id}"${val === p.id ? " selected" : ""}>${esc(p.name)}</option>`).join("")}</select></label>`; }
+  return `<label>${f.label}<input id="${id}" value="${esc(val || "")}" placeholder="${esc(f.ph || "")}"></label>`;
+}
+function readFields(t) {
+  const v = {};
+  for (const f of t.fields) {
+    if (f.type === "checks") v[f.k] = [...$("socBody").querySelectorAll(`[data-ck="${f.k}"]:checked`)].map(x => x.value);
+    else { const el = $("sf_" + f.k); v[f.k] = el ? el.value.trim() : ""; }
+  }
+  return v;
+}
+async function openTool(id) {
+  const t = TOOLS.find(x => x.id === id); if (!t) return renderHome();
+  cur = t; lastResult = null; window.scrollTo(0, 0);
+  const v = state[id] || {};
+  const fields = (await Promise.all(t.fields.map(f => fieldHtml(f, v[f.k])))).join("");
+  const hasKey = h.settings().hasApiKey;
+  $("socBody").innerHTML = `<button class="ghost small back" id="socBack">← Alle Werkzeuge</button>
+    <section class="hero"><div class="eyebrow">${esc(t.grp)}</div><h1>${esc(t.name)}</h1><p class="sub">${esc(t.desc)}</p></section>
+    <div class="soc-grid">
+      <section class="card"><div class="stepl"><span>1</span>Deine Angaben</div>${fields}
+        <div class="row wrap"><button id="socGo">✨ Vorschlag erstellen</button>${hasKey ? `<button class="ghost" id="socAI">Direkt mit Claude</button>` : ""}</div>
+        <div class="howto"><b>Mit Claude noch besser:</b> Tipp auf „Auftrag kopieren“ und füg ihn in der Claude-App ein. Deine Stimme hängt automatisch dran.
+          <div class="row wrap"><button class="ghost small" id="socCopyP">Auftrag kopieren</button><button class="ghost small" id="socOpenP">In Claude öffnen</button></div></div>
+      </section>
+      <section class="card"><div class="stepl"><span>2</span>Ergebnis</div>
+        <div id="socScore"></div>
+        <textarea id="socOut" rows="14" placeholder="Hier erscheint dein Vorschlag. Du kannst alles ändern."></textarea>
+        <div id="socChecks" class="checklist"></div>
+        <div class="row wrap" id="socActs"></div>
+      </section>
+    </div>`;
+  $("socBack").onclick = () => { state[id] = readFields(t); renderHome(); h.markSide("social"); };
+  $("socBody").querySelectorAll("[data-theme]").forEach(b => b.onclick = () => { const inp = b.parentElement.previousElementSibling.querySelector("input"); inp.value = b.dataset.theme; b.parentElement.querySelectorAll(".chip").forEach(x => x.classList.toggle("active", x === b)); });
+  $("socGo").onclick = () => run(t);
+  $("socCopyP").onclick = () => copyText(fullPrompt(t.prompt(readFields(t))), "Auftrag kopiert. In Claude einfach einfügen.");
+  $("socOpenP").onclick = () => openInClaude(fullPrompt(t.prompt(readFields(t))));
+  if ($("socAI")) $("socAI").onclick = () => runAI(t);
+  $("socOut").oninput = () => showChecks(t, $("socOut").value);
+  if (v.__out) { $("socOut").value = v.__out; showChecks(t, v.__out); }
+}
+function scoreHtml(s) {
+  if (!s) return "";
+  const c = s.score >= 75 ? "good" : s.score >= 50 ? "mid" : "low";
+  return `<div class="score ${c}"><b>${s.score}</b><span>von 100</span>${s.good && s.good.length ? `<small>${esc(s.good.join(" · "))}</small>` : ""}</div>${s.tips && s.tips.length ? `<ul class="tips">${s.tips.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}`;
+}
+function showChecks(t, text) {
+  let checks = lastResult && lastResult.checks;
+  if (t.id === "caption") checks = captionCheck(text);
+  else if (t.id === "reel") checks = beatsCheck(text, +($("sf_laenge") || {}).value || 30);
+  const ai = aiCheck(text);
+  const all = [...(checks || []), ...(t.id !== "human" && text ? [[ai.score < 25, `Klingt nach dir, nicht nach KI (${ai.score} %${ai.hits.length ? ": " + ai.hits.slice(0, 4).join(", ") : ""})`]] : [])];
+  const tb = findTaboo(text, tabooList());
+  if (tb.length && !all.some(c => /Tabu/.test(c[1]))) all.push([false, "Tabuwörter: " + tb.join(", ")]);
+  $("socChecks").innerHTML = all.map(([ok, l]) => `<div class="${ok ? "ok" : "no"}">${ok ? "✓" : "○"} ${esc(l)}</div>`).join("");
+  if (state[t.id]) state[t.id].__out = text;
+}
+async function run(t) {
+  const v = readFields(t); state[t.id] = v;
+  const r = await t.local(v); lastResult = r;
+  $("socOut").value = r.text || ""; v.__out = r.text;
+  $("socScore").innerHTML = scoreHtml(r.score);
+  showChecks(t, r.text || "");
+  actions(t, r);
+}
+async function runAI(t) {
+  const b = $("socAI"); b.disabled = true; b.textContent = "Claude schreibt …";
+  try {
+    const out = await h.askText(fullPrompt(t.prompt(readFields(t))) + "\n\nGib nur das fertige Ergebnis aus, ohne Einleitung.");
+    lastResult = { text: out }; $("socOut").value = out; showChecks(t, out); actions(t, { text: out });
+  } catch (e) { h.toast(e.message, 6000); }
+  b.disabled = false; b.textContent = "Direkt mit Claude";
+}
+function actions(t, r) {
+  const box = $("socActs"); box.innerHTML = "";
+  const btn = (label, fn, ghost = true) => { const b = document.createElement("button"); b.className = ghost ? "ghost" : ""; b.textContent = label; b.onclick = fn; box.appendChild(b); };
+  btn("Kopieren", () => copyText($("socOut").value), false);
+  if (t.id !== "human") btn("KI-Sprache entschärfen", () => { $("socOut").value = humanize($("socOut").value); showChecks(t, $("socOut").value); h.toast("Entschärft."); });
+  if (r.slides) btn("Im Karussell-Studio öffnen", () => h.newCarousel(r.slides, (r.slides[0] && r.slides[0].title || "Karussell").slice(0, 40)));
+  if (r.plan) btn("In den Planer übernehmen", async () => {
+    const list = (await h.kvGet("plan")) || []; let n = 0;
+    for (const e of r.plan) if (!list.some(x => x.date === e.date && x.title === e.title)) { list.push({ id: uid(), date: e.date, time: "18:00", title: e.title, kind: e.kind, status: "Idee", note: e.note, ref: "" }); n++; }
+    await h.kvPut("plan", list); h.toast(`${n} Beiträge im Planer eingetragen.`); h.openPlanner();
+  });
+  if (["reel", "caption", "carousel", "story"].includes(t.id)) btn("In den Planer", async () => {
+    const list = (await h.kvGet("plan")) || []; const v = readFields(t);
+    list.push({ id: uid(), date: "", time: "18:00", title: `${t.name}: ${v.thema || "Idee"}`, kind: { reel: "Reel", caption: "Post", carousel: "Karussell", story: "Story" }[t.id], status: "Idee", note: $("socOut").value, ref: "" });
+    await h.kvPut("plan", list); h.toast("Im Ideen-Speicher des Planers abgelegt.");
+  });
+}
+
+// „Chat mit Claude“-Leiste: mit Schlüssel direkt, sonst Auftrag kopieren + Claude öffnen
+export function chatClaude(q, context = "") {
+  if (!voice) voice = defaultVoice(h.settings());
+  const p = fullPrompt(q + (context ? "\n\n" + context : ""));
+  if (h.settings().hasApiKey) return h.askText(p);
+  openInClaude(p); return null;
+}
+export function initSocial(helpers) { h = helpers; loadVoice().catch(() => {}); }
