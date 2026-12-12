@@ -688,6 +688,11 @@
     <p class="hint" id="s_keyState"></p>
     <label>Beispiele deiner eigenen Captions (damit Claude wie du schreibt)
       <textarea id="s_captionExamples" rows="4"></textarea></label>
+    <h3 id="sec-backup">Sicherung</h3>
+    <p class="hint">Speichert alle Reels, Videos, Pläne, Karussells und deine Stimme in eine Datei in der Dateien-App. Mach das ab und zu, und bevor du das Symbol auf dem Home-Bildschirm löschst. Deine Schlüssel kommen nicht mit in die Datei.</p>
+    <div class="row wrap"><button type="button" id="bkMake" onclick="App.makeBackup()">1 · Sicherung erstellen</button><button type="button" id="bkSave" class="hidden" onclick="App.saveBackup()">2 · In Dateien sichern</button></div>
+    <p class="hint" id="bkInfo"></p>
+    <label class="ghostfile">Sicherung laden <input type="file" id="bkLoad" onchange="App.loadBackup(this.files[0]); this.value=''"></label>
     <div class="row end">
       <button class="ghost" onclick="App.closeSettings()">Abbrechen</button>
       <button class="primary" onclick="App.saveSettings()">Speichern</button>

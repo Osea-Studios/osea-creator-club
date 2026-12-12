@@ -1599,6 +1599,86 @@ async function goSide(go) {
   setTimeout(() => (el && sec !== "sec-import" ? el : $("projName")).scrollIntoView({ behavior: "smooth", block: "start" }), 30);
 }
 
+
+// ------------------------------------------------------------ Sicherung: alles in eine Datei und zurück
+const BK_MAGIC = "OSEABAK1";
+function bkEncode(v, bins) {
+  if (v instanceof Blob) { bins.push(v); return { __bin: bins.length - 1, t: "blob", type: v.type, name: v.name || "" }; }
+  if (v instanceof ArrayBuffer) { bins.push(new Blob([v])); return { __bin: bins.length - 1, t: "ab" }; }
+  if (ArrayBuffer.isView(v)) { bins.push(new Blob([v])); return { __bin: bins.length - 1, t: "view", c: v.constructor.name }; }
+  if (Array.isArray(v)) return v.map(x => bkEncode(x, bins));
+  if (v && typeof v === "object") { const o = {}; for (const k in v) o[k] = bkEncode(v[k], bins); return o; }
+  return v;
+}
+async function bkDecode(v, file, bins) {
+  if (Array.isArray(v)) return Promise.all(v.map(x => bkDecode(x, file, bins)));
+  if (v && typeof v === "object") {
+    if (typeof v.__bin === "number") {
+      const [a, b] = bins[v.__bin], part = file.slice(a, b);
+      if (v.t === "blob") return v.name ? new File([part], v.name, { type: v.type }) : new Blob([part], { type: v.type });
+      const ab = await part.arrayBuffer();
+      if (v.t === "ab") return ab;
+      const C = globalThis[v.c] || Uint8Array; return new C(ab);
+    }
+    const o = {}; for (const k in v) o[k] = await bkDecode(v[k], file, bins); return o;
+  }
+  return v;
+}
+const allOf = (store) => tx(store, "readonly", s => s.getAll());
+const keysOf = (store) => tx(store, "readonly", s => s.getAllKeys());
+let bkFile = null;
+async function makeBackup() {
+  const b = $("bkMake"); b.disabled = true; b.textContent = "Sicherung wird erstellt …";
+  try {
+    const bins = [], kv = [];
+    for (const k of await keysOf("kv")) {
+      let v = await kvGet(k);
+      if (k === "settings" && v) { v = { ...v }; delete v.apiKey; delete v.groqKey; } // Schlüssel nicht mitsichern
+      kv.push([k, bkEncode(v, bins)]);
+    }
+    const projects = bkEncode(await allOf("projects"), bins);
+    const blobs = [];
+    for (const k of await keysOf("blobs")) { const bl = await getBlob(k); if (bl) blobs.push([k, bkEncode(bl, bins)]); }
+    const sizes = bins.map(x => x.size);
+    const head = new TextEncoder().encode(JSON.stringify({ v: 1, at: Date.now(), kv, projects, blobs, sizes }));
+    const len = new Uint8Array(4); new DataView(len.buffer).setUint32(0, head.length);
+    const d = new Date(), stamp = d.toISOString().slice(0, 10);
+    bkFile = new File([BK_MAGIC, len, head, ...bins], `Oséa-Sicherung-${stamp}.osea`, { type: "application/octet-stream" });
+    const mb = (bkFile.size / 1048576).toFixed(bkFile.size > 1048576 * 10 ? 0 : 1).replace(".", ",");
+    $("bkInfo").textContent = `Fertig: ${(await allOf("projects")).length} Reels, ${mb} MB. Tipp jetzt auf „In Dateien sichern“.`;
+    $("bkSave").classList.remove("hidden");
+  } catch (e) { toast("Sicherung hat nicht geklappt: " + e.message, 7000); }
+  b.disabled = false; b.textContent = "1 · Sicherung erstellen";
+}
+async function saveBackup() {
+  if (!bkFile) return;
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [bkFile] })) { await navigator.share({ files: [bkFile], title: bkFile.name }); return; }
+  } catch (e) { if (e.name === "AbortError") return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(bkFile); a.download = bkFile.name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+async function loadBackup(file) {
+  if (!file) return;
+  try {
+    const magic = await file.slice(0, 8).text();
+    if (magic !== BK_MAGIC) throw new Error("Das ist keine Oséa-Sicherung.");
+    const n = new DataView(await file.slice(8, 12).arrayBuffer()).getUint32(0);
+    const head = JSON.parse(new TextDecoder().decode(await file.slice(12, 12 + n).arrayBuffer()));
+    let off = 12 + n; const bins = head.sizes.map(sz => { const r = [off, off + sz]; off += sz; return r; });
+    if (!confirm(`Sicherung vom ${new Date(head.at).toLocaleDateString("de-DE")} laden? Reels, die es schon gibt, werden durch die Sicherung ersetzt. Alles andere bleibt.`)) return;
+    toast("Sicherung wird geladen …", 30000);
+    for (const [k, v] of head.blobs) await putBlob(k, await bkDecode(v, file, bins));
+    for (const p of await bkDecode(head.projects, file, bins)) await putProject(p);
+    for (const [k, v] of head.kv) {
+      let val = await bkDecode(v, file, bins);
+      if (k === "settings") { const cur = (await kvGet("settings")) || {}; val = { ...val, apiKey: cur.apiKey || "", groqKey: cur.groqKey || "" }; }
+      await kvPut(k, val);
+    }
+    toast("Sicherung geladen. Die App startet neu.", 4000); setTimeout(() => location.reload(), 1500);
+  } catch (e) { toast("Laden hat nicht geklappt: " + e.message, 8000); }
+}
+
 // ------------------------------------------------------------ Chat mit Claude
 async function chat(e) {
   e.preventDefault();
@@ -1618,7 +1698,7 @@ async function askText(prompt) { return (await ask(prompt, { type: "object", pro
 
 // ------------------------------------------------------------ Los geht's
 async function _debugWords(id, words) { const p = await getProject(id); p.words = words; p.status = "bereit"; await putProject(p); openProject(id); }
-window.App = { chat, openSocial, openTour, freeHooks, freeCaption, _stats: () => ({ swaps: S.swaps || 0, jumps: S.jumps || 0, segs: S.segments.length }), planThisReel: async () => { await saveNow(); pauseAll(); openPlanner({ title: S.project.name, kind: "Reel", ref: S.project.id, status: S.project.rendered ? "Fertig" : "In Arbeit", note: S.project.caption || "" }); },
+window.App = { makeBackup, saveBackup, loadBackup, chat, openSocial, openTour, freeHooks, freeCaption, _stats: () => ({ swaps: S.swaps || 0, jumps: S.jumps || 0, segs: S.segments.length }), planThisReel: async () => { await saveNow(); pauseAll(); openPlanner({ title: S.project.name, kind: "Reel", ref: S.project.id, status: S.project.rendered ? "Fertig" : "In Arbeit", note: S.project.caption || "" }); },
   reelToCarousel: async () => { try { pauseAll(); await carouselFromReel(S.project.name, transcriptText()); } catch (e) { toast(e.message, 7000); } }, addVariant, variantsFromIdeas, renderVariants, autoLight, copyStyleFrom, whooshCuts, addTextSticker, gifSearch, saveCover, newVersion, nextPart, dictNow, setBoard, retry, _debugWords, home, openSettings, closeSettings, saveSettings, retranscribe, goSide, saveMood, togglePlay, resetCuts, kiHooks, kiCaption, copyCaption, render, cover, rename, shareReel };
 (async function init() {
   try { await loadSettings(); } catch (e) { toast("Der Speicher im Browser ist nicht verfügbar (privates Surfen?)."); return; }
