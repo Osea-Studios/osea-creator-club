@@ -1,5 +1,6 @@
 import { openPublish } from "./publish.js";
-import { CAROUSELS, PLAN, PLAN_WEEKS, POSTED_HOOKS, readyCaption, carCaption, planHow, similar } from "./ready.js";
+import { CAROUSELS, PLAN, PLAN_WEEKS, POSTED_HOOKS, planCaption, planHow, similar } from "./ready.js";
+import { CAPTION_END, suggestKeywords, tagsFor } from "./profil.js";
 // Teil 3: Karussell-Studio und Planer. Alles bleibt auf dem Gerät (IndexedDB über die Helfer aus app.js).
 const $ = (id) => document.getElementById(id);
 const CW = 1080, CH = 1350;
@@ -285,7 +286,8 @@ async function publishCarousel() {
   const sl = cc.slides || [], hook = (sl[0] && sl[0].title) || cc.name;
   const body = sl.slice(1).filter(x => x.layout !== "cta").map(x => [x.title, x.body].filter(Boolean).join(" ")).filter(Boolean).slice(0, 4);
   const st = h.settings();
-  const caption = [hook, ...body, "Speicher dir das für später 🤍", st.captionEnd || "", st.keywords || "", (st.hashtags || "").split(/\s+/).filter(x => x.startsWith("#")).slice(0, 5).join(" ")].filter(Boolean).join("\n\n");
+  const ready = CAROUSELS.find(x => x.id === cc.id), rp = ready && PLAN.find(x => x.car === ready.id);
+  const caption = rp ? planCaption(rp, st.captionEnd, tagsFor(st)) : [hook, ...body, "Speicher dir das für später 🤍", st.captionEnd || CAPTION_END, suggestKeywords([cc.name, hook, ...body].join(" "), st.keywords), tagsFor(st)].filter(Boolean).join("\n\n");
   openPublish({ title: cc.name, caption, kind: "carousel", files: () => carFiles(cc) });
 }
 async function exportCarousel() {
@@ -427,9 +429,16 @@ async function loadReady(silent) {
     const id = "rp2-" + p.date; if (list.some(x => x.id === id)) continue;
     const c = p.car && CAROUSELS.find(x => x.id === p.car);
     list.push({ id, date: p.date, time: "18:00", title: p.title, kind: p.kind, status: c ? "Fertig" : "Idee", goal: p.goal, hook: p.hook || "", week: p.week,
-      how: planHow(p), note: c ? carCaption(c, st.captionEnd, st.keywords, st.hashtags) : readyCaption(p.body, p.cta, p.hook, st.captionEnd || undefined, st.keywords || undefined, st.hashtags), ref: c ? "car:" + c.id : "", media: [] }); addP++;
+      how: planHow(p), note: planCaption(p, st.captionEnd, tagsFor(st)), ref: c ? "car:" + c.id : "", media: [] }); addP++;
   }
-  await h.kvPut("carousels", have); await savePlan(list); await h.kvPut("planV2", true); await h.kvPut("planV3", true); await h.kvPut("planVer", 4);
+  // Fassung 5 (13.12.): Captions im Aufbau von Sevdas echten Captions, Keywords je Thema. Noch nicht gepostete Einträge bekommen die neue Caption.
+  if (((await h.kvGet("planVer")) || 0) < 5) {
+    for (const e of list) {
+      if (!e.id.startsWith("rp2-") || e.status === "Gepostet") continue;
+      const p = PLAN.find(x => "rp2-" + x.date === e.id); if (p) e.note = planCaption(p, st.captionEnd, tagsFor(st));
+    }
+  }
+  await h.kvPut("carousels", have); await savePlan(list); await h.kvPut("planV2", true); await h.kvPut("planV3", true); await h.kvPut("planVer", 5);
   if (!silent) { const first = new Date(PLAN[0].date); month = new Date(first.getFullYear(), first.getMonth(), 1); }
   await drawMonth();
   const dups = list.filter(e => e.id.startsWith("rp2-") && dupOf(e, posted)).length;
@@ -445,7 +454,7 @@ const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0
 export async function openPlanner(prefill) {
   h.show("plan");
   if (!month) { const d = new Date(); month = new Date(d.getFullYear(), d.getMonth(), 1); }
-  if (((await h.kvGet("planVer")) || 0) < 4) await loadReady(true);
+  if (((await h.kvGet("planVer")) || 0) < 5) await loadReady(true);
   $("postedList").value = (await h.kvGet("posted")) || "";
   await drawMonth();
   if (prefill) editEntry(null, prefill); else $("planForm").classList.add("hidden");

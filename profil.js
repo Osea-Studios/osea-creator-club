@@ -48,8 +48,42 @@ Raum`;
 
 export const KEYWORDS_TEXT = "MADEROTHERAPIE MAINZ · ANKOMMEN · LOSLASSEN · NERVENSYSTEM · OSÉA WELT";
 export const OLD_KEYWORDS = "MADEROTHERAPIE MAINZ · NERVENSYSTEM · LOSLASSEN · KÖRPERGEFÜHL · AUSZEIT FÜR FRAUEN";
-// Sevdas fester Abschluss jeder Social-Caption (12.12.2026, wörtlich). In Social Media NIE „Von Herzen, Sevda“ (das nur in Mail/WhatsApp).
-export const CAPTION_END = "Mit den Werkzeugen der Maderotherapie gestalte ich meine eigene, auf dich abgestimmte Behandlung.\nDein Gewebe darf loslassen.\nDein Nervensystem darf runterfahren.\nUnd du darfst einfach du sein.\n\nAnkommen. Spüren. Loslassen.\n\nBei mir darfst du ankommen. An einem Ort, an dem du dich sicher fühlen darfst und einfach du sein darfst.\n\nDeinen ersten Schritt zu meiner Behandlung in Mainz findest du über den Link in meiner Bio.\n\nSanft · Begleitend · Bewusst\n📍 Mainz";
+// Sevdas fester Abschluss jeder Social-Caption (13.12.2026, aus ihren echten Captions). In Social Media NIE „Von Herzen, Sevda“ (das nur in Mail/WhatsApp).
+// Der Maderotherapie-Satz gehört NICHT hierher, sondern in die Mitte der Caption (nach „Auf meiner Liege …“).
+export const CAPTION_END = "Bei mir darfst du ankommen. An einem Ort, an dem du dich sicher fühlen darfst und einfach du sein darfst.\n\nDeinen ersten Schritt zu meiner Behandlung in Mainz findest du über den Link in meiner Bio.\n\nSanft · Begleitend · Bewusst\n📍 Mainz";
+export const OLD_CAPTION_END = "Mit den Werkzeugen der Maderotherapie gestalte ich meine eigene, auf dich abgestimmte Behandlung.\nDein Gewebe darf loslassen.\nDein Nervensystem darf runterfahren.\nUnd du darfst einfach du sein.\n\nAnkommen. Spüren. Loslassen.\n\n" + CAPTION_END;
+export const MADERO_SATZ = "Mit den Werkzeugen der Maderotherapie gestalte ich meine eigene, auf dich abgestimmte Behandlung.";
+export const CREDIT_TEXT = "Video & Foto: @plomerphotography";
+
+// Keywords je Thema (wie SEO: Begriffe, nach denen Frauen auf Instagram und Google suchen). Immer 5, erstes fast immer MADEROTHERAPIE MAINZ.
+const KW_RULES = [
+  [/bein|lymph|wasser|schwell|ring|knöchel|gestaut/i, ["LYMPHDRAINAGE MAINZ", "SCHWERE BEINE", "LYMPHE AKTIVIEREN", "WASSEREINLAGERUNGEN"]],
+  [/kakao|zeremon|rauhn|frauenabend|frauenkreis/i, ["KAKAOZEREMONIE MAINZ", "FRAUENABEND MAINZ", "RITUALE FÜR FRAUEN"]],
+  [/gutschein|geschenk|valentin|verschenk/i, ["GUTSCHEIN MAINZ", "GESCHENK FÜR FRAUEN", "AUSZEIT VERSCHENKEN"]],
+  [/schlaf|müde|erschöpf|wochenende|funktion|kraft|leer/i, ["ERSCHÖPFUNG", "TIEFER SCHLAF"]],
+  [/nacken|schulter|kopfschmerz|kiefer/i, ["NACKENVERSPANNUNG LÖSEN", "NACKEN UND SCHULTERN"]],
+  [/rücken|becken|hüfte|sitzen/i, ["RÜCKENVERSPANNUNG LÖSEN", "UNTERER RÜCKEN"]],
+  [/bauch|verdauung/i, ["BAUCH ENTSPANNEN"]],
+  [/zyklus|periode|wechseljahr|hormon/i, ["ZYKLUS UND KÖRPERGEFÜHL", "WECHSELJAHRE"]],
+  [/mama|kinder|baby|geburt|rollen/i, ["AUSZEIT FÜR MAMAS", "SELBSTFÜRSORGE"]],
+  [/tool|holz/i, ["HOLZMASSAGE MAINZ", "MADEROTHERAPIE TOOLS"]],
+  [/nein|grenze/i, ["GRENZEN SETZEN", "NEIN SAGEN"]],
+  [/atem|atme|luft|handy|stress|laut|abschalten|gedanken/i, ["NERVENSYSTEM BERUHIGEN", "ABSCHALTEN", "STRESS ABBAUEN"]],
+  [/ritual|sonntag|abendritual|tee\b/i, ["SELBSTFÜRSORGE", "RITUALE FÜR DICH"]],
+  [/erste|termin|ablauf|frage|angst|weh/i, ["ERSTE BEHANDLUNG", "TERMIN MAINZ"]],
+  [/tränen|weinen|gefühl/i, ["KÖRPERGEFÜHL", "LOSLASSEN"]],
+];
+const KW_FILL = ["NERVENSYSTEM", "AUSZEIT FÜR FRAUEN", "KÖRPERGEFÜHL", "LOSLASSEN", "ANKOMMEN"];
+export function suggestKeywords(text, base = "") {
+  const t = String(text || ""), out = ["MADEROTHERAPIE MAINZ"];
+  const add = (k) => { if (out.length < 5 && !out.includes(k)) out.push(k); };
+  // Pro passendem Thema erst den wichtigsten Begriff, dann die weiteren
+  const hits = KW_RULES.filter(([re]) => re.test(t)).map(([, k]) => k);
+  for (let i = 0; i < 4; i++) for (const k of hits) if (k[i]) add(k[i]);
+  for (const k of String(base || "").split("·").map(x => x.trim().toUpperCase()).filter(Boolean)) add(k);
+  for (const k of KW_FILL) add(k);
+  return out.join(" · ");
+}
 export const HASHTAGS_TEXT = "#oseastudios #maderotherapiemainz #lymphmassagemainz #nervensystem #auszeitfürfrauen";
 
 // Themen mit passenden Hooks (aus dem Schmerzpunkt) und weichen Sätzen für die Caption
@@ -132,3 +166,57 @@ export function matchTheme(text) {
   for (const [k, ws] of Object.entries(keys)) { const c = ws.reduce((s, w) => s + (t.split(w).length - 1), 0); if (c > n) { n = c; best = k; } }
   return best;
 }
+
+// Hashtags hängen nur an, wenn Sevda sie in den Einstellungen einschaltet (Standard aus, wie in ihren echten Captions).
+export const tagsFor = (st) => st && st.tagsOn ? String(st.hashtags || HASHTAGS_TEXT).split(/\s+/).filter(x => x.startsWith("#")).slice(0, 5).join(" ") : "";
+
+// Zwei von Sevdas echten Captions (Instagram, Nov. 2026, gut gelaufen) als Stil-Vorlage für Claude.
+export const CAPTION_EXAMPLES = `Abends legst du die Beine hoch.
+Und sie werden trotzdem nicht leichter.
+Jede Treppe zieht. Die Haut spannt.
+Als würdest du Gewichte mit dir herumtragen.
+
+Was viele nicht wissen:
+Dein Lymphsystem hat keine eigene Pumpe.
+Es braucht Bewegung, tiefe Atmung und lockeres Gewebe, um zu fließen.
+
+Doch wenn dein Nervensystem lange unter Anspannung steht, atmest du flach, dein Gewebe bleibt fest und die Flüssigkeit in deinen Beinen staut sich.
+Die Schwere kommt also nicht nur von den Beinen.
+Sie kommt auch aus dem Dauerbetrieb in dir.
+
+Genau da setze ich an.
+Mit den Werkzeugen der Maderotherapie gestalte ich meine eigene, auf dich abgestimmte Behandlung.
+Ich arbeite in einem ruhigen Rhythmus vom Knöchel aufwärts, dorthin, wo deine Lymphe abfließen kann.
+Das Gewebe gibt nach.
+Dein Nervensystem fährt runter, dein Atem wird tiefer.
+Und das hilft deiner Lymphe zusätzlich, wieder zu fließen.
+
+Und dann gehst du nach Hause.
+Mit Beinen, die dich wieder tragen, statt dich zu bremsen.
+
+---
+
+Morgens bist du Mama.
+Tagsüber Kollegin.
+Abends Partnerin, Tochter, Freundin.
+Immer erreichbar. Immer bereit.
+
+Für dein Nervensystem heißt das: Es gibt keinen Feierabend.
+Es bleibt den ganzen Tag in Bereitschaft, falls jemand etwas von dir braucht.
+Und dein Körper hält diese Spannung fest.
+Im Rücken. Im Bauch. In den Beinen.
+
+Auf meiner Liege musst du keine Rolle mehr spielen.
+Mit den Werkzeugen der Maderotherapie gestalte ich meine eigene, auf dich abgestimmte Behandlung.
+Meine Tools bewegen sich langsam, in einem ruhigen Rhythmus.
+Und dein Nervensystem versteht: Hier darf ich loslassen.
+
+Dein Gewebe gibt nach.
+Dein Atem wird tief.
+Und unter all den Rollen kommt wieder jemand zum Vorschein: du.
+
+Danach gehst du aufrechter.
+Leichter.
+Und ein Stück mehr bei dir.`;
+// Aufbau, den Claude und die Vorlagen einhalten sollen
+export const CAPTION_RULES = "Aufbau wie in meinen echten Captions: 1. Hook aus einer konkreten Alltagsszene oder einem Körpergefühl (2 bis 4 kurze Zeilen). 2. Kurze, verständliche Erklärung, was im Körper oder Nervensystem passiert (gern mit „Was viele nicht wissen:“). 3. „Auf meiner Liege …“ oder „Genau da setze ich an.“, direkt danach wörtlich „Mit den Werkzeugen der Maderotherapie gestalte ich meine eigene, auf dich abgestimmte Behandlung.“ und 2 bis 4 kurze Körpersätze (Gewebe gibt nach, Atem wird tiefer, Lymphe kommt in Fluss, Nervensystem darf runterfahren). 4. Ein weicher Satz, was danach anders ist. Kurze Zeilen, viele Absätze, kein Gruß mit Namen, keine Hashtags.";

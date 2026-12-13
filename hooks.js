@@ -1,4 +1,4 @@
-import { THEMES, CTAS, matchTheme, findTaboo } from "./profil.js";
+import { THEMES, CTAS, matchTheme, findTaboo, MADERO_SATZ } from "./profil.js";
 // Kostenlose Hook- und Caption-Vorlagen (ohne KI). {T} = Thema, {Z} = Zahl.
 export const HOOK_TEMPLATES = {
   Frage: [
@@ -144,7 +144,7 @@ export function hookCards(topic, kind = "Gemischt", n = 6, taboo = "") {
 
 // Caption-Baukasten: Stil wählen, Extras an/aus, eigenes Keyword für den Aufruf
 export const CAPTION_STYLES = ["Frage an dich", "Kleine Geschichte", "Tipp-Liste", "Ruhig & kurz", "Einladung"];
-export function captionBuild({ style = "Frage an dich", topic, transcript, hook, keyword = "", withTags = true, withKeywords = true, keywords = "", hashtags = "", taboo = "", sign = "" }) {
+export function captionBuild({ style = "Frage an dich", topic, transcript, hook, keyword = "", withTags = false, withKeywords = true, keywords = "", hashtags = "", taboo = "", sign = "" }) {
   const theme = THEMES[topic] ? topic : matchTheme((topic || "") + " " + (transcript || ""));
   const sents = String(transcript || "").replace(/\s+/g, " ").split(/(?<=[.!?])\s+/).map(x => x.trim())
     .filter(x => x.split(" ").length >= 5 && x.split(" ").length <= 30 && !findTaboo(x, taboo).length);
@@ -160,5 +160,8 @@ export function captionBuild({ style = "Frage an dich", topic, transcript, hook,
   const tags = withTags ? String(hashtags || "").split(/\s+/).filter(x => x.startsWith("#")).slice(0, 5).join(" ") : "";
   const nz = (t) => String(t || "").toLowerCase().replace(/[^a-zäöüß ]/g, "").trim();
   const bodyClean = String(body || "").split(/\n\s*\n/).filter(x => nz(x) !== nz(first)).join("\n\n");
-  return [first, bodyClean, cta, sign, withKeywords ? keywords.trim() : "", tags].filter(Boolean).join("\n\n");
+  // Sevdas Aufbau: der Maderotherapie-Satz steht in der Mitte, nach „Auf meiner Liege …“
+  const LIEGE = ["Auf meiner Liege darfst du einfach liegen.", "Genau da setze ich an."][first.length % 2];
+  const mid = (bodyClean + sign).includes(MADERO_SATZ) ? "" : `${LIEGE}\n${MADERO_SATZ}\nLangsam. Im Rhythmus deines Körpers.\nDein Gewebe gibt nach. Dein Atem wird tiefer.\nUnd dein Nervensystem darf runterfahren.`;
+  return [first, bodyClean, mid, cta, sign, withKeywords ? keywords.trim() : "", tags].filter(Boolean).join("\n\n");
 }

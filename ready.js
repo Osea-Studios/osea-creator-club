@@ -1,6 +1,7 @@
 // Fertige Inhalte: ruhige Karussells (nach Sevdas Inspos, in Oséa-Sprache) und eine fertige Planung bis Ende Februar 2027.
 // Alles nur Vorlagen. Sevda fügt ihr Video oder Bild hinzu, prüft kurz und teilt selbst.
-import { KEYWORDS_TEXT, HASHTAGS_TEXT, CAPTION_END } from "./profil.js";
+import { KEYWORDS_TEXT, CAPTION_END, suggestKeywords } from "./profil.js";
+import { CAPS, fullCaption } from "./captions.js";
 
 // Folien kurz schreiben: erste = Titel, letzte = Abschluss (Titel | Pille), dazwischen Text. *kursiv* = betont.
 const S = (arr, ctaPill) => arr.map((t, i) => i === 0 ? { layout: "titel", title: t, body: "" }
@@ -414,13 +415,24 @@ const START = new Date(2026, 11, 14);
 const isoD = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 export const PLAN = WEEKS.flatMap((w, wi) => w.map((x, di) => { const d = new Date(START); d.setDate(START.getDate() + wi * 7 + di); return { ...x, date: isoD(d), week: wi }; }));
 
+// Hashtags nur, wenn tg übergeben wird (Einstellung „Hashtags anhängen“). Standard: keine.
 export function readyCaption(lines, cta, hook, end = CAPTION_END, kw = KEYWORDS_TEXT, tg = "") {
   const parts = [hook, ...(lines || [])].filter(Boolean);
   const uniq = parts.filter((x, i) => parts.indexOf(x) === i);
-  const tagLine = (tg || HASHTAGS_TEXT).split(/\s+/).filter(x => x.startsWith("#")).slice(0, 5).join(" ");
+  const tagLine = String(tg || "").split(/\s+/).filter(x => x.startsWith("#")).slice(0, 5).join(" ");
   return [uniq.join("\n\n"), cta, end, kw, tagLine].map(x => String(x || "").trim()).filter(Boolean).join("\n\n");
 }
-export function carCaption(c, end, kw, tg) { return readyCaption(c.caption, c.cta, "", end || CAPTION_END, kw || KEYWORDS_TEXT, tg); }
+// Fertige Caption für einen Plan-Beitrag (Sevdas Aufbau aus captions.js)
+export function planCaption(p, end, tg = "") {
+  if (CAPS[p.date]) return fullCaption(p.date, end || CAPTION_END, tg);
+  const c = p.car && CAROUSELS.find(x => x.id === p.car);
+  return c ? carCaption(c, end, "", tg) : readyCaption(p.body, p.cta, p.hook, end || CAPTION_END, suggestKeywords([p.title, p.hook, ...(p.body || [])].join(" ")), tg);
+}
+export function carCaption(c, end, kw, tg) {
+  const p = PLAN.find(x => x.car === c.id);
+  if (p && CAPS[p.date]) return fullCaption(p.date, end || CAPTION_END, tg);
+  return readyCaption(c.caption, c.cta, "", end || CAPTION_END, kw || suggestKeywords([c.name, ...(c.caption || [])].join(" ")), tg);
+}
 export function planHow(p) {
   const out = [`Ziel: ${p.goal}`];
   if (p.hook) out.push(`Hook: ${p.hook}`);
