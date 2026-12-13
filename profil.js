@@ -170,7 +170,7 @@ export function matchTheme(text) {
 // Hashtags hängen nur an, wenn Sevda sie in den Einstellungen einschaltet (Standard aus, wie in ihren echten Captions).
 export const tagsFor = (st) => st && st.tagsOn ? String(st.hashtags || HASHTAGS_TEXT).split(/\s+/).filter(x => x.startsWith("#")).slice(0, 5).join(" ") : "";
 
-// Zwei von Sevdas echten Captions (Instagram, Nov. 2026, gut gelaufen) als Stil-Vorlage für Claude.
+// Drei von Sevdas echten Captions (Instagram, Nov. 2026, gut gelaufen) als Stil-Vorlage für Claude.
 export const CAPTION_EXAMPLES = `Abends legst du die Beine hoch.
 Und sie werden trotzdem nicht leichter.
 Jede Treppe zieht. Die Haut spannt.
@@ -217,6 +217,41 @@ Und unter all den Rollen kommt wieder jemand zum Vorschein: du.
 
 Danach gehst du aufrechter.
 Leichter.
-Und ein Stück mehr bei dir.`;
+Und ein Stück mehr bei dir.
+
+---
+
+Denk einmal kurz zurück.
+An die vollen Wochen. An die Nächte, die zu kurz waren.
+An alles, was du gestemmt hast, ohne groß darüber nachzudenken.
+
+Dein Körper war immer da.
+Er hat getragen, gehalten, weitergemacht.
+Auch dann, als du längst eine Pause gebraucht hättest.
+
+Vieles davon hat er gespeichert.
+In einem Bauch, der fest geworden ist.
+In Beinen, die abends schwer sind.
+In einem Nervensystem, das kaum noch runterfährt.
+Und manchmal auch in Gefühlen, die nie Platz hatten.
+
+Vielleicht ist jetzt der Moment, ihn zu fragen:
+Was brauchst du von mir?
+
+Vielleicht Ruhe.
+Vielleicht Wärme.
+Vielleicht einfach jemanden, der dich begleitet, damit du loslassen kannst.
+
+Auf meiner Liege darf dein Körper abgeben, was er dieses Jahr getragen hat.
+Mit den Werkzeugen der Maderotherapie gestalte ich meine eigene, auf dich abgestimmte Behandlung.
+Gewebe, Nervensystem und auch das, was emotional festsitzt, dürfen sich lösen.
+Damit du leichter ins neue Jahr gehst.`;
 // Aufbau, den Claude und die Vorlagen einhalten sollen
-export const CAPTION_RULES = "Aufbau wie in meinen echten Captions: 1. Hook aus einer konkreten Alltagsszene oder einem Körpergefühl (2 bis 4 kurze Zeilen). 2. Kurze, verständliche Erklärung, was im Körper oder Nervensystem passiert (gern mit „Was viele nicht wissen:“). 3. „Auf meiner Liege …“ oder „Genau da setze ich an.“, direkt danach wörtlich „Mit den Werkzeugen der Maderotherapie gestalte ich meine eigene, auf dich abgestimmte Behandlung.“ und 2 bis 4 kurze Körpersätze (Gewebe gibt nach, Atem wird tiefer, Lymphe kommt in Fluss, Nervensystem darf runterfahren). 4. Ein weicher Satz, was danach anders ist. Kurze Zeilen, viele Absätze, kein Gruß mit Namen, keine Hashtags.";
+export const CAPTION_RULES = "Das Wichtigste: Die Frau muss es fühlen und denken „Das bin ja ich“. Darum erst das Gefühl, dann die Erklärung. Aufbau wie in meinen echten Captions: 1. Hook = eine Szene aus ihrem Alltag oder ein Körpergefühl, direkt mit du (z. B. „Denk einmal kurz zurück.“, „Abends legst du die Beine hoch.“), 2 bis 4 kurze Zeilen. 2. Was ihr Körper getragen und gespeichert hat, ganz konkret (Bauch, Beine, Nacken, Nervensystem, Gefühle). 3. Kurze, verständliche Erklärung, was im Körper passiert (gern „Was viele nicht wissen:“). Gern eine Frage an den Körper („Was brauchst du von mir?“) mit leisen „Vielleicht …“-Antworten. 4. „Auf meiner Liege …“ oder „Genau da setze ich an.“, direkt danach wörtlich „Mit den Werkzeugen der Maderotherapie gestalte ich meine eigene, auf dich abgestimmte Behandlung.“ und 2 bis 4 kurze Körpersätze (Gewebe gibt nach, Atem wird tiefer, Lymphe kommt in Fluss, Nervensystem darf runterfahren). 5. Ein weicher Satz, was danach anders ist. Kurze Zeilen, viele Absätze, kein Gruß mit Namen, keine Hashtags. Nie dieselben Sätze wie in alten Posts.";
+
+// Frage an den Körper (aus Sevdas Caption vom 13.12.), in wechselnden Worten, damit sich nichts wiederholt
+export const BODY_QUESTIONS = [
+  "Vielleicht ist heute der Moment, deinen Körper zu fragen:\nWas brauchst du gerade?\n\nVielleicht Stille.\nVielleicht einen langen Atemzug.\nVielleicht jemanden, der für eine Stunde für dich da ist.",
+  "Und wenn du ihn heute einfach fragst:\nWas tut dir gut?\n\nVielleicht weniger.\nVielleicht langsamer.\nVielleicht eine Hand, die dich hält, statt dich zu brauchen.",
+  "Frag ihn mal, ganz leise:\nWas hast du für mich getragen?\n\nVielleicht mehr, als du dachtest.\nVielleicht genau das, wofür du nie Zeit hattest.",
+];

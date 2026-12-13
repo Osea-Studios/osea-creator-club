@@ -1,4 +1,4 @@
-import { THEMES, CTAS, matchTheme, findTaboo, MADERO_SATZ } from "./profil.js";
+import { THEMES, CTAS, matchTheme, findTaboo, MADERO_SATZ, BODY_QUESTIONS } from "./profil.js";
 // Kostenlose Hook- und Caption-Vorlagen (ohne KI). {T} = Thema, {Z} = Zahl.
 export const HOOK_TEMPLATES = {
   Frage: [
@@ -151,7 +151,7 @@ export function captionBuild({ style = "Frage an dich", topic, transcript, hook,
   const soft = theme ? THEMES[theme].body : [];
   const first = hook && hook.trim() ? hook.trim() : hookIdeas(theme || topic, 1, taboo)[0] || "";
   let body = "";
-  if (style === "Frage an dich") body = [sents[0] || soft[0], "Wie ist das gerade bei dir? Schreib es mir gern in die Kommentare."].filter(Boolean).join("\n\n");
+  if (style === "Frage an dich") body = [sents[0] || soft[0], pick(BODY_QUESTIONS)].filter(Boolean).join("\n\n");
   else if (style === "Kleine Geschichte") body = ["Auf meiner Liege höre ich das oft.", ...sents.slice(0, 2), soft[0]].filter(Boolean).join("\n\n");
   else if (style === "Tipp-Liste") body = (sents.length >= 3 ? sents.slice(0, 3) : [...sents, ...soft].slice(0, 3)).map((x, i) => `${i + 1}. ${x}`).join("\n");
   else if (style === "Ruhig & kurz") body = sents[0] || soft[0] || "";

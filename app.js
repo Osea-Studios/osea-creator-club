@@ -156,6 +156,11 @@ async function loadSettings() {
     if (!String(saved.captionExamples || "").trim()) saved.captionExamples = CAPTION_EXAMPLES;
     await kvPut("settings", saved);
   }
+  if (!saved.captionV3) { // 13.12. abends: dritte echte Caption (Jahresabschluss) als Vorlage dazu
+    saved.captionV3 = true;
+    if (!String(saved.captionExamples || "").includes("Denk einmal kurz zurück")) saved.captionExamples = (String(saved.captionExamples || "").trim() && !saved.captionExamples.includes("Abends legst du die Beine hoch") ? saved.captionExamples.trim() + "\n\n---\n\n" : "") + CAPTION_EXAMPLES;
+    await kvPut("settings", saved);
+  }
   if (!saved.nameV2) { saved.nameV2 = true; if (!saved.appName || /cutter/i.test(saved.appName)) saved.appName = "Oséa Creator Club"; await kvPut("settings", saved); }
   if (!saved.asrV2) { // genauere Spracherkennung als Standard
     saved.asrV2 = true; if (!saved.whisperModel || saved.whisperModel === "schnell") saved.whisperModel = "genau";

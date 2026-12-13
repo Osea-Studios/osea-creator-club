@@ -1,7 +1,7 @@
 // Social-Media-Studio: Werkzeuge für Instagram in deiner Stimme.
 // Alles läuft kostenlos im Browser (Vorlagen + Prüfungen). Für jedes Werkzeug gibt es zusätzlich einen
 // fertigen Auftrag („Prompt“) für Claude zum Kopieren. Mit Claude-Schlüssel geht es auch direkt.
-import { THEMES, WEEK, CTAS, findTaboo, matchTheme, TABOO_TEXT, KEYWORDS_TEXT, HASHTAGS_TEXT, CAPTION_END, CAPTION_RULES, MADERO_SATZ, suggestKeywords, tagsFor } from "./profil.js";
+import { THEMES, WEEK, CTAS, findTaboo, matchTheme, TABOO_TEXT, KEYWORDS_TEXT, HASHTAGS_TEXT, CAPTION_END, CAPTION_RULES, MADERO_SATZ, BODY_QUESTIONS, suggestKeywords, tagsFor } from "./profil.js";
 const capEnd = () => (h.settings().captionEnd || CAPTION_END).trim();
 import { CAROUSELS, carCaption, similar, POSTED_HOOKS } from "./ready.js";
 let bPosted = [];
@@ -248,17 +248,17 @@ const TOOLS = [
     prompt: (v) => `Prüfe diese Reel-Idee ehrlich, bevor ich sie produziere: „${v.idee || "…"}“.\nBewerte auf einer Skala von 0 bis 100, ob sie Potenzial hat, sich zu verbreiten (Speichern, Teilen, Kommentare). Nenn die 3 größten Schwächen und mach die Idee stärker. Keine Schmeicheleien.` },
   { id: "caption", grp: "Content erstellen", icon: "✎", name: "Caption", desc: "Hook in der ersten Zeile, klarer Aufruf, deine Hashtags.",
     fields: [{ k: "thema", label: "Thema", type: "theme" }, { k: "hook", label: "Erste Zeile (Hook, optional)", type: "text" }, { k: "punkte", label: "Inhalt in Stichpunkten", type: "area" },
-      { k: "stil", label: "Stil", type: "select", options: [["frage", "Frage an dich"], ["geschichte", "Kleine Geschichte"], ["liste", "Tipp-Liste"], ["kurz", "Ruhig & kurz"]] },
+      { k: "stil", label: "Stil", type: "select", options: [["frage", "Frage an deinen Körper"], ["geschichte", "Kleine Geschichte"], ["liste", "Tipp-Liste"], ["kurz", "Ruhig & kurz"]] },
       { k: "keyword", label: "Keyword für den Aufruf", type: "text", ph: "z. B. ANKOMMEN" }],
     local(v) {
       const th = themeOf(v.thema), st = h.settings();
-      const first = v.hook || (th ? pick(THEMES[th].hooks) : fillT(pick(HOOK_FORMULAS)[1], v.thema));
+      const first = v.hook || (th ? pick(THEMES[th].hooks) : v.thema ? fillT(pick(HOOK_FORMULAS)[1], v.thema) : pick(THEMES[pick(Object.keys(THEMES))].hooks));
       const pts = lines(v.punkte).length ? lines(v.punkte) : (th ? THEMES[th].body : []);
       const opener = pick(lines(voice.anfaenge).map(x => x.replace(/…$/, "").trim()).filter(Boolean)) || "Kennst du das";
       let body = v.stil === "liste" ? pts.slice(0, 4).map((p, i) => `${i + 1}. ${p}`).join("\n")
         : v.stil === "geschichte" ? [`${opener} …`, ...pts.slice(0, 2)].join("\n\n")
         : v.stil === "kurz" ? (pts[0] || "")
-        : [pts[0], "Wie ist das gerade bei dir?"].filter(Boolean).join("\n\n");
+        : [pts[0], pick(BODY_QUESTIONS)].filter(Boolean).join("\n\n");
       const mid = `${["Auf meiner Liege darfst du einfach liegen.", "Genau da setze ich an."][first.length % 2]}\n${MADERO_SATZ}\nLangsam. Im Rhythmus deines Körpers.\nDein Gewebe gibt nach. Dein Atem wird tiefer.\nUnd dein Nervensystem darf runterfahren.`;
       const text = [first, body, mid, ctaFor(v), capEnd(), suggestKeywords([v.thema, first, ...pts].join(" "), st.keywords), tagsFor(st)].filter(Boolean).join("\n\n");
       return { text, checks: captionCheck(text), score: hookScore(first) };
@@ -488,7 +488,7 @@ function fillFrame(tpl, theme, hook, own) {
   const body = own ? [own, own] : themeBody(theme), sign = capEnd();
   const cta = CTA_BANK[(bSeed + tpl.length) % CTA_BANK.length];
   const tags = tagsFor(h.settings());
-  const out = tpl.replace(/\{H\}/g, hook).replace(/\{T\}/g, theme).replace(/\{B1\}/g, body[0] || "").replace(/\{B2\}/g, body[1] || body[0] || "").replace(/\{A\}/g, cta).replace(/\{S\}/g, sign).replace(/\{M\}/g, MADERO_SATZ).replace(/\{D\}/g, AFTER[(bSeed + hook.length) % AFTER.length]);
+  const out = tpl.replace(/\{H\}/g, hook).replace(/\{T\}/g, theme).replace(/\{B1\}/g, body[0] || "").replace(/\{B2\}/g, body[1] || body[0] || "").replace(/\{A\}/g, cta).replace(/\{S\}/g, sign).replace(/\{M\}/g, MADERO_SATZ).replace(/\{Q\}/g, BODY_QUESTIONS[(bSeed + hook.length) % BODY_QUESTIONS.length]).replace(/\{D\}/g, AFTER[(bSeed + hook.length) % AFTER.length]);
   return [out, suggestKeywords([theme, hook, ...body].join(" ")), tags].filter(Boolean).join("\n\n");
 }
 function allHooks() {

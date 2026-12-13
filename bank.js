@@ -203,6 +203,7 @@ export const OFFERS = [
 // Caption-Gerüste. {H} = Hook, {T} = Thema, {B1}/{B2} = Sätze zum Thema, {A} = Aufruf, {S} = Abschluss
 export const FRAMES = [
   ["Wie deine besten Posts (Alltag → Wissen → Liege → danach)", "{H}\n\nWas viele nicht wissen:\n{B1}\n\nAuf meiner Liege bekommt dein Körper Zeit.\n{M}\nLangsam. Im Rhythmus deines Körpers.\nDein Gewebe gibt nach. Dein Atem wird tiefer.\nUnd dein Nervensystem darf runterfahren.\n\n{D}\n\n{S}"],
+  ["„Das bin ja ich“ (Szene → gespeichert → Frage an den Körper → Liege)", "{H}\n\nDein Körper war die ganze Zeit dabei.\n{B1}\n\n{Q}\n\nAuf meiner Liege darf dein Körper abgeben, was er getragen hat.\n{M}\nGewebe und Nervensystem dürfen sich lösen.\n\n{D}\n\n{S}"],
   ["Schmerzpunkt → Liege → Einladung", "{H}\n\nVielleicht kennst du das. {B1}\n\nAuf meiner Liege darfst du ablegen, was du trägst.\n{M}\n{B2}\n\n{A}\n\n{S}"],
   ["Du kommst mit … und gehst mit …", "{H}\n\nDu kommst mit vollem Kopf, mit schweren Beinen, mit einem Bauch, der festhält.\n\nUnd gehst mit einem stillen Kopf. Mit Leichtigkeit. Mit dem Gefühl, angekommen zu sein.\n\n{B2}\n\n{A}\n\n{S}"],
   ["Es geht nicht um … es geht um …", "{H}\n\nEs geht nicht darum, mehr zu schaffen.\nEs geht darum, dich wieder zu spüren.\n\n{B1}\n\n{A}\n\n{S}"],
