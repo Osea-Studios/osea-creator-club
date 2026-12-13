@@ -312,23 +312,31 @@ const TOOLS = [
     prompt: (v) => `Hilf mir, meine Begleitung (Behandlung) für Instagram klar zu beschreiben.\nName: ${v.name || "…"}\nWas passiert: ${lines(v.was).join(", ") || "…"}\nFür wen: ${v.fuer || wunsch()}\nGefühl danach: ${v.gefuehl || "…"}\nNächster Schritt: ${({ termin: "Termin über Link in Bio", dm: "Nachricht schreiben", keyword: "Keyword " + (kw(v) || "…") + " kommentieren" })[v.schritt || "termin"]}\n\nGib mir: einen Satz, der die Begleitung erklärt, einen Post-Text (Hook, 4–6 Zeilen, Aufruf), drei Story-Texte für ein Highlight und 5 Einwände meiner Wunschkundinnen mit ruhigen Antworten. Keine Preise, keine Versprechen.` },
   // ---- Profil & Planung
   { id: "profil", grp: "Profil & Planung", icon: "◉", name: "Profil-Check", desc: "12 Punkte, Wert bis 100. Was deine Bio bremst.",
-    fields: [{ k: "name", label: "Name-Feld (der fett gedruckte Name)", type: "text", ph: "z. B. Sevda | Maderotherapie Mainz" }, { k: "bio", label: "Deine Bio", type: "area" },
-      { k: "checks", label: "Trifft das zu?", type: "checks", options: ["Profilbild: mein Gesicht, hell, freundlich", "Link in Bio führt direkt zu Terminen oder Guide", "Highlights mit klaren Namen (z. B. Über mich, Behandlung, Stimmen)", "3 angepinnte Beiträge, die zeigen, wofür ich stehe", "Ich poste mindestens 3× pro Woche", "Die letzten 9 Beiträge sehen zusammen stimmig aus"] }],
+    fields: [{ k: "name", label: "Name-Feld (der fett gedruckte Name)", type: "text", ph: "z. B. Sevda | Maderotherapie Mainz", def: "Oséa | Maderotherapie Mainz" },
+      { k: "bio", label: "Deine Bio", type: "area", def: "Dein Körper ist dein Kompass.\nMeine Tools lösen, was Gewebe und Nervensystem festhalten.\nMaderotherapie·Kakao-Rituale\nTauch ein in die Oséa Welt\n📍 Mainz" },
+      { k: "links", label: "Deine Links (Titel und Ziel)", type: "area", rows: 3, def: "OSÉA STUDIOS → osea-studios.com\nDEIN ERSTER SCHRITT ZU MIR → Fragebogen (Jotform)\nSANFT · BEGLEITEND · BEWUSST → osea-studios.com/free-guide" },
+      { k: "zahlen", label: "Deine Zahlen", type: "text", def: "@oseastudios · 184 Beiträge · 99 Follower · ca. 30.000 Aufrufe in 30 Tagen · Highlights: Rauhnächte, Termine, Erfahrungen" },
+      { k: "checks", label: "Trifft das zu?", type: "checks", def: ["Profilbild: mein Gesicht, hell, freundlich", "Link in Bio führt direkt zu Terminen oder Guide", "Highlights mit klaren Namen (z. B. Über mich, Behandlung, Stimmen)", "Ich poste mindestens 3× pro Woche"], options: ["Profilbild: mein Gesicht, hell, freundlich", "Link in Bio führt direkt zu Terminen oder Guide", "Highlights mit klaren Namen (z. B. Über mich, Behandlung, Stimmen)", "3 angepinnte Beiträge, die zeigen, wofür ich stehe", "Ich poste mindestens 3× pro Woche", "Die letzten 9 Beiträge sehen zusammen stimmig aus"] }],
     local(v) {
       const bio = v.bio || "", name = v.name || "", pts = [];
       const add = (ok, txt) => pts.push([!!ok, txt]);
       add(/(mainz|maderotherapie|lymph|nerv)/i.test(name), "Name-Feld enthält Suchwort (z. B. Maderotherapie Mainz)");
       add(/(für frauen|für dich|frauen)/i.test(bio), "Bio sagt, für wen du da bist");
-      add(/(hilf|begleite|entlast|spür|ankommen|loslassen)/i.test(bio), "Bio sagt, was sich für sie verändert");
+      add(/(hilf|begleite|entlast|spür|ankommen|loslassen|lös)/i.test(bio), "Bio sagt, was sich für sie verändert");
       add(/(👇|link|termin|guide|ankommen)/i.test(bio), "Bio hat einen klaren nächsten Schritt");
       add(/mainz/i.test(bio + name), "Ort ist sichtbar");
       add(bio.length > 0 && bio.length <= 150, `Bio kurz genug (${bio.length}/150 Zeichen)`);
       for (const c of ["Profilbild: mein Gesicht, hell, freundlich", "Link in Bio führt direkt zu Terminen oder Guide", "Highlights mit klaren Namen (z. B. Über mich, Behandlung, Stimmen)", "3 angepinnte Beiträge, die zeigen, wofür ich stehe", "Ich poste mindestens 3× pro Woche", "Die letzten 9 Beiträge sehen zusammen stimmig aus"]) add((v.checks || []).includes(c), c);
       const score = Math.round(pts.filter(p => p[0]).length / pts.length * 100);
-      const bioIdea = `Maderotherapie & Lymphaktivierung in Mainz\nFür Frauen, die viel tragen und sich wieder spüren wollen\nKomm an. Lass los. Spür dich.\n👇 Termin & Free Guide`;
-      return { text: `Dein Profil-Wert: ${score} von 100\n\nVorschlag für deine Bio:\n${bioIdea}\n\nName-Feld-Idee: ${name.includes("|") ? name : "Sevda | Maderotherapie Mainz"}`, checks: pts, score: { score, good: [], tips: [] } };
+      const bioIdea = `Für Frauen, die nur noch funktionieren.\nMaderotherapie · Kakao-Rituale · 📍 Mainz\nDein Körper ist dein Kompass.\n👇 Dein erster Schritt & Free Guide`;
+      const tips = [];
+      if (!pts[1][0]) tips.push("Sag in der ersten Zeile, für wen du da bist. Neue Besucherinnen entscheiden in zwei Sekunden, ob sie folgen.");
+      if (/SANFT · BEGLEITEND/i.test(v.links || "")) tips.push("Benenne den Guide-Link so, dass man ihn versteht, z. B. „FREE GUIDE: ANKOMMEN“. Und stell „DEIN ERSTER SCHRITT ZU MIR“ an die erste Stelle, weil jede Caption darauf verweist.");
+      if (/aufrufe/i.test(v.zahlen || "") && /\b\d{2,3} Follower/i.test(v.zahlen || "")) tips.push("Viele Aufrufe, wenige Follower: Deine Reels werden gesehen, aber das Profil überzeugt noch nicht zum Folgen. Pinne 3 Beiträge an: wer du bist, wie eine Behandlung abläuft, eine Kundinnenstimme.");
+      if (!/über mich|behandlung/i.test(v.zahlen || "")) tips.push("Ergänze ein Highlight „Über mich“ oder „Behandlung“, damit neue Frauen dich und den Ablauf sofort kennenlernen.");
+      return { text: `Dein Profil-Wert: ${score} von 100\n\n${tips.length ? "Was dir am meisten bringt:\n" + tips.map((t, i) => `${i + 1}. ${t}`).join("\n") + "\n\n" : ""}Vorschlag für deine Bio (${[...bioIdea].length} von 150 Zeichen):\n${bioIdea}\n\nName-Feld: ${name.includes("|") ? name + " (passt, das Suchwort ist drin)" : "Sevda | Maderotherapie Mainz"}`, checks: pts, score: { score, good: [], tips: [] } };
     },
-    prompt: (v) => `Prüfe mein Instagram-Profil nach 12 Punkten und gib mir einen Wert bis 100.\nName-Feld: ${v.name || "…"}\nBio: ${v.bio || "…"}\nZeig mir, was meine Bio bremst, und schreib mir 3 bessere Versionen (max. 150 Zeichen).` },
+    prompt: (v) => `Prüfe mein Instagram-Profil nach 12 Punkten und gib mir einen Wert bis 100.\nName-Feld: ${v.name || "…"}\nBio: ${v.bio || "…"}\nLinks: ${v.links || "…"}\nZahlen: ${v.zahlen || "…"}\nZeig mir, was meine Bio bremst, und schreib mir 3 bessere Versionen (max. 150 Zeichen).` },
   { id: "plan", grp: "Profil & Planung", icon: "▦", name: "Content-Plan", desc: "Mehrere Wochen, Themen verteilt, ohne Wiederholung. Direkt in den Planer.",
     fields: [{ k: "wochen", label: "Wie viele Wochen?", type: "select", options: [["1", "1 Woche"], ["2", "2 Wochen"], ["4", "4 Wochen"]] }],
     local(v) {
