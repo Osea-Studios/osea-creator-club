@@ -1735,7 +1735,8 @@ async function _debugWords(id, words) { const p = await getProject(id); p.words 
 window.App = { publishReel, makeBackup, saveBackup, loadBackup, chat, openSocial, openTour, freeHooks, freeCaption, _stats: () => ({ swaps: S.swaps || 0, jumps: S.jumps || 0, segs: S.segments.length }), planThisReel: async () => { await saveNow(); pauseAll(); openPlanner({ title: S.project.name, kind: "Reel", ref: S.project.id, status: S.project.rendered ? "Fertig" : "In Arbeit", note: S.project.caption || "" }); },
   reelToCarousel: async () => { try { pauseAll(); await carouselFromReel(S.project.name, transcriptText()); } catch (e) { toast(e.message, 7000); } }, addVariant, variantsFromIdeas, renderVariants, autoLight, copyStyleFrom, whooshCuts, addTextSticker, gifSearch, saveCover, newVersion, nextPart, dictNow, setBoard, retry, _debugWords, home, openSettings, closeSettings, saveSettings, retranscribe, goSide, saveMood, togglePlay, resetCuts, kiHooks, kiCaption, copyCaption, render, cover, rename, shareReel };
 (async function init() {
-  try { await loadSettings(); } catch (e) { toast("Der Speicher im Browser ist nicht verfügbar (privates Surfen?)."); return; }
+  try { await loadSettings(); } catch (e) { window.__oseaReady = true; toast("Der Speicher im Browser ist nicht verfügbar (privates Surfen?). " + (e && e.message || ""), 12000); return; }
+  window.__oseaReady = true;
   try {
     const last = JSON.parse(localStorage.getItem("osea-step") || "null");
     if (last && Date.now() - last.at < 6 * 3600e3) {

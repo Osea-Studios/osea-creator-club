@@ -724,6 +724,21 @@
 </div>
 
 <div class="toast hidden" id="toast"></div>
+<div id="bootErr" style="display:none;position:fixed;inset:auto 16px 16px 16px;z-index:99999;background:#350e13;color:#eeeae7;padding:18px 20px;border-radius:16px;font:15px/1.45 Montserrat,system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.25)"><b>Die App startet gerade nicht richtig.</b><br><span id="bootMsg"></span><br><button onclick="location.reload()" style="margin-top:10px;padding:9px 16px;border-radius:999px;border:0;background:#eeeae7;color:#350e13;font:inherit;font-weight:600">Neu laden</button> <small style="opacity:.8">Hilft das nicht: Mach bitte ein Bildschirmfoto davon und schick es mir.</small></div>
+<script>
+// Startprüfung: zeigt einen Hinweis statt einer leeren Seite, wenn etwas beim Laden schiefgeht
+(function () {
+  var errs = [];
+  function show(m) { var b = document.getElementById("bootErr"); if (!b) return; document.getElementById("bootMsg").textContent = m; b.style.display = "block"; }
+  window.addEventListener("error", function (e) { errs.push((e.message || "Fehler") + (e.filename ? " (" + e.filename.split("/").pop() + ":" + e.lineno + ")" : "")); }, true);
+  window.addEventListener("unhandledrejection", function (e) { errs.push(String(e.reason && e.reason.message || e.reason)); });
+  setTimeout(function () {
+    if (window.App && window.__oseaReady) return;
+    if (!window.App) show("Ein Teil der App wurde nicht geladen. " + (errs[0] || "Vielleicht ist die Verbindung gerade schwach."));
+    else show("Safari antwortet beim Speicher nicht. Schließ Safari bitte ganz (von unten nach oben wischen und Safari wegschieben) und öffne die App neu. Deine Daten bleiben erhalten." + (errs[0] ? " (" + errs[0] + ")" : ""));
+  }, 9000);
+})();
+</script>
 <script type="module" src="app.js"></script>
 </body>
 </html>
