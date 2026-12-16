@@ -416,6 +416,10 @@ const isoD = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "
 export const PLAN = WEEKS.flatMap((w, wi) => w.map((x, di) => { const d = new Date(START); d.setDate(START.getDate() + wi * 7 + di); const date = isoD(d); return { ...x, onscreen: ONSCREEN[date] || x.onscreen, date, week: wi }; }));
 
 // Hashtags nur, wenn tg übergeben wird (Einstellung „Hashtags anhängen“). Standard: keine.
+// Beiträge, die an ihren Tag gebunden sind (Feiertage, Rauhnächte, Wochentag, Jahreszeit). Sie rutschen nicht nach hinten.
+export const FIXED_DATES = new Set(["2026-12-16", "2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26",
+  "2026-12-28", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03", "2027-01-04", "2027-01-06", "2027-01-08", "2027-01-31", "2027-02-05", "2027-02-06", "2027-02-07",
+  "2027-02-08", "2027-02-09", "2027-02-10", "2027-02-12", "2027-02-14", "2027-02-21", "2027-02-22", "2027-02-24", "2027-02-25", "2027-02-27", "2027-02-28"]);
 export function readyCaption(lines, cta, hook, end = CAPTION_END, kw = KEYWORDS_TEXT, tg = "") {
   const parts = [hook, ...(lines || [])].filter(Boolean);
   const uniq = parts.filter((x, i) => parts.indexOf(x) === i);

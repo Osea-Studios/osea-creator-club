@@ -1,5 +1,5 @@
 import { openPublish } from "./publish.js";
-import { CAROUSELS, PLAN, PLAN_WEEKS, POSTED_HOOKS, planCaption, planHow, similar } from "./ready.js";
+import { CAROUSELS, PLAN, PLAN_WEEKS, POSTED_HOOKS, FIXED_DATES, planCaption, planHow, similar } from "./ready.js";
 import { CAPTION_END, suggestKeywords, tagsFor } from "./profil.js";
 // Teil 3: Karussell-Studio und Planer. Alles bleibt auf dem Gerät (IndexedDB über die Helfer aus app.js).
 const $ = (id) => document.getElementById(id);
@@ -434,7 +434,7 @@ async function loadReady(silent) {
   // Fassung 5 (13.12.): Captions im Aufbau von Sevdas echten Captions, Keywords je Thema. Noch nicht gepostete Einträge bekommen die neue Caption.
   if (((await h.kvGet("planVer")) || 0) < 10) { // 16.12.: Sevda will ALLE Plan-Captions ab Tag 1 im Oséa-Ton, auch bearbeitete und „Gepostet“. Keine alten behalten.
     for (const e of list) {
-      const p = PLAN.find(x => x.date === e.date);
+      const p = PLAN.find(x => x.date === (e.orig || e.date));
       if (!p || !(/^(rp2?|ready)-/.test(e.id) || e.title === p.title)) continue;
       if (e.status === "Gepostet") e.status = p.car ? "Fertig" : "Idee"; // Sevda hat aus der App noch nichts gepostet
       if (p) { e.note = planCaption(p, st.captionEnd, tagsFor(st)); e.how = planHow(p); }
@@ -457,9 +457,30 @@ export async function openPlanner(prefill) {
   h.show("plan");
   if (!month) { const d = new Date(); month = new Date(d.getFullYear(), d.getMonth(), 1); }
   if (((await h.kvGet("planVer")) || 0) < 10) await loadReady(true);
+  await catchUp();
   $("postedList").value = (await h.kvGet("posted")) || "";
   await drawMonth();
   if (prefill) editEntry(null, prefill); else $("planForm").classList.add("hidden");
+}
+// Verpasste Beiträge rutschen nach hinten: Nicht gepostete Plan-Beiträge, deren Tag vorbei ist, bekommen den nächsten freien Tag.
+// Alle folgenden verschiebbaren Beiträge rücken in derselben Reihenfolge nach. Tag-gebundene Beiträge (FIXED_DATES) bleiben, wo sie sind.
+async function catchUp() {
+  const list = await plan(), today = iso(new Date());
+  const origOf = (e) => e.orig || (PLAN.some(p => p.date === e.date && (e.id === "rp2-" + p.date || e.title === p.title)) ? e.date : "");
+  const isPlan = (e) => !!origOf(e);
+  const movable = list.filter(e => isPlan(e) && !FIXED_DATES.has(origOf(e)) && e.status !== "Gepostet").sort((a, b) => a.date.localeCompare(b.date));
+  if (!movable.some(e => e.date < today)) return;
+  const blocked = new Set(list.filter(e => isPlan(e) && FIXED_DATES.has(origOf(e)) && e.date >= today).map(e => e.date));
+  const d = new Date(); d.setHours(12, 0, 0, 0); let moved = 0;
+  const from = movable.findIndex(e => e.date < today);
+  for (const e of movable.slice(from)) {
+    while (blocked.has(iso(d))) d.setDate(d.getDate() + 1);
+    const nd = iso(d); if (!e.orig) e.orig = origOf(e);
+    if (e.date < today) moved++;
+    e.date = nd; d.setDate(d.getDate() + 1);
+  }
+  await savePlan(list);
+  if (moved) h.toast(`${moved} ${moved === 1 ? "Beitrag war" : "Beiträge waren"} noch offen und ${moved === 1 ? "ist" : "sind"} nach hinten gerutscht. Feiertage und Abende bleiben an ihrem Tag.`, 8000);
 }
 async function drawMonth() {
   const list = await plan(), grid = $("planGrid"), posted = await postedLines();
@@ -503,15 +524,15 @@ async function editEntry(id, pre) {
   $("peKind").innerHTML = KINDS.map(k => `<option>${k}</option>`).join(""); $("peKind").value = e.kind;
   $("peStatus").innerHTML = STATES.map(k => `<option>${k}</option>`).join(""); $("peStatus").value = e.status;
   $("peNote").value = e.note || ""; $("peRef").value = e.ref || "";
-  $("peFresh").classList.toggle("hidden", !PLAN.some(x => x.date === e.date));
+  editOrig = e.orig || e.date || ""; $("peFresh").classList.toggle("hidden", !PLAN.some(x => x.date === editOrig));
   $("peOpen").classList.toggle("hidden", !e.ref); $("peDel").classList.toggle("hidden", !id);
   prepareShare(e.ref, curMedia);
   $("planForm").scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
-let editHow = "", editGoal = "", editHook = "";
+let editHow = "", editGoal = "", editHook = "", editOrig = "";
 // Neueste fertige Caption (nach Sevdas Ton-Regeln) für das Datum dieses Beitrags einsetzen
 function freshCaption() {
-  const p = PLAN.find(x => x.date === $("peDate").value); if (!p) { h.toast("Für diesen Tag gibt es keine fertige Caption."); return; }
+  const p = PLAN.find(x => x.date === editOrig); if (!p) { h.toast("Für diesen Tag gibt es keine fertige Caption."); return; }
   const st = h.settings(); $("peNote").value = planCaption(p, st.captionEnd, tagsFor(st)); editHow = planHow(p);
   $("peHow").classList.remove("hidden");
   $("peHow").innerHTML = `<div class="eyebrow">Dein Fahrplan für diesen Beitrag</div>` + esc(editHow).replace(/^(Ziel|Hook|Text im Bild|So machst du es):/gm, "<b>$1:</b>").replace(/\n/g, "<br>");
@@ -520,7 +541,7 @@ function freshCaption() {
 async function saveEntry(keepOpen) {
   const list = await plan();
   const e = { id: editId || uid(), date: $("peDate").value, time: $("peTime").value, title: $("peTitle").value.trim(), kind: $("peKind").value, status: $("peStatus").value, note: $("peNote").value, ref: $("peRef").value,
-    how: editHow, goal: editGoal, hook: editHook, media: curMedia };
+    how: editHow, goal: editGoal, hook: editHook, media: curMedia, ...(editOrig && editId && editOrig !== $("peDate").value ? { orig: editOrig } : {}) };
   const i = list.findIndex(x => x.id === e.id); if (i >= 0) list[i] = e; else list.push(e);
   await savePlan(list); editId = e.id; $("peDel").classList.remove("hidden");
   if (keepOpen === true) { drawMonth(); return; }
