@@ -432,14 +432,15 @@ async function loadReady(silent) {
       how: planHow(p), note: planCaption(p, st.captionEnd, tagsFor(st)), ref: c ? "car:" + c.id : "", media: [] }); addP++;
   }
   // Fassung 5 (13.12.): Captions im Aufbau von Sevdas echten Captions, Keywords je Thema. Noch nicht gepostete Einträge bekommen die neue Caption.
-  if (((await h.kvGet("planVer")) || 0) < 9) { // 16.12.: Sevda will ALLE Plan-Captions ab Tag 1 im Oséa-Ton, auch bearbeitete und „Gepostet“. Keine alten behalten.
+  if (((await h.kvGet("planVer")) || 0) < 10) { // 16.12.: Sevda will ALLE Plan-Captions ab Tag 1 im Oséa-Ton, auch bearbeitete und „Gepostet“. Keine alten behalten.
     for (const e of list) {
       const p = PLAN.find(x => x.date === e.date);
       if (!p || !(/^(rp2?|ready)-/.test(e.id) || e.title === p.title)) continue;
-      if (e.status === "Gepostet") e.status = p.car ? "Fertig" : "Idee"; // Sevda hat aus der App noch nichts gepostet if (p) { e.note = planCaption(p, st.captionEnd, tagsFor(st)); e.how = planHow(p); }
+      if (e.status === "Gepostet") e.status = p.car ? "Fertig" : "Idee"; // Sevda hat aus der App noch nichts gepostet
+      if (p) { e.note = planCaption(p, st.captionEnd, tagsFor(st)); e.how = planHow(p); }
     }
   }
-  await h.kvPut("carousels", have); await savePlan(list); await h.kvPut("planV2", true); await h.kvPut("planV3", true); await h.kvPut("planVer", 9);
+  await h.kvPut("carousels", have); await savePlan(list); await h.kvPut("planV2", true); await h.kvPut("planV3", true); await h.kvPut("planVer", 10);
   if (!silent) { const first = new Date(PLAN[0].date); month = new Date(first.getFullYear(), first.getMonth(), 1); }
   await drawMonth();
   const dups = list.filter(e => e.id.startsWith("rp2-") && dupOf(e, posted)).length;
@@ -455,7 +456,7 @@ const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0
 export async function openPlanner(prefill) {
   h.show("plan");
   if (!month) { const d = new Date(); month = new Date(d.getFullYear(), d.getMonth(), 1); }
-  if (((await h.kvGet("planVer")) || 0) < 9) await loadReady(true);
+  if (((await h.kvGet("planVer")) || 0) < 10) await loadReady(true);
   $("postedList").value = (await h.kvGet("posted")) || "";
   await drawMonth();
   if (prefill) editEntry(null, prefill); else $("planForm").classList.add("hidden");
