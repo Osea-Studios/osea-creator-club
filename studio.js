@@ -432,13 +432,13 @@ async function loadReady(silent) {
       how: planHow(p), note: planCaption(p, st.captionEnd, tagsFor(st)), ref: c ? "car:" + c.id : "", media: [] }); addP++;
   }
   // Fassung 5 (13.12.): Captions im Aufbau von Sevdas echten Captions, Keywords je Thema. Noch nicht gepostete Einträge bekommen die neue Caption.
-  if (((await h.kvGet("planVer")) || 0) < 6) { // 16.12.: Sevdas Ton-Regeln (Gefühl vor Erklärung, Oséa-Bogen, Text im Video als ganzer Satz)
+  if (((await h.kvGet("planVer")) || 0) < 7) { // 16.12.: Sevdas Ton-Regeln. Alle fertigen Plan-Einträge (auch ältere Fassungen mit Video) bekommen die neue Caption, außer „Gepostet“.
     for (const e of list) {
-      if (!e.id.startsWith("rp2-") || e.status === "Gepostet") continue;
-      const p = PLAN.find(x => "rp2-" + x.date === e.id); if (p) { e.note = planCaption(p, st.captionEnd, tagsFor(st)); e.how = planHow(p); }
+      if (!/^(rp2?|ready)-/.test(e.id) || e.status === "Gepostet") continue;
+      const p = PLAN.find(x => x.date === e.date); if (p) { e.note = planCaption(p, st.captionEnd, tagsFor(st)); e.how = planHow(p); }
     }
   }
-  await h.kvPut("carousels", have); await savePlan(list); await h.kvPut("planV2", true); await h.kvPut("planV3", true); await h.kvPut("planVer", 6);
+  await h.kvPut("carousels", have); await savePlan(list); await h.kvPut("planV2", true); await h.kvPut("planV3", true); await h.kvPut("planVer", 7);
   if (!silent) { const first = new Date(PLAN[0].date); month = new Date(first.getFullYear(), first.getMonth(), 1); }
   await drawMonth();
   const dups = list.filter(e => e.id.startsWith("rp2-") && dupOf(e, posted)).length;
@@ -454,7 +454,7 @@ const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0
 export async function openPlanner(prefill) {
   h.show("plan");
   if (!month) { const d = new Date(); month = new Date(d.getFullYear(), d.getMonth(), 1); }
-  if (((await h.kvGet("planVer")) || 0) < 6) await loadReady(true);
+  if (((await h.kvGet("planVer")) || 0) < 7) await loadReady(true);
   $("postedList").value = (await h.kvGet("posted")) || "";
   await drawMonth();
   if (prefill) editEntry(null, prefill); else $("planForm").classList.add("hidden");
@@ -501,11 +501,20 @@ async function editEntry(id, pre) {
   $("peKind").innerHTML = KINDS.map(k => `<option>${k}</option>`).join(""); $("peKind").value = e.kind;
   $("peStatus").innerHTML = STATES.map(k => `<option>${k}</option>`).join(""); $("peStatus").value = e.status;
   $("peNote").value = e.note || ""; $("peRef").value = e.ref || "";
+  $("peFresh").classList.toggle("hidden", !PLAN.some(x => x.date === e.date));
   $("peOpen").classList.toggle("hidden", !e.ref); $("peDel").classList.toggle("hidden", !id);
   prepareShare(e.ref, curMedia);
   $("planForm").scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 let editHow = "", editGoal = "", editHook = "";
+// Neueste fertige Caption (nach Sevdas Ton-Regeln) für das Datum dieses Beitrags einsetzen
+function freshCaption() {
+  const p = PLAN.find(x => x.date === $("peDate").value); if (!p) { h.toast("Für diesen Tag gibt es keine fertige Caption."); return; }
+  const st = h.settings(); $("peNote").value = planCaption(p, st.captionEnd, tagsFor(st)); editHow = planHow(p);
+  $("peHow").classList.remove("hidden");
+  $("peHow").innerHTML = `<div class="eyebrow">Dein Fahrplan für diesen Beitrag</div>` + esc(editHow).replace(/^(Ziel|Hook|Text im Bild|So machst du es):/gm, "<b>$1:</b>").replace(/\n/g, "<br>");
+  h.toast("Neue Caption eingesetzt. Tipp auf Speichern, damit sie bleibt.", 6000);
+}
 async function saveEntry(keepOpen) {
   const list = await plan();
   const e = { id: editId || uid(), date: $("peDate").value, time: $("peTime").value, title: $("peTitle").value.trim(), kind: $("peKind").value, status: $("peStatus").value, note: $("peNote").value, ref: $("peRef").value,
@@ -573,7 +582,7 @@ export function initStudio(helpers) {
   h = helpers; bindCarousel(); bindPlanner();
   Object.assign(window.App, {
     openCarousels, newCarousel: () => newCarousel(), slideOp, exportCarousel, publishCarousel, aiCarouselClick,
-    openPlanner: () => openPlanner(), fillWeek, loadReady: () => loadReady(false), savePosted, shareToInstagram, saveEntry, delEntry, icsDownload, aiIdeas, newIdea: () => editEntry(null, { date: "" }),
+    openPlanner: () => openPlanner(), freshCaption, fillWeek, loadReady: () => loadReady(false), savePosted, shareToInstagram, saveEntry, delEntry, icsDownload, aiIdeas, newIdea: () => editEntry(null, { date: "" }),
     planCarousel: () => { saveCar(); openPlanner({ title: car.name, kind: "Karussell", ref: "car:" + car.id, status: "Fertig", date: iso(new Date()) }); },
   });
 }
