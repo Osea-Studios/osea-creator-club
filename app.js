@@ -146,6 +146,17 @@ async function loadSettings() {
     }
     saved.taboo = out.join("\n"); await kvPut("settings", saved);
   }
+  if (!saved.tabooV4) { // 16.12.: Sevdas Ton-Regeln, „weich werden“ und Ratgeber-Einstiege sind jetzt verboten
+    saved.tabooV4 = true; const have = new Set(String(saved.taboo || "").split("\n").map(x => x.trim().toLowerCase()));
+    const add = ["weich werden", "weicher", "Was viele nicht wissen", "Wusstest du", "Fakt ist", "leisten"].filter(w => !have.has(w.toLowerCase()));
+    if (add.length) saved.taboo = [String(saved.taboo || "").trim(), ...add].filter(Boolean).join("\n");
+    await kvPut("settings", saved);
+  }
+  if (!saved.captionV4) { // 16.12.: Vorlagen ohne Ratgeber-Einstieg, mit Sevdas Maßstab
+    saved.captionV4 = true;
+    if (!String(saved.captionExamples || "").trim() || /Was viele nicht wissen/.test(saved.captionExamples)) saved.captionExamples = CAPTION_EXAMPLES;
+    await kvPut("settings", saved);
+  }
   if (!saved.captionV1) { // 12.12.: fester Abschluss-Block, neue Keywords, kein Gruß mit Namen in Social Media
     saved.captionV1 = true; if (!saved.captionEnd) saved.captionEnd = CAPTION_END;
     if (!saved.keywords || saved.keywords.trim() === OLD_KEYWORDS) saved.keywords = KEYWORDS_TEXT; await kvPut("settings", saved);

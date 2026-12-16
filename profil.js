@@ -44,7 +44,12 @@ Heilung
 heilen
 Coach
 Nieder-Olm
-Raum`;
+Raum
+weich werden
+weicher
+Was viele nicht wissen
+Wusstest du
+Fakt ist`;
 
 export const KEYWORDS_TEXT = "MADEROTHERAPIE MAINZ · ANKOMMEN · LOSLASSEN · NERVENSYSTEM · OSÉA WELT";
 export const OLD_KEYWORDS = "MADEROTHERAPIE MAINZ · NERVENSYSTEM · LOSLASSEN · KÖRPERGEFÜHL · AUSZEIT FÜR FRAUEN";
@@ -57,23 +62,23 @@ export const CREDIT_TEXT = "Video & Foto: @plomerphotography";
 
 // Keywords je Thema (wie SEO: Begriffe, nach denen Frauen auf Instagram und Google suchen). Immer 5, erstes fast immer MADEROTHERAPIE MAINZ.
 const KW_RULES = [
-  [/bein|lymph|wasser|schwell|ring|knöchel|gestaut/i, ["LYMPHDRAINAGE MAINZ", "SCHWERE BEINE", "LYMPHE AKTIVIEREN", "WASSEREINLAGERUNGEN"]],
-  [/kakao|zeremon|rauhn|frauenabend|frauenkreis/i, ["KAKAOZEREMONIE MAINZ", "FRAUENABEND MAINZ", "RITUALE FÜR FRAUEN"]],
+  [/bein|lymph|wasser|schwell|ring|knöchel|gestaut/i, ["LYMPHAKTIVIERUNG MAINZ", "SCHWERE BEINE", "LEICHTIGKEIT"]],
+  [/kakao|zeremon|rauhn|frauenabend|frauenkreis/i, ["KAKAOZEREMONIE MAINZ", "FRAUENABEND MAINZ", "RITUALE FÜR DICH"]],
   [/gutschein|geschenk|valentin|verschenk/i, ["GUTSCHEIN MAINZ", "GESCHENK FÜR FRAUEN", "AUSZEIT VERSCHENKEN"]],
   [/schlaf|müde|erschöpf|wochenende|funktion|kraft|leer/i, ["ERSCHÖPFUNG", "TIEFER SCHLAF"]],
-  [/nacken|schulter|kopfschmerz|kiefer/i, ["NACKENVERSPANNUNG LÖSEN", "NACKEN UND SCHULTERN"]],
-  [/rücken|becken|hüfte|sitzen/i, ["RÜCKENVERSPANNUNG LÖSEN", "UNTERER RÜCKEN"]],
+  [/nacken|schulter|kopfschmerz|kiefer/i, ["NACKEN UND SCHULTERN"]],
+  [/rücken|becken|hüfte|sitzen/i, ["RÜCKEN ENTSPANNEN"]],
   [/bauch|verdauung/i, ["BAUCH ENTSPANNEN"]],
-  [/zyklus|periode|wechseljahr|hormon/i, ["ZYKLUS UND KÖRPERGEFÜHL", "WECHSELJAHRE"]],
+  [/zyklus|periode|wechseljahr|hormon/i, ["ZYKLUS", "KÖRPERGEFÜHL"]],
   [/mama|kinder|baby|geburt|rollen/i, ["AUSZEIT FÜR MAMAS", "SELBSTFÜRSORGE"]],
-  [/tool|holz/i, ["HOLZMASSAGE MAINZ", "MADEROTHERAPIE TOOLS"]],
-  [/nein|grenze/i, ["GRENZEN SETZEN", "NEIN SAGEN"]],
-  [/atem|atme|luft|handy|stress|laut|abschalten|gedanken/i, ["NERVENSYSTEM BERUHIGEN", "ABSCHALTEN", "STRESS ABBAUEN"]],
+  [/tool|holz/i, ["HOLZMASSAGE MAINZ"]],
+  [/nein|grenze/i, ["NEIN SAGEN", "GRENZEN"]],
+  [/atem|atme|luft|handy|stress|laut|abschalten|gedanken/i, ["NERVENSYSTEM", "ABSCHALTEN"]],
   [/ritual|sonntag|abendritual|tee\b/i, ["SELBSTFÜRSORGE", "RITUALE FÜR DICH"]],
-  [/erste|termin|ablauf|frage|angst|weh/i, ["ERSTE BEHANDLUNG", "TERMIN MAINZ"]],
+  [/erste|termin|ablauf|frage|angst|weh/i, ["ERSTE BEHANDLUNG", "VERTRAUEN"]],
   [/tränen|weinen|gefühl/i, ["KÖRPERGEFÜHL", "LOSLASSEN"]],
 ];
-const KW_FILL = ["NERVENSYSTEM", "AUSZEIT FÜR FRAUEN", "KÖRPERGEFÜHL", "LOSLASSEN", "ANKOMMEN"];
+const KW_FILL = ["LOSLASSEN", "ANKOMMEN", "NERVENSYSTEM", "AUSZEIT FÜR FRAUEN", "SPÜREN"];
 export function suggestKeywords(text, base = "") {
   const t = String(text || ""), out = ["MADEROTHERAPIE MAINZ"];
   const add = (k) => { if (out.length < 5 && !out.includes(k)) out.push(k); };
@@ -170,33 +175,8 @@ export function matchTheme(text) {
 // Hashtags hängen nur an, wenn Sevda sie in den Einstellungen einschaltet (Standard aus, wie in ihren echten Captions).
 export const tagsFor = (st) => st && st.tagsOn ? String(st.hashtags || HASHTAGS_TEXT).split(/\s+/).filter(x => x.startsWith("#")).slice(0, 5).join(" ") : "";
 
-// Drei von Sevdas echten Captions (Instagram, Nov. 2026, gut gelaufen) als Stil-Vorlage für Claude.
-export const CAPTION_EXAMPLES = `Abends legst du die Beine hoch.
-Und sie werden trotzdem nicht leichter.
-Jede Treppe zieht. Die Haut spannt.
-Als würdest du Gewichte mit dir herumtragen.
-
-Was viele nicht wissen:
-Dein Lymphsystem hat keine eigene Pumpe.
-Es braucht Bewegung, tiefe Atmung und lockeres Gewebe, um zu fließen.
-
-Doch wenn dein Nervensystem lange unter Anspannung steht, atmest du flach, dein Gewebe bleibt fest und die Flüssigkeit in deinen Beinen staut sich.
-Die Schwere kommt also nicht nur von den Beinen.
-Sie kommt auch aus dem Dauerbetrieb in dir.
-
-Genau da setze ich an.
-Mit den Werkzeugen der Maderotherapie gestalte ich meine eigene, auf dich abgestimmte Behandlung.
-Ich arbeite in einem ruhigen Rhythmus vom Knöchel aufwärts, dorthin, wo deine Lymphe abfließen kann.
-Das Gewebe gibt nach.
-Dein Nervensystem fährt runter, dein Atem wird tiefer.
-Und das hilft deiner Lymphe zusätzlich, wieder zu fließen.
-
-Und dann gehst du nach Hause.
-Mit Beinen, die dich wieder tragen, statt dich zu bremsen.
-
----
-
-Morgens bist du Mama.
+// Sevdas echte Captions und ihr Maßstab (Instagram, Nov. 2026, gut gelaufen) als Stil-Vorlage für Claude.
+export const CAPTION_EXAMPLES = `Morgens bist du Mama.
 Tagsüber Kollegin.
 Abends Partnerin, Tochter, Freundin.
 Immer erreichbar. Immer bereit.
@@ -245,13 +225,30 @@ Vielleicht einfach jemanden, der dich begleitet, damit du loslassen kannst.
 Auf meiner Liege darf dein Körper abgeben, was er dieses Jahr getragen hat.
 Mit den Werkzeugen der Maderotherapie gestalte ich meine eigene, auf dich abgestimmte Behandlung.
 Gewebe, Nervensystem und auch das, was emotional festsitzt, dürfen sich lösen.
-Damit du leichter ins neue Jahr gehst.`;
+Damit du leichter ins neue Jahr gehst.
+
+---
+
+Die Behandlung ist vorbei.
+Und du bleibst noch einen Moment liegen. Einfach so.
+Du spürst nach. Wie warm dein Körper ist. Wie ruhig dein Atem geworden ist.
+Und wenn du dann aufstehst, siehst du mich an, und ich sehe es in deinen Augen:
+Dankbarkeit. Leichtigkeit. Ruhe.
+Ein Gefühl, das sich kaum beschreiben lässt. Man muss es spüren.`;
 // Aufbau, den Claude und die Vorlagen einhalten sollen
-export const CAPTION_RULES = "Das Wichtigste: Die Frau muss es fühlen und denken „Das bin ja ich“. Darum erst das Gefühl, dann die Erklärung. Aufbau wie in meinen echten Captions: 1. Hook = eine Szene aus ihrem Alltag oder ein Körpergefühl, direkt mit du (z. B. „Denk einmal kurz zurück.“, „Abends legst du die Beine hoch.“), 2 bis 4 kurze Zeilen. 2. Was ihr Körper getragen und gespeichert hat, ganz konkret (Bauch, Beine, Nacken, Nervensystem, Gefühle). 3. Kurze, verständliche Erklärung, was im Körper passiert (gern „Was viele nicht wissen:“). Gern eine Frage an den Körper („Was brauchst du von mir?“) mit leisen „Vielleicht …“-Antworten. 4. „Auf meiner Liege …“ oder „Genau da setze ich an.“, direkt danach wörtlich „Mit den Werkzeugen der Maderotherapie gestalte ich meine eigene, auf dich abgestimmte Behandlung.“ und 2 bis 4 kurze Körpersätze (Gewebe gibt nach, Atem wird tiefer, Lymphe kommt in Fluss, Nervensystem darf runterfahren). 5. Ein weicher Satz, was danach anders ist. Kurze Zeilen, viele Absätze, kein Gruß mit Namen, keine Hashtags. Nie dieselben Sätze wie in alten Posts.";
+export const CAPTION_RULES = `TON-REGELN FÜR JEDE OSÉA-CAPTION (von Sevda, genau so einhalten):
+1. GEFÜHL VOR ERKLÄRUNG: Jede Caption muss sich anfühlen, nicht nur informieren. Die Leserin soll sich wiedererkennen und berührt sein. Erst das Gefühl, dann kurz der Körper bzw. das Nervensystem. Wissen nur als ein, zwei Sätze, nie als Belehrung. Keine Ratgeber-Einstiege wie „Was viele nicht wissen“, „Wusstest du“, „Tipp“, „Fakt ist“.
+2. DIREKTE ANSPRACHE: Immer „du“, so als säße sie vor mir. Nie über „Frauen“ oder „sie“ erzählen. Ich-Sicht von Sevda: „auf meiner Liege“, „meine Tools“, „ich spüre“, „ich sehe es in deinen Augen“.
+3. AUFBAU (OSÉA-BOGEN): Davor: ein konkreter, ehrlicher Moment aus ihrem Alltag oder Gefühl. Auf der Liege: was ich tue und was sie dabei spürt (Tools, Rhythmus, Atem, Nervensystem fährt runter), mit dem Satz „Mit den Werkzeugen der Maderotherapie gestalte ich meine eigene, auf dich abgestimmte Behandlung.“ Danach: wie sie sich fühlt, wenn sie aufsteht (leicht, still, bei sich, dankbar). Mindestens ein Satz zu Ankommen, Spüren oder Loslassen. Wo es passt: Auch emotionale Blockaden dürfen sich lösen, nicht nur Gewebe (körperlich erklärt, nie esoterisch).
+4. SPRACHE: Kurze Zeilen, viele Zeilenumbrüche, ruhiger Rhythmus. Gern Dreier wie „Leicht. Ruhig. Bei dir.“ Warm, nie kitschig. Kein Pathos, keine Ausrufezeichen-Ketten. Ein Satz, der hängen bleibt, gegen Ende (z. B. „Man muss es spüren.“, „Einfach so.“).
+5. TEXT AUF DEM VIDEO: Kein Stichwort-Label, sondern ein ganzer, fühlbarer Satz in Ich- oder Du-Form. Er beantwortet den Hook oder führt ihn weiter, wiederholt ihn aber nicht.
+6. VERBOTEN: weich werden / weicher, leisten, Was viele nicht wissen, Problemzonen, Cellulite, Abnehmen, Vorher/Nachher, Detox, Garantie, Rabatt, Druck, kaputt, reparieren, Energie, Chakren. „Raum“ nur selten.
+7. KEYWORDS AM ENDE: 5 Begriffe in Caps, in Oséa-Sprache statt klinisch, z. B. MADEROTHERAPIE MAINZ · LOSLASSEN · NERVENSYSTEM · ANKOMMEN · AUSZEIT FÜR FRAUEN. Keine Hashtags, kein Gruß mit Namen.
+8. MASSSTAB (so soll es klingen): „Die Behandlung ist vorbei. Und du bleibst noch einen Moment liegen. Einfach so. Du spürst nach. Wie warm dein Körper ist. Wie ruhig dein Atem geworden ist. Und wenn du dann aufstehst, siehst du mich an, und ich sehe es in deinen Augen: Dankbarkeit. Leichtigkeit. Ruhe. Ein Gefühl, das sich kaum beschreiben lässt. Man muss es spüren.“`;
 
 // Frage an den Körper (aus Sevdas Caption vom 13.12.), in wechselnden Worten, damit sich nichts wiederholt
 export const BODY_QUESTIONS = [
   "Vielleicht ist heute der Moment, deinen Körper zu fragen:\nWas brauchst du gerade?\n\nVielleicht Stille.\nVielleicht einen langen Atemzug.\nVielleicht jemanden, der für eine Stunde für dich da ist.",
-  "Und wenn du ihn heute einfach fragst:\nWas tut dir gut?\n\nVielleicht weniger.\nVielleicht langsamer.\nVielleicht eine Hand, die dich hält, statt dich zu brauchen.",
-  "Frag ihn mal, ganz leise:\nWas hast du für mich getragen?\n\nVielleicht mehr, als du dachtest.\nVielleicht genau das, wofür du nie Zeit hattest.",
+  "Und wenn du deinen Körper heute einfach fragst:\nWas tut dir gut?\n\nVielleicht weniger.\nVielleicht langsamer.\nVielleicht eine Hand, die dich hält, statt dich zu brauchen.",
+  "Frag deinen Körper mal, ganz leise:\nWas hast du für mich getragen?\n\nVielleicht mehr, als du dachtest.\nVielleicht genau das, wofür du nie Zeit hattest.",
 ];

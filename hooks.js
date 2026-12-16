@@ -161,7 +161,7 @@ export function captionBuild({ style = "Frage an dich", topic, transcript, hook,
   const nz = (t) => String(t || "").toLowerCase().replace(/[^a-zäöüß ]/g, "").trim();
   const bodyClean = String(body || "").split(/\n\s*\n/).filter(x => nz(x) !== nz(first)).join("\n\n");
   // Sevdas Aufbau: der Maderotherapie-Satz steht in der Mitte, nach „Auf meiner Liege …“
-  const LIEGE = ["Auf meiner Liege darfst du einfach liegen.", "Genau da setze ich an."][first.length % 2];
-  const mid = (bodyClean + sign).includes(MADERO_SATZ) ? "" : `${LIEGE}\n${MADERO_SATZ}\nLangsam. Im Rhythmus deines Körpers.\nDein Gewebe gibt nach. Dein Atem wird tiefer.\nUnd dein Nervensystem darf runterfahren.`;
+  const LIEGE = ["Auf meiner Liege darfst du einfach liegen.", "Auf meiner Liege bekommt dein Körper Zeit."][first.length % 2];
+  const mid = (bodyClean + sign).includes(MADERO_SATZ) ? "" : `${LIEGE}\n${MADERO_SATZ}\nLangsam. Im Rhythmus deines Atems.\nIch spüre, wo du festhältst.\nUnd dein Nervensystem darf runterfahren.\n\n${pick(["Und wenn du aufstehst, bist du leichter.\nStill. Bei dir.", "Danach gehst du aufrechter.\nUnd ein Stück mehr bei dir."])}\n\n${pick(["Einfach so.", "Man muss es spüren.", "Du darfst."])}`;
   return [first, bodyClean, mid, cta, sign, withKeywords ? keywords.trim() : "", tags].filter(Boolean).join("\n\n");
 }

@@ -1,7 +1,7 @@
 // Fertige Inhalte: ruhige Karussells (nach Sevdas Inspos, in Oséa-Sprache) und eine fertige Planung bis Ende Februar 2027.
 // Alles nur Vorlagen. Sevda fügt ihr Video oder Bild hinzu, prüft kurz und teilt selbst.
 import { KEYWORDS_TEXT, CAPTION_END, suggestKeywords } from "./profil.js";
-import { CAPS, fullCaption } from "./captions.js";
+import { CAPS, ONSCREEN, fullCaption } from "./captions.js";
 
 // Folien kurz schreiben: erste = Titel, letzte = Abschluss (Titel | Pille), dazwischen Text. *kursiv* = betont.
 const S = (arr, ctaPill) => arr.map((t, i) => i === 0 ? { layout: "titel", title: t, body: "" }
@@ -413,7 +413,7 @@ const WEEKS = [
 ];
 const START = new Date(2026, 11, 14);
 const isoD = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-export const PLAN = WEEKS.flatMap((w, wi) => w.map((x, di) => { const d = new Date(START); d.setDate(START.getDate() + wi * 7 + di); return { ...x, date: isoD(d), week: wi }; }));
+export const PLAN = WEEKS.flatMap((w, wi) => w.map((x, di) => { const d = new Date(START); d.setDate(START.getDate() + wi * 7 + di); const date = isoD(d); return { ...x, onscreen: ONSCREEN[date] || x.onscreen, date, week: wi }; }));
 
 // Hashtags nur, wenn tg übergeben wird (Einstellung „Hashtags anhängen“). Standard: keine.
 export function readyCaption(lines, cta, hook, end = CAPTION_END, kw = KEYWORDS_TEXT, tg = "") {

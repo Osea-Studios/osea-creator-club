@@ -34,7 +34,7 @@ function defaultVoice() {
     v2: true, v3: true, v4: true,
     ansprache: "Immer „du“, direkt und persönlich, nah wie unter Freundinnen, aber mit Ruhe. Nie über „eine Frau“ oder „sie“ erzählen, sondern sie selbst ansprechen.\nIch-Sicht: „auf meiner Liege“, „meine Tools“, „ich spüre“.\nTon: sanft, warm, ruhig, ehrlich, begleitend, geerdet, körperlich konkret. Nie esoterisch, nie belehrend.\nGefühl: gesehen, verstanden, eingeladen statt gefordert. Ohne Druck.\nHook direkt und berührend aus ihrem Schmerzpunkt, danach weich und begleitend.\nKurze, ruhige Sätze. Oft Dreierrhythmus. Viel Weißraum zwischen den Gedanken.",
     nie: TABOO_TEXT,
-    typisch: "ankommen\nloslassen\nheimkommen\nspüren\nsich wieder spüren\nKörper\nKörpergefühl\nNervensystem\nRegulation\nrunterfahren\nGewebe\nfesthalten\nlösen\nRhythmus\nlangsam\nbehutsam\nsanft\nLiege\nTools\nBegleitung\nbegleiten\nSicherheit\nsicher fühlen\neinfach du sein\neinfach sein\nLeichtigkeit\nStille\ndurchatmen\ntragen\nablegen\nMoment\nRitual\ndu darfst\nbei dir\nzu dir\nweich werden\nOséa Welt\nKörper und Seele\nHerz\nDankbarkeit\nWärme\nKompass",
+    typisch: "ankommen\nloslassen\nheimkommen\nspüren\nsich wieder spüren\nKörper\nKörpergefühl\nNervensystem\nRegulation\nrunterfahren\nGewebe\nfesthalten\nlösen\nRhythmus\nlangsam\nbehutsam\nsanft\nLiege\nTools\nBegleitung\nbegleiten\nSicherheit\nsicher fühlen\neinfach du sein\neinfach sein\nLeichtigkeit\nStille\ndurchatmen\ntragen\nablegen\nMoment\nRitual\ndu darfst\nbei dir\nzu dir\nOséa Welt\nKörper und Seele\nHerz\nDankbarkeit\nWärme\nKompass",
     anfaenge: "Auf meiner Liege …\nMit meinen Tools …\nDu kommst mit … und gehst mit …\nVielleicht merkst du gerade …\nVielleicht …\nDein Körper ist …\nDein Nervensystem darf …\nKennst du das …\nDu darfst …\nBei mir darfst du …\nEs geht nicht um …, es geht um …",
     thema: "Ich begleite Frauen, die nur noch funktionieren, über Berührung, Rituale und Stille zurück in ihren Körper. Mit Maderotherapie, Lymphaktivierung, Kakao-Zeremonien und Frauenabenden in Mainz löse ich, was Gewebe, Nervensystem und Seele festhalten, damit sie ankommen, loslassen und sich wieder spüren.",
     zielgruppe: "Frauen von ca. 30 bis 55 in Mainz und Umgebung. Sie tragen viele Rollen (Mama, Partnerin, Kollegin, Tochter), sind erschöpft und kraftlos, haben schwere Beine, einen harten Bauch und einen festen Rücken, ihr Nervensystem läuft im Dauerbetrieb. Sie stellen sich selbst immer hinten an und sehnen sich danach, sich wieder zu spüren. Nur Frauen, nichts, was Männer anspricht.",
@@ -259,8 +259,8 @@ const TOOLS = [
         : v.stil === "geschichte" ? [`${opener} …`, ...pts.slice(0, 2)].join("\n\n")
         : v.stil === "kurz" ? (pts[0] || "")
         : [pts[0], pick(BODY_QUESTIONS)].filter(Boolean).join("\n\n");
-      const mid = `${["Auf meiner Liege darfst du einfach liegen.", "Genau da setze ich an."][first.length % 2]}\n${MADERO_SATZ}\nLangsam. Im Rhythmus deines Körpers.\nDein Gewebe gibt nach. Dein Atem wird tiefer.\nUnd dein Nervensystem darf runterfahren.`;
-      const text = [first, body, mid, ctaFor(v), capEnd(), suggestKeywords([v.thema, first, ...pts].join(" "), st.keywords), tagsFor(st)].filter(Boolean).join("\n\n");
+      const mid = `${["Auf meiner Liege darfst du einfach liegen.", "Auf meiner Liege bekommt dein Körper Zeit."][first.length % 2]}\n${MADERO_SATZ}\nLangsam. Im Rhythmus deines Atems.\nIch spüre, wo du festhältst.\nUnd dein Nervensystem darf runterfahren.`;
+      const text = [first, body, mid, pick(AFTER), pick(STAY), ctaFor(v), capEnd(), suggestKeywords([v.thema, first, ...pts].join(" "), st.keywords), tagsFor(st)].filter(Boolean).join("\n\n");
       return { text, checks: captionCheck(text), score: hookScore(first) };
     },
     prompt: (v) => `Schreib mir eine Instagram-Caption zum Thema „${v.thema || "…"}“.\nInhalt: ${lines(v.punkte).join("; ") || "(überlass ich dir)"}\n${v.hook ? `Erste Zeile: „${v.hook}“\n` : "Die erste Zeile muss als Hook funktionieren (max. 125 Zeichen).\n"}${CAPTION_RULES}\nDanach${kw(v) ? ` ein Aufruf mit dem Keyword ${kw(v)} und` : ""} genau dieser feste Abschluss (wörtlich, ohne Gruß mit Namen):\n${capEnd()}\nGanz am Ende 5 Keywords in GROSSBUCHSTABEN mit · getrennt, passend zu genau diesem Thema, wie SEO: Begriffe, nach denen Frauen auf Instagram und Google suchen, mindestens eins mit Mainz (Vorschlag: ${suggestKeywords([v.thema, ...lines(v.punkte)].join(" "))}). Keine Hashtags.` },
@@ -483,12 +483,13 @@ function themeBody(theme) {
   if (k && THEMES[k]) return THEMES[k].body;
   const b = lines(voice && voice.beispiel); return b.length ? [b[(bSeed) % b.length], b[(bSeed + 3) % b.length]] : ["Dein Körper ist dein Kompass.", "Du darfst einfach da sein."];
 }
+const STAY = ["Einfach so.", "Man muss es spüren.", "Leicht. Ruhig. Bei dir.", "Du darfst.", "Ganz bei dir.", "Und das reicht."];
 const AFTER = ["Und du spürst, wie viel leichter du sein kannst.", "Und wenn du aufstehst, ist da etwas, das du lange nicht gespürt hast: Stille in dir.", "Danach gehst du aufrechter.\nLeichter.\nUnd ein Stück mehr bei dir.", "Und dann gehst du nach Hause.\nMit einem Körper, der wieder dir gehört."];
 function fillFrame(tpl, theme, hook, own) {
   const body = own ? [own, own] : themeBody(theme), sign = capEnd();
   const cta = CTA_BANK[(bSeed + tpl.length) % CTA_BANK.length];
   const tags = tagsFor(h.settings());
-  const out = tpl.replace(/\{H\}/g, hook).replace(/\{T\}/g, theme).replace(/\{B1\}/g, body[0] || "").replace(/\{B2\}/g, body[1] || body[0] || "").replace(/\{A\}/g, cta).replace(/\{S\}/g, sign).replace(/\{M\}/g, MADERO_SATZ).replace(/\{Q\}/g, BODY_QUESTIONS[(bSeed + hook.length) % BODY_QUESTIONS.length]).replace(/\{D\}/g, AFTER[(bSeed + hook.length) % AFTER.length]);
+  const out = tpl.replace(/\{H\}/g, hook).replace(/\{T\}/g, theme).replace(/\{B1\}/g, body[0] || "").replace(/\{B2\}/g, body[1] || body[0] || "").replace(/\{A\}/g, cta).replace(/\{S\}/g, sign).replace(/\{M\}/g, MADERO_SATZ).replace(/\{Q\}/g, BODY_QUESTIONS[(bSeed + hook.length) % BODY_QUESTIONS.length]).replace(/\{D\}/g, AFTER[(bSeed + hook.length) % AFTER.length]).replace(/\{L\}/g, STAY[(bSeed + hook.length) % STAY.length]);
   return [out, suggestKeywords([theme, hook, ...body].join(" ")), tags].filter(Boolean).join("\n\n");
 }
 function allHooks() {

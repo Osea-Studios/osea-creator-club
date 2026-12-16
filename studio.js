@@ -432,13 +432,13 @@ async function loadReady(silent) {
       how: planHow(p), note: planCaption(p, st.captionEnd, tagsFor(st)), ref: c ? "car:" + c.id : "", media: [] }); addP++;
   }
   // Fassung 5 (13.12.): Captions im Aufbau von Sevdas echten Captions, Keywords je Thema. Noch nicht gepostete Einträge bekommen die neue Caption.
-  if (((await h.kvGet("planVer")) || 0) < 5) {
+  if (((await h.kvGet("planVer")) || 0) < 6) { // 16.12.: Sevdas Ton-Regeln (Gefühl vor Erklärung, Oséa-Bogen, Text im Video als ganzer Satz)
     for (const e of list) {
       if (!e.id.startsWith("rp2-") || e.status === "Gepostet") continue;
-      const p = PLAN.find(x => "rp2-" + x.date === e.id); if (p) e.note = planCaption(p, st.captionEnd, tagsFor(st));
+      const p = PLAN.find(x => "rp2-" + x.date === e.id); if (p) { e.note = planCaption(p, st.captionEnd, tagsFor(st)); e.how = planHow(p); }
     }
   }
-  await h.kvPut("carousels", have); await savePlan(list); await h.kvPut("planV2", true); await h.kvPut("planV3", true); await h.kvPut("planVer", 5);
+  await h.kvPut("carousels", have); await savePlan(list); await h.kvPut("planV2", true); await h.kvPut("planV3", true); await h.kvPut("planVer", 6);
   if (!silent) { const first = new Date(PLAN[0].date); month = new Date(first.getFullYear(), first.getMonth(), 1); }
   await drawMonth();
   const dups = list.filter(e => e.id.startsWith("rp2-") && dupOf(e, posted)).length;
@@ -454,7 +454,7 @@ const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0
 export async function openPlanner(prefill) {
   h.show("plan");
   if (!month) { const d = new Date(); month = new Date(d.getFullYear(), d.getMonth(), 1); }
-  if (((await h.kvGet("planVer")) || 0) < 5) await loadReady(true);
+  if (((await h.kvGet("planVer")) || 0) < 6) await loadReady(true);
   $("postedList").value = (await h.kvGet("posted")) || "";
   await drawMonth();
   if (prefill) editEntry(null, prefill); else $("planForm").classList.add("hidden");
