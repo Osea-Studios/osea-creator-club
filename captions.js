@@ -9,7 +9,7 @@ export const ONSCREEN = {
   "2026-12-14": "Du bestimmst das Tempo. Immer.",
   "2026-12-15": "Dein Rücken trägt mehr, als du ihm zeigst.",
   "2026-12-16": "Eine Tasse, die dich langsamer macht.",
-  "2026-12-18": "Ich bin schon da, bevor du klingelst.",
+  "2026-12-18": "Wenn du reinkommst, ist alles schon für dich bereit.",
   "2026-12-19": "Heute Abend darfst du das Jahr ablegen.",
   "2026-12-20": "Danke, dass ihr da wart.",
   "2026-12-21": "Du darfst diesen Monat langsamer sein.",
@@ -145,23 +145,27 @@ auch auf meiner Liege, wenn ich dich langsam zurück in deinen Körper begleite.
 
 Vielleicht kennst du so einen Moment.
 In dem du plötzlich einfach nur da bist. 🤍`],
-  "2026-12-17": ["MADEROTHERAPIE MAINZ · ERSTE BEHANDLUNG · VERTRAUEN · ANKOMMEN · AUSZEIT FÜR FRAUEN", `Was ziehe ich an?
-Muss ich reden?
-Was, wenn ich einschlafe?
+  "2026-12-17": ["MADEROTHERAPIE MAINZ · ERSTE BEHANDLUNG · VERTRAUEN · ANKOMMEN · AUSZEIT FÜR FRAUEN", `Vielleicht schreibst du mir vor deinem ersten Termin eine Nachricht,
+und ganz am Ende steht, ein bisschen verschämt, diese eine kleine Frage:
+Was ziehe ich eigentlich an?
 
-Vielleicht stellst du dir diese Fragen schon lange.
-Und traust dich nicht, sie zu fragen.
+Ich mag diese Fragen sehr.
+Weil ich darin spüre, wie viel Mut es kostet, sich das erste Mal hinzulegen
+und einem fremden Menschen den eigenen Körper anzuvertrauen.
 
-Hier sind meine Antworten. Ehrlich und ganz ohne Fachwörter.
+Darum findest du in diesem Beitrag meine ehrlichen Antworten,
+auch auf die Fragen, die du dich vielleicht nicht zu stellen traust.
 
 Auf meiner Liege musst du nichts wissen und nichts können.
 ${M}
-Ich erkläre dir alles, bevor ich beginne.
-Und dann darfst du einfach liegen.
-Ankommen. Spüren. Loslassen.
+Ich erkläre dir alles in Ruhe, bevor ich beginne,
+und dann darfst du einfach liegen und ankommen.
 
-Welche Frage fehlt dir noch? Schreib sie mir in die Kommentare.`],
-  "2026-12-18": ["MADEROTHERAPIE MAINZ · ANKOMMEN · ZEIT FÜR DICH · NERVENSYSTEM · AUSZEIT FÜR FRAUEN", `Kurz bevor du klingelst, wird es in meinem Studio ganz still.
+Und spätestens nach ein paar Minuten
+ist keine dieser Fragen mehr wichtig.
+
+Welche Frage hast du dich bisher nicht getraut? Schreib sie mir gern.`],
+  "2026-12-18": ["MADEROTHERAPIE MAINZ · ANKOMMEN · ZEIT FÜR DICH · NERVENSYSTEM · AUSZEIT FÜR FRAUEN", `Kurz bevor du durch die Tür reinkommst, wird es in meinem Studio ganz still.
 
 Ich lege meine Tools bereit, mache die Liege für dich fertig
 und denke einen Moment an dich.
@@ -187,40 +191,35 @@ Du bereitest jeden Tag alles für alle anderen vor.
 Hier war einmal alles nur für dich bereit.`],
   "2026-12-19": ["KAKAOZEREMONIE MAINZ · RAUHNÄCHTE MAINZ · FRAUENABEND MAINZ · LOSLASSEN · AUSZEIT FÜR FRAUEN", `Heute Abend bleibt das Handy in der Tasche.
 
-Du kommst rein.
-Ziehst die Schuhe aus.
-Und merkst vielleicht erst jetzt, wie voll dieses Jahr war.
+Während ich die Kerzen anzünde und den Kakao vorbereite,
+denke ich an euch, die ihr gleich durch die Tür kommt.
+Mit vollen Köpfen, mit kalten Händen, mit einem ganzen Jahr auf den Schultern.
 
-Termine. Verantwortung. Sorgen. Erwartungen.
-So vieles hast du getragen.
-Und so selten hast du es bewusst abgelegt.
+Und ich weiß schon jetzt, wie es sich gleich anfühlen wird,
+wenn alle sitzen, die Tasse in den Händen halten
+und es zum ersten Mal ganz still wird.
 
-Heute darfst du das.
-Mit Kakao in den Händen.
-Mit Kerzenlicht und Stille.
-Mit einem Wunsch für das, was kommt.
+So vieles hast du dieses Jahr getragen,
+und so selten hast du es bewusst abgelegt.
+Heute Abend darfst du das, gemeinsam mit Nadine und mir.
 
-Ankommen. Spüren. Loslassen.
+Ich freu mich auf jede Einzelne von euch. 🤍`],
+  "2026-12-20": ["KAKAOZEREMONIE MAINZ · RAUHNÄCHTE MAINZ · FRAUENABEND MAINZ · DANKBARKEIT · LOSLASSEN", `Gestern und heute haben wir das Jahr gemeinsam verabschiedet,
+mit Kakao, mit Stille und mit Wünschen auf kleinen Zetteln.
 
-Ich freu mich auf dich.
-Morgen gibt es noch einen Abend. Schreib mir, wenn du dabei sein magst.`],
-  "2026-12-20": ["KAKAOZEREMONIE MAINZ · RAUHNÄCHTE MAINZ · FRAUENABEND MAINZ · DANKBARKEIT · LOSLASSEN", `Ein Abend, bevor die stillen Nächte beginnen.
+Ich habe in diesen zwei Abenden so viel gesehen.
+Schultern, die langsam sinken.
+Einen Atem, der tiefer wird, ohne dass es jemand verlangt.
+Und wie aus Fremden für einen Abend ein stiller Kreis wurde,
+still miteinander verbunden.
 
-Gestern und heute haben wir das Jahr gemeinsam verabschiedet.
-Mit Kakao. Mit Stille. Mit Wünschen auf kleinen Zetteln.
+Es gibt Momente, die kann man kaum beschreiben.
+Man muss sie spüren.
 
-Und ich habe gesehen, wie Schultern sinken.
-Wie Atem tiefer wird.
-Wie aus Fremden für einen Abend ein stiller Kreis wird.
-
-Vielleicht warst du dabei.
-Dann weißt du, wie sich das anfühlt.
-Man kann es kaum beschreiben. Man muss es spüren.
-
-Danke an jede, die gekommen ist.
+Danke an jede Frau, die da war und sich das geschenkt hat.
 Und danke an Linn und @connectingpeople.community für diesen Abend.
 
-Warst du dabei? Erzähl mir, was du mitgenommen hast 🤍`],
+Warst du dabei? Erzähl mir, was du mitgenommen hast. 🤍`],
   "2026-12-21": ["MADEROTHERAPIE MAINZ · NERVENSYSTEM · LOSLASSEN · ZEIT FÜR DICH · AUSZEIT FÜR FRAUEN", `Vielleicht kennst du diesen Moment.
 Es ist Abend, die Kerzen brennen, die Lichterkette leuchtet.
 Alles sieht so friedlich aus.
@@ -247,582 +246,559 @@ Und zum ersten Mal in diesem Dezember ist es in dir wirklich still.
 
 Vielleicht kennst du eine Frau, die gerade alles für alle organisiert.
 Schick ihr das. 🤍`],
-  "2026-12-22": ["GUTSCHEIN MAINZ · MADEROTHERAPIE MAINZ · AUSZEIT VERSCHENKEN · WEIHNACHTSGESCHENK · AUSZEIT FÜR FRAUEN", `Das Geschenk, das man nicht auspacken kann.
+  "2026-12-22": ["GUTSCHEIN MAINZ · MADEROTHERAPIE MAINZ · AUSZEIT VERSCHENKEN · WEIHNACHTSGESCHENK · AUSZEIT FÜR FRAUEN", `Vielleicht bist du die Frau, die in diesen Tagen für alle etwas besorgt.
+Die an jeden denkt, jedes Geschenk liebevoll einpackt
+und auf ihrem eigenen Wunschzettel nichts stehen hat.
 
-Vielleicht bist du die, die für alle etwas besorgt.
-Die an jeden denkt.
-Und selbst nie etwas auf ihrem Wunschzettel hat.
+Ich kenne das gut.
+Und ich sehe auf meiner Liege oft, wie überrascht du bist,
+wenn du merkst, wie lange niemand mehr etwas nur für dich getan hat.
 
-Dann schenk dir eine Stunde.
-Oder schenk sie der Frau, die genau so ist wie du.
-
-Auf meiner Liege musst du nichts tun. Nicht reden. Nicht erklären. Nicht funktionieren.
+Darum gibt es bei mir ein Geschenk, das man nicht auspacken kann.
+Eine Stunde, in der du nichts tun, nichts erklären und nicht funktionieren musst.
 ${M}
-Meine Tools bewegen sich in einem ruhigen Rhythmus.
-Dein Atem wird tiefer.
-Und du spürst vielleicht zum ersten Mal seit Wochen, wie müde du eigentlich warst.
+Ganz ruhig, im Rhythmus deines Atems,
+bis du spürst, wie viel Müdigkeit du eigentlich mit dir herumgetragen hast.
 
-Danach bist du leichter.
-Ruhiger. Bei dir.
+Vielleicht schenkst du sie einer Frau, die genau so ist wie du.
+Oder du schenkst sie dir selbst. Auch das darfst du.
 
-Meine Gutscheine bekommst du per Nachricht an mich, digital als PDF oder zum Abholen im Studio. Auch noch kurzfristig.`],
-  "2026-12-23": ["RAUHNÄCHTE · 13 WÜNSCHE · RITUALE FÜR DICH · LOSLASSEN · AUSZEIT FÜR FRAUEN", `Morgen beginnen die Rauhnächte. So gehen die 13 Wünsche.
+Meine Gutscheine bekommst du per Nachricht an mich, digital als PDF oder zum Abholen im Studio, auch noch kurzfristig. 🤍`],
+  "2026-12-23": ["RAUHNÄCHTE · 13 WÜNSCHE · RITUALE FÜR DICH · LOSLASSEN · AUSZEIT FÜR FRAUEN", `Morgen beginnen die Rauhnächte, und ich liebe ein Ritual daraus ganz besonders.
 
-Du schreibst 13 Wünsche auf kleine Zettel und faltest sie.
-In jeder der zwölf Nächte verbrennst du einen, ohne ihn zu lesen.
-Der letzte Zettel bleibt übrig.
-Um diesen Wunsch kümmerst du dich selbst.
+Du schreibst 13 Wünsche auf kleine Zettel und faltest sie, ohne sie noch einmal anzusehen.
+In jeder der zwölf Nächte verbrennst du einen davon, ohne ihn zu lesen.
+Der letzte Zettel, der am Ende übrig bleibt,
+ist der Wunsch, um den du dich selbst kümmern darfst.
 
-Ich liebe dieses Ritual.
-Weil es dir etwas zeigt, das du vielleicht verlernt hast:
-Du darfst abgeben.
-Und trotzdem etwas in der Hand behalten.
+Es ist gar nicht so leicht,
+einen Wunsch einfach abzugeben, ohne zu wissen, welcher es ist.
+Und genau darin liegt für mich das Schöne:
+Du darfst abgeben und trotzdem etwas in der Hand behalten.
 
-Nimm dir heute Abend zehn Minuten.
-Eine Kerze. Einen Stift. Dich.
+Vielleicht nimmst du dir heute Abend zehn Minuten.
+Eine Kerze, einen Stift und dich.
+Manchmal beginnt Loslassen auf einem ganz kleinen Zettel.
 
-Loslassen beginnt manchmal auf einem kleinen Zettel.
+Speicher dir das für morgen Abend. 🤍`],
+  "2026-12-24": ["HEILIGABEND · ANKOMMEN · AUSZEIT FÜR FRAUEN · LOSLASSEN · MADEROTHERAPIE MAINZ", `Heute beginnt meine neue Reihe „Sevda schreibt dir“,
+und mein erster Brief ist für dich, ganz früh an diesem Heiligabend.
 
-Speicher dir das für morgen Abend 🤍`],
-  "2026-12-24": ["HEILIGABEND · ANKOMMEN · AUSZEIT FÜR FRAUEN · LOSLASSEN · MADEROTHERAPIE MAINZ", `Der erste Brief aus meiner neuen Reihe „Sevda schreibt dir“.
-
-Für heute, bevor alles laut wird.
+Bevor alles laut wird.
 Bevor das Essen auf den Tisch muss und alle etwas von dir brauchen.
 
-Lies ihn in Ruhe. Mit einer Tasse in der Hand.
-Und nimm dir daraus nur das, was du heute brauchst.
+Ich habe ihn so geschrieben, wie ich mit dir reden würde,
+wenn du gerade bei mir auf der Liege liegst und wir noch einen Moment Zeit haben.
 
-Komm kurz bei dir an. Einfach so.
+Lies ihn in Ruhe, vielleicht mit einer warmen Tasse in der Hand,
+und nimm dir daraus nur das, was du heute brauchst.
 
-Frohe Weihnachten 🤍`],
+Frohe Weihnachten. Ich denk an dich. 🤍`],
   "2026-12-25": ["WEIHNACHTEN · ANKOMMEN · AUSZEIT FÜR FRAUEN · SPÜREN · MADEROTHERAPIE MAINZ", `Ich hab heute keinen Tipp für dich.
+Kein Ritual und keine Übung, nichts, was du heute noch schaffen musst.
 
-Kein Ritual. Keine Übung.
-Nichts, was du heute noch schaffen musst.
+Ich habe heute Morgen an dich gedacht.
+Vielleicht stehst du gerade in einer Küche, deckst den Tisch und denkst an alle,
+nur nicht an dich selbst.
 
-Nur einen Wunsch:
+Und ich habe nur einen Wunsch für dich:
 Dass du irgendwann heute einen Moment hast, in dem du spürst, wie es dir eigentlich geht.
-Zwischen Essen und Geschirr.
-Zwischen Besuch und Heimfahrt.
+Vielleicht zwischen Essen und Geschirr, vielleicht auf der Heimfahrt.
 
-Und wenn du dann merkst, dass du müde bist:
-Das darf heute auch so sein.
+Und wenn du in diesem Moment merkst, dass du müde bist,
+dann ist das kein Fehler.
+Es ist einfach ehrlich.
 
-Frohe Weihnachten. Ich denk an dich 🤍`],
-  "2026-12-26": ["LYMPHAKTIVIERUNG MAINZ · SCHWERE BEINE · MADEROTHERAPIE MAINZ · LEICHTIGKEIT · LOSLASSEN", `Morgens geht der Ring nicht über den Finger?
-Deine Hände spannen.
-Dein Gesicht fühlt sich voll an.
-Und die Beine sind schwer, obwohl du kaum gelaufen bist.
+Frohe Weihnachten. 🤍`],
+  "2026-12-26": ["LYMPHAKTIVIERUNG MAINZ · SCHWERE BEINE · MADEROTHERAPIE MAINZ · LEICHTIGKEIT · LOSLASSEN", `Du willst morgens deinen Ring anziehen,
+und er geht einfach nicht mehr über den Finger.
+Deine Hände spannen, dein Gesicht fühlt sich voll an,
+und die Beine sind schwer, obwohl du kaum gelaufen bist.
 
-Nach den Feiertagen kennst du das vielleicht.
-Viel Sitzen, kurze Nächte, salziges Essen.
-Und dein Körper hält gerade Wasser fest.
+Nach den Feiertagen höre ich das oft.
+Viel Sitzen, kurze Nächte, anderes Essen als sonst,
+und dein Körper hält gerade fest, was sonst ganz von allein fließt.
 
 Auf meiner Liege bringe ich wieder Bewegung hinein.
 ${M}
-Ich arbeite in einem ruhigen Rhythmus, vom Knöchel aufwärts.
-Deine Lymphe kommt in Fluss.
-Dein Atem wird tiefer, dein Nervensystem fährt runter.
+Ich arbeite in einem ruhigen Rhythmus vom Knöchel aufwärts,
+und oft spüre ich schon nach einigen Minuten, wie dein Atem tiefer wird
+und dein Körper aufhört, sich festzuhalten.
 
-Und wenn du aufstehst, spürst du:
-Leichter. Freier. Wieder du.
+Und wenn du danach aufstehst und die ersten Schritte gehst,
+schaust du manchmal ganz überrascht auf deine Beine.
+Als hättest du vergessen, wie leicht sie sein können.
 
-Trink über den Tag verteilt und gib dir Zeit. Wenn es dich länger begleitet, sprich mit deiner Ärztin.
+Wenn dich die Schwellung länger begleitet, sprich bitte mit deiner Ärztin.`],
+  "2026-12-27": ["MADEROTHERAPIE MAINZ · HOLZMASSAGE MAINZ · VERTRAUEN · SORGFALT · AUSZEIT FÜR FRAUEN", `Wenn du nach deiner Behandlung gegangen bist,
+bleibe ich noch einen Moment in meinem Studio.
 
-Kennst du das? Schreib mir ein 💧`],
-  "2026-12-27": ["MADEROTHERAPIE MAINZ · HOLZMASSAGE MAINZ · VERTRAUEN · ANKOMMEN · AUSZEIT FÜR FRAUEN", `Was mit meinen Tools passiert, wenn du gegangen bist.
-
-Du bist schon auf dem Heimweg.
-Noch ein bisschen müde. Noch ganz bei dir.
-
-Und ich reinige jedes Holz.
-Trockne es. Schaue es an.
-Und lege es zurück an seinen Platz.
+Du bist dann schon auf dem Heimweg,
+noch ein bisschen müde und ganz bei dir.
+Und ich reinige jedes einzelne Holz, trockne es,
+schaue es mir an und lege es zurück an seinen Platz.
 
 Das sieht niemand.
-Aber du spürst es, wenn du das nächste Mal kommst.
+Aber für mich gehört es dazu,
+genauso wie das, was auf der Liege passiert.
 
 ${M}
-Jedes Tool liegt bereit, als hätte es auf dich gewartet.
-Und gleitet ruhig über deinen Körper, bis du loslassen kannst.
+Und wenn du das nächste Mal kommst,
+liegt alles wieder bereit, als hätte es nur auf dich gewartet.
 
-Sorgfalt fängt nicht erst auf der Liege an.`],
-  "2026-12-28": ["MADEROTHERAPIE MAINZ · DANKBARKEIT · KAKAOZEREMONIE MAINZ · ANKOMMEN · AUSZEIT FÜR FRAUEN", `Mein Jahr 2026 bei Oséa in 30 Sekunden.
+Vielleicht spürst du das, ohne es zu wissen.
+Dass hier jemand an dich gedacht hat, auch als du gar nicht da warst.`],
+  "2026-12-28": ["MADEROTHERAPIE MAINZ · DANKBARKEIT · RÜCKBLICK 2026 · ANKOMMEN · AUSZEIT FÜR FRAUEN", `Als ich für dieses Video durch meine Bilder von 2026 gegangen bin,
+musste ich ein paar Mal innehalten.
 
 So viele stille Momente auf meiner Liege.
-Kakao-Abende. Rauhnächte. Neue Begegnungen.
+Kakao-Abende, Rauhnächte, neue Begegnungen.
+Und so oft habe ich gesehen, wie du mit vollem Kopf zu mir gekommen bist
+und mit ruhigem Atem wieder gegangen bist.
 
-Ich durfte sehen, wie du mit vollem Kopf kommst.
-Und mit ruhigem Atem gehst.
-Wie deine Schultern sinken. Wie du loslässt. Wie Tränen fließen dürfen.
-Wie du nach einer Stunde aufstehst und mich ansiehst.
-
-Und ich sehe es in deinen Augen:
-Dankbarkeit. Leichtigkeit. Ruhe.
+Ich durfte sehen, wie Schultern sinken.
+Wie Tränen fließen dürfen, ohne dass jemand fragt, warum.
+Wie du nach einer Stunde aufstehst und mich ansiehst,
+und ich sehe es in deinen Augen: Dankbarkeit. Leichtigkeit. Ruhe.
 
 Danke, dass du dich getraut hast.
 Danke für jede Nachricht danach.
-Und danke, dass du hier mitliest.
+Und danke, dass du hier mitliest, auch wenn wir uns vielleicht noch nie begegnet sind.
 
 Was war dein schönster ruhiger Moment in diesem Jahr?`],
-  "2026-12-29": ["MADEROTHERAPIE MAINZ · NACH DER BEHANDLUNG · TIEFER SCHLAF · LOSLASSEN · SPÜREN", `Tag 1, Tag 2, Tag 3 nach deiner Behandlung.
+  "2026-12-29": ["MADEROTHERAPIE MAINZ · NACH DER BEHANDLUNG · TIEFER SCHLAF · LOSLASSEN · SPÜREN", `Wenn du von meiner Liege aufstehst, ist deine Behandlung eigentlich noch nicht vorbei.
+Dein Körper arbeitet weiter, auch wenn du schon längst zu Hause bist.
 
-Du stehst von meiner Liege auf.
-Aber dein Körper ist noch lange nicht fertig.
-Er arbeitet weiter.
+Am ersten Tag bist du vielleicht müde und ganz ruhig,
+und manchmal musst du öfter zur Toilette.
+Das ist dein Körper, der in Fluss kommt.
+Gönn dir an diesem Abend etwas Ruhe.
 
-Tag 1: Vielleicht bist du müde und ganz ruhig.
-Vielleicht musst du öfter zur Toilette. Das ist dein Körper, der abtransportiert, was sich gestaut hat.
-Gönn dir einen frühen Abend.
+Am zweiten Tag tut es dir gut, genug zu trinken und ein paar Schritte zu gehen.
+Und viele erzählen mir, dass ihre Nacht anders war als sonst. Tiefer.
 
-Tag 2: Trink genug. Geh ein paar Schritte.
-Und spür in deine Nacht hinein. Oft ist sie anders als sonst.
+Am dritten Tag lohnt es sich, kurz hinzuspüren,
+wie du dich bewegst und wie du dich fühlst.
+Erzähl es mir beim nächsten Mal, das hilft uns beiden.
 
-Tag 3: Achte darauf, wie du dich bewegst und wie du dich fühlst.
-Schreib es dir auf, das hilft uns beim nächsten Mal.
-
+Ich gebe dir dazu immer einen Satz mit, der mir sehr wichtig ist:
 Alles darf, nichts muss.
 
-Speicher dir das für nach deinem Termin 🤍`],
-  "2026-12-30": ["MADEROTHERAPIE MAINZ · ZYKLUS · WECHSELJAHRE · KÖRPERGEFÜHL · AUSZEIT FÜR FRAUEN", `Dein Körper ist nicht jede Woche derselbe. Und das ist kein Zufall.
+Speicher dir das für die Tage nach deinem Termin. 🤍`],
+  "2026-12-30": ["MADEROTHERAPIE MAINZ · ZYKLUS · WECHSELJAHRE · KÖRPERGEFÜHL · AUSZEIT FÜR FRAUEN", `In einer Woche schaffst du alles, ohne nachzudenken.
+In der nächsten ist dir schon der Einkauf zu viel,
+und du fragst dich abends, was eigentlich mit dir los ist.
 
-In einer Woche schaffst du alles.
-In der nächsten ist dir schon der Einkauf zu viel.
-Und du fragst dich, was mit dir los ist.
-
-Nichts ist los.
+Ich möchte dir an dieser Stelle etwas sagen, das ich auf meiner Liege oft sage:
+Mit dir ist nichts falsch.
 Du lebst in Zyklen, auch wenn dein Kalender das nicht tut.
-Und in den Wechseljahren verschiebt sich vieles noch einmal.
+Und in den Wechseljahren verschiebt sich vieles noch einmal ganz neu.
 
-Auf meiner Liege frage ich dich darum jedes Mal: Wie geht es dir heute?
+Darum frage ich dich am Anfang jeder Behandlung: Wie geht es dir heute?
 ${M}
-An manchen Tagen arbeite ich kräftiger.
-An anderen ganz behutsam.
-Ich spüre, was dein Körper gerade braucht.
+An manchen Tagen arbeite ich etwas kräftiger, an anderen ganz behutsam,
+weil ich spüre, was dein Körper gerade braucht.
 
-Du musst nicht an jedem Tag gleich viel schaffen.
-Du darfst einfach so sein, wie du heute bist.
+Und vielleicht ist das schon das Wichtigste.
+Dass du nicht an jedem Tag gleich viel schaffen musst,
+um gut genug zu sein.
 
-Merkst du das bei dir auch? Erzähl es mir.`],
-  "2026-12-31": ["SILVESTER · NEIN SAGEN · LOSLASSEN · SELBSTFÜRSORGE · AUSZEIT FÜR FRAUEN", `Kein Vorsatz für das neue Jahr.
-Nur sechs kleine Neins.
+Merkst du das bei dir auch? Erzähl es mir gern.`],
+  "2026-12-31": ["SILVESTER · NEIN SAGEN · LOSLASSEN · SELBSTFÜRSORGE · AUSZEIT FÜR FRAUEN", `Kein Vorsatz für das neue Jahr, nur sechs kleine Neins.
 
-Dein Körper sagt sie dir schon lange.
-Mit Müdigkeit. Mit festen Schultern. Mit kurzen Nächten.
+Dein Körper sagt sie dir schon lange,
+mit Müdigkeit, mit festen Schultern, mit Nächten, die zu kurz sind.
+Ich höre sie oft auf meiner Liege, noch bevor du ein Wort sagst.
 
-Vielleicht darfst du sie jetzt aussprechen.
+Vielleicht darfst du sie jetzt zum ersten Mal selbst aussprechen.
 
-Lies sie langsam.
-Und behalte das eine, bei dem du gerade gespürt hast:
+Lies sie langsam,
+und behalte das eine, bei dem du gerade ganz leise gedacht hast:
 Das bin ich.
 
-Schick das einer Frau, die im neuen Jahr öfter Nein sagen will 🤍`],
+Schick das einer Frau, die im neuen Jahr öfter Nein sagen darf. 🤍`],
   "2027-01-01": ["NEUES JAHR · ANKOMMEN · SPÜREN · SELBSTFÜRSORGE · AUSZEIT FÜR FRAUEN", `Dieses Jahr fange ich nicht mit Vorsätzen an.
 
-Kein neues Ich.
-Keine lange Liste.
-Kein Plan, den du im Februar schon wieder vergessen hast.
+Vielleicht kennst du das auch.
+Am 1. Januar steht da eine lange Liste, ein neues Ich, ein neuer Plan,
+und im Februar weißt du schon nicht mehr, was darauf stand.
 
-Ich fange mit einer Frage an:
+Ich fange lieber mit einer einzigen Frage an:
 Wie will ich mich in diesem Jahr fühlen?
 
-Leg mal kurz die Hand auf deinen Bauch und frag dich das auch.
+Vielleicht legst du für einen Moment die Hand auf deinen Bauch
+und fragst dich das auch.
+Vielleicht ruhiger. Vielleicht leichter.
+Vielleicht einfach ein bisschen näher bei dir.
 
-Vielleicht ruhiger.
-Vielleicht leichter.
-Vielleicht einfach näher bei dir.
+Dein Körper kennt die Antwort oft schon.
+Er wartet nur darauf, dass du ihm zuhörst.
 
-Dein Körper weiß die Antwort oft schon.
-Er wartet nur darauf, dass du hinspürst.
+Wie willst du dich fühlen? Ein Wort reicht. 🤍`],
+  "2027-01-02": ["ERSCHÖPFUNG · MADEROTHERAPIE MAINZ · NERVENSYSTEM · LOSLASSEN · AUSZEIT FÜR FRAUEN", `Kaum hast du endlich frei, meldet sich dein ganzer Körper.
+Ein fester Nacken, Kopfschmerzen,
+und eine Müdigkeit, die selbst nach zehn Stunden Schlaf nicht gehen will.
 
-Wie willst du dich fühlen? Ein Wort reicht 🤍`],
-  "2027-01-02": ["ERSCHÖPFUNG · MADEROTHERAPIE MAINZ · NERVENSYSTEM · LOSLASSEN · AUSZEIT FÜR FRAUEN", `Kaum hast du frei, meldet sich dein ganzer Körper.
+Vielleicht erzählst du mir das fast entschuldigend.
+Als hättest du etwas falsch gemacht.
 
-Kopfschmerzen.
-Ein fester Nacken.
-Eine Müdigkeit, die selbst nach zehn Stunden Schlaf nicht geht.
-
-Wochenlang hast du durchgehalten.
-Und jetzt, wo es endlich ruhiger wird, kommt alles hoch.
-Das ist kein schlechtes Timing.
-Dein Körper holt nach, wofür vorher kein Platz war.
+Dabei ist es ganz ehrlich:
+Wochenlang hast du durchgehalten,
+und jetzt, wo es ruhiger wird, holt dein Körper nach, wofür vorher kein Platz war.
 
 Auf meiner Liege darf er das in Ruhe.
 ${M}
-Langsam und behutsam löse ich, was festhält.
-Du darfst loslassen.
-Und dein Nervensystem darf endlich runterfahren.
+Langsam und behutsam, bis ich spüre, wie dein Nervensystem runterfährt
+und dein Körper nicht mehr festhalten muss.
 
-Wenn du aufstehst, merkst du:
-Das war keine Schwäche.
-Das war Erschöpfung, die gesehen werden wollte.
-
-Kennst du das? Dann bist du nicht allein 🤍`],
+Und wenn du danach aufstehst, verstehst du vielleicht,
+dass das keine Schwäche war.
+Es war Erschöpfung, die endlich gesehen werden wollte.`],
   "2027-01-03": ["SONNTAGSRITUAL · SELBSTFÜRSORGE · ANKOMMEN · RITUALE FÜR DICH · AUSZEIT FÜR FRAUEN", `Der erste Sonntag im neuen Jahr.
+Du wachst auf, und da ist noch kein Plan und keine Liste, nur dieser eine Tag.
 
-Du wachst auf, und da ist noch kein Plan.
-Keine Liste.
-Nur dieser eine Tag.
+Ich habe dir drei kleine Rituale mitgebracht,
+die ich selbst an solchen Sonntagen mag.
+Über den Tag verteilt, und keins davon kostet Zeit, die du nicht hast.
 
-Ich hab dir drei kleine Dinge mitgebracht.
-Über den Tag verteilt.
-Keins davon kostet Zeit, die du nicht hast.
-
-Aber jedes sagt deinem Körper:
+Jedes davon sagt deinem Körper ganz leise:
 Heute musst du nicht funktionieren.
 
-Heute darfst du einfach ankommen.
+Speicher sie dir, vielleicht brauchst du sie an einem ganz normalen Sonntag noch einmal. 🤍`],
+  "2027-01-04": ["NERVENSYSTEM · ATMUNG · SELBSTFÜRSORGE · ANKOMMEN · MADEROTHERAPIE MAINZ", `Kein 30-Tage-Programm, nur eine Minute am Tag.
 
-Speicher dir das für jeden Sonntag, an dem du es brauchst 🤍`],
-  "2027-01-04": ["NERVENSYSTEM · ATMUNG · SELBSTFÜRSORGE · ANKOMMEN · MADEROTHERAPIE MAINZ", `Kein 30-Tage-Programm. Nur eine Minute am Tag.
+Im Januar soll alles neu werden, schneller und besser.
+Ich möchte mit dir das Gegenteil machen.
 
-Im Januar soll alles neu und schneller werden.
-Ich mache mit dir das Gegenteil.
-
-Jeden Tag eine Minute:
-Leg die Hand auf deinen Bauch.
-Atme langsam aus. Länger als du einatmest.
-Und spür, wie es dir gerade geht.
+Leg jeden Tag einmal die Hand auf deinen Bauch,
+atme langsam aus, ein bisschen länger, als du einatmest,
+und spür kurz hin, wie es dir gerade geht.
 
 Dieser lange Ausatem sagt deinem Nervensystem: Du bist sicher.
-Dein Herzschlag wird ruhiger. Dein Bauch darf loslassen.
+Ich sehe es jeden Tag auf meiner Liege,
+wie sich mit einem einzigen tiefen Atemzug die Schultern senken
+und der Bauch aufhört, sich festzuhalten.
 
-Auf meiner Liege passiert genau das. Nur tiefer und länger.
-Aber anfangen kannst du heute. Zuhause.
+Bei mir passiert das tiefer und länger.
+Aber anfangen kannst du heute, ganz allein, zu Hause.
 
-Eine Minute. Mehr nicht.
+Eine Minute. Mehr braucht es nicht, um dir selbst wieder ein bisschen näher zu kommen.
 
-Schreib MIT in die Kommentare, wenn du dabei bist. Am Sonntag frag ich nach 🤍`],
-  "2027-01-05": ["MADEROTHERAPIE MAINZ · HOLZMASSAGE MAINZ · NERVENSYSTEM · LOSLASSEN · AUSZEIT FÜR FRAUEN", `Jedes Holz hat bei mir eine eigene Aufgabe.
+Schreib MIT in die Kommentare, wenn du dabei bist. Am Sonntag frag ich nach. 🤍`],
+  "2027-01-05": ["MADEROTHERAPIE MAINZ · HOLZMASSAGE MAINZ · NERVENSYSTEM · LOSLASSEN · AUSZEIT FÜR FRAUEN", `Wenn du auf meiner Liege liegst, hörst du manchmal nur,
+wie ich leise das Holz wechsle.
 
-Du liegst auf meiner Liege und hörst nur, wie ich die Tools wechsle.
-Manche große, flächige.
-Manche kleine, für die festen Stellen.
-Manche rollen. Manche gleiten.
+Manche meiner Tools sind groß und flächig,
+manche klein, für die Stellen, an denen du besonders festhältst.
+Manche rollen, manche gleiten.
 
 Welches ich nehme, entscheidet kein fester Plan.
 Das entscheidet dein Körper.
-
 ${M}
-Ich spüre mit jedem Holz, wo du festhältst.
-Und bleibe da, bis dein Gewebe nachgibt.
-Dein Atem folgt meinem Rhythmus.
-Und irgendwann merkst du: Ich lasse los.
+Ich spüre mit jedem Holz, wo du festhältst,
+und bleibe dort, bis dein Gewebe von selbst nachgibt
+und dein Atem langsam meinem Rhythmus folgt.
 
 Du musst nichts davon verstehen.
-Nur spüren.
+Irgendwann merkst du einfach, dass du gar nicht mehr zuhörst,
+weil du längst losgelassen hast.
 
 Welches Tool sieht für dich am spannendsten aus?`],
-  "2027-01-06": ["RAUHNÄCHTE · 13 WÜNSCHE · NEUES JAHR · SPÜREN · AUSZEIT FÜR FRAUEN", `Heute endet die letzte Rauhnacht. Der dreizehnte Wunsch gehört dir.
+  "2027-01-06": ["RAUHNÄCHTE · 13 WÜNSCHE · NEUES JAHR · SPÜREN · AUSZEIT FÜR FRAUEN", `Heute endet die letzte Rauhnacht,
+und vielleicht liegt jetzt nur noch ein einziger Zettel vor dir.
 
-Zwölf Wünsche hast du abgegeben.
-Zwölf Mal losgelassen.
-Einer ist übrig.
+Zwölf Wünsche hast du abgegeben, zwölf Mal losgelassen.
+Und dieser eine ist geblieben.
 
 Vielleicht ist er klein.
-Vielleicht ist er mutig.
-Vielleicht hast du ihn dir lange nicht erlaubt.
+Vielleicht ist er mutig,
+und du hast ihn dir lange nicht erlaubt.
 
-Halt den Zettel einen Moment in der Hand.
-Spür, was er in dir auslöst.
+Halt ihn einen Moment in der Hand, bevor du ihn öffnest,
+und spür, was er in dir auslöst.
 
-Er gehört dir.
-Und du darfst ihn ernst nehmen.
+Dieser Wunsch gehört dir.
+Und du darfst ihn genauso ernst nehmen,
+wie du die Wünsche aller anderen immer ernst genommen hast.
 
 Magst du mir verraten, worum es in deinem geht?`],
-  "2027-01-07": ["MADEROTHERAPIE MAINZ · ERSTE BEHANDLUNG · VERTRAUEN · ANKOMMEN · LOSLASSEN", `Beim ersten Mal ist alles neu.
-Für dich. Und für deinen Körper.
-
-Du liegst da und bist noch wachsam.
-Dein Nervensystem prüft: Bin ich hier sicher?
+  "2027-01-07": ["MADEROTHERAPIE MAINZ · ERSTE BEHANDLUNG · VERTRAUEN · ANKOMMEN · LOSLASSEN", `Beim ersten Mal auf meiner Liege ist alles neu, für dich und für deinen Körper.
+Du liegst da und bist noch ein bisschen wachsam,
+und dein Nervensystem prüft ganz leise: Bin ich hier sicher?
 
 Beim zweiten Mal erinnert sich dein Körper.
-Du kommst schneller an.
-Du lässt früher los.
+Du kommst schneller an, und ich spüre, wie du früher loslässt.
 
-Beim dritten Mal sinkst du fast von allein in die Liege.
+Und beim dritten Mal sinkst du oft fast von allein in die Liege,
+noch bevor ich richtig angefangen habe.
 
 ${M}
-Mit jedem Termin kenne ich dich ein bisschen besser.
+Mit jedem Termin lerne ich dich ein bisschen besser kennen.
 Und du dich auch.
 
-Vertrauen wächst. Langsam. Im Körper.
+Vertrauen kann man nicht erzwingen.
+Es wächst langsam, im Körper, Termin für Termin.
 
-Fragen dazu? Schreib mir eine Nachricht 🤍`],
-  "2027-01-08": ["KAKAOZEREMONIE MAINZ · FRAUENABEND MAINZ · RITUALE FÜR DICH · ANKOMMEN · AUSZEIT FÜR FRAUEN", `So läuft eine Kakao-Zeremonie bei mir ab.
+Hast du Fragen dazu? Schreib mir gern eine Nachricht. 🤍`],
+  "2027-01-08": ["KAKAOZEREMONIE MAINZ · FRAUENABEND MAINZ · RITUALE FÜR DICH · ANKOMMEN · AUSZEIT FÜR FRAUEN", `Viele fragen mich, was bei einer Kakao-Zeremonie eigentlich passiert.
+Und ich merke, dass hinter der Frage oft eine kleine Unsicherheit steckt:
+Muss ich da etwas können?
+
+Nein. Gar nichts.
 
 Du kommst rein, und es ist warm.
-Kerzen brennen.
-Du suchst dir einen Platz und bekommst deine Tasse.
-
-Bevor wir trinken, nehmen wir uns einen Moment.
-Wofür bist du heute hier?
+Kerzen brennen, du suchst dir einen Platz und bekommst deine Tasse.
+Bevor wir trinken, nehmen wir uns einen Moment und fragen uns,
+wofür wir heute hier sind.
 
 Dann trinken wir langsam.
-Danach ist Zeit für Stille, für Musik, manchmal fürs Schreiben.
-
-Du musst nichts teilen.
-Du musst nichts können.
+Danach ist Zeit für Stille, für Musik, manchmal für ein paar Zeilen auf Papier.
+Du musst nichts teilen und nichts erklären.
 Du darfst einfach dabei sein.
 
-Ankommen. Spüren. Loslassen.
+Und genau das ist für viele das Schönste an diesem Abend.
 
-Über das Jahr plane ich mehrere Kakao-Abende.
-Schreib mir KAKAO, dann sag ich dir Bescheid, sobald die Termine stehen.`],
-  "2027-01-09": ["SELBSTFÜRSORGE · LYMPHAKTIVIERUNG MAINZ · ERSCHÖPFUNG · SPÜREN · AUSZEIT FÜR FRAUEN", `17 Uhr. Erstes Glas Wasser des Tages.
+Über das Jahr wird es mehrere Kakao-Abende geben. Schreib mir KAKAO, dann sag ich dir Bescheid, sobald die nächsten Termine stehen.`],
+  "2027-01-09": ["SELBSTFÜRSORGE · LYMPHAKTIVIERUNG MAINZ · ERSCHÖPFUNG · SPÜREN · AUSZEIT FÜR FRAUEN", `Es ist 17 Uhr, und du trinkst dein erstes Glas Wasser an diesem Tag.
 
-Kaffee am Morgen. Termine. Kein Mittag.
-Und erst jetzt, am späten Nachmittag, merkst du:
-Dein Körper hat den ganzen Tag auf dich gewartet.
+Davor gab es Kaffee, Termine, Nachrichten
+und irgendwo dazwischen ein Mittagessen, das ausgefallen ist.
+Und erst jetzt merkst du, dass dein Körper den ganzen Tag auf dich gewartet hat.
 
 Er hat nicht gemeckert.
-Er hat einfach weitergemacht.
-So wie du.
-Spürst du ihn gerade?
+Er hat einfach weitergemacht, genau wie du.
 
-Darum sag ich dir nach jeder Behandlung:
-Trink viel Wasser. Gönn dir Ruhe.
-Auf meiner Liege bringe ich deine Lymphe in Fluss.
-Danach darfst du deinem Körper helfen, weiterzumachen.
+Darum gebe ich dir nach jeder Behandlung auf meiner Liege mit:
+Trink genug und gönn dir Ruhe.
+Ich bringe deine Lymphe in Fluss,
+und danach darfst du deinem Körper helfen, weiterzumachen.
 
-Stell dir morgen früh ein Glas Wasser an deinen Platz.
-Klein. Aber es zählt.
+Vielleicht stellst du dir morgen früh ein Glas Wasser an deinen Platz.
+Es ist klein.
+Aber es ist ein Zeichen an dich selbst, dass du auch noch da bist.
 
-Wie viel hast du heute schon getrunken? Ehrlich 😉`],
-  "2027-01-10": ["MADEROTHERAPIE MAINZ · ERSTER SCHRITT · ANKOMMEN · AUSZEIT FÜR FRAUEN · NERVENSYSTEM", `Ein Brief an dich, die mir schon lange still folgt.
+Wie viel hast du heute schon getrunken? Ganz ehrlich. 😉`],
+  "2027-01-10": ["MADEROTHERAPIE MAINZ · ERSTER SCHRITT · ANKOMMEN · AUSZEIT FÜR FRAUEN · NERVENSYSTEM", `Ein Brief an dich, die mir hier schon lange still folgt.
 
 Liebe du,
-vielleicht liest du hier schon lange mit.
-Ohne Like. Ohne Kommentar.
-Und das ist völlig in Ordnung.
-
-Ich wollte dir nur sagen: Ich sehe dich trotzdem.
+vielleicht liest du schon eine ganze Weile mit,
+ohne Like, ohne Kommentar, und das ist völlig in Ordnung.
+Ich wollte dir nur sagen, dass ich dich trotzdem sehe.
 
 Vielleicht wartest du auf den richtigen Moment.
-Vielleicht fragst du dich, ob du das wirklich brauchst.
-Vielleicht fühlt es sich komisch an, dir etwas nur für dich zu nehmen.
+Vielleicht fragst du dich, ob du das wirklich brauchst,
+oder es fühlt sich komisch an, dir etwas nur für dich zu nehmen.
 
-Auf meiner Liege musst du das alles nicht vorher geklärt haben.
+Auf meiner Liege musst du das alles vorher nicht geklärt haben.
 ${M}
-Wir beginnen da, wo du gerade bist.
+Wir beginnen genau da, wo du gerade stehst.
 
-Und wenn du erst mal ganz klein anfangen magst:
-Kommentiere ANKOMMEN, und ich schicke dir meinen kostenlosen Guide. Ganz ohne Termin.`],
-  "2027-01-11": ["LYMPHAKTIVIERUNG MAINZ · SCHWERE BEINE · MADEROTHERAPIE MAINZ · LEICHTIGKEIT · AUSZEIT FÜR FRAUEN", `Im Winter bewegst du dich weniger. Dein Gewebe merkt das.
+Und wenn du erst einmal ganz klein anfangen magst,
+schreib ANKOMMEN in die Kommentare,
+dann schicke ich dir meinen kostenlosen Guide. Ganz ohne Termin.
 
-Kürzere Tage. Mehr Sitzen. Weniger Wege.
-Und irgendwann fühlst du dich steif.
-Schwer. Irgendwie aufgestaut.
+Ich freu mich, dass du da bist. 🤍`],
+  "2027-01-11": ["LYMPHAKTIVIERUNG MAINZ · SCHWERE BEINE · MADEROTHERAPIE MAINZ · LEICHTIGKEIT · AUSZEIT FÜR FRAUEN", `Im Winter bewegst du dich weniger, und dein Körper merkt das.
 
-Dein Körper ist für Bewegung gemacht.
-Wenn sie fehlt, fließt auch in dir weniger.
+Die Tage sind kurz, du sitzt mehr, die Wege werden weniger.
+Und irgendwann fühlst du dich steif und schwer,
+als wäre in dir etwas ins Stocken geraten.
+
+Ich spüre das oft schon beim ersten Berühren deiner Beine.
+Dein Körper ist für Bewegung gemacht,
+und wenn sie fehlt, fließt auch in dir weniger.
 
 Auf meiner Liege kommt wieder Bewegung hinein.
 ${M}
-Ich arbeite in einem ruhigen Rhythmus, dorthin, wo deine Lymphe abfließen kann.
-Dein Atem wird tiefer.
-Deine Beine fühlen sich wieder an wie deine.
+Ich arbeite in einem ruhigen Rhythmus, dorthin, wo deine Lymphe abfließen kann,
+und dein Atem wird dabei ganz von allein tiefer.
 
-Und du gehst raus in die Kälte.
-Leichter. Wacher. Angekommen in deinem Körper.
+Und wenn du danach wieder hinaus in die Kälte gehst,
+fühlen sich deine Beine wieder an wie deine.
+Leichter, wacher, angekommen.
 
-Für zuhause: zehn Minuten gehen am Tag, abends die Beine hoch, genug trinken.
+Für zu Hause: jeden Tag ein paar Minuten gehen, abends die Beine hochlegen, genug trinken.`],
+  "2027-01-12": ["MADEROTHERAPIE MAINZ · NACKEN UND SCHULTERN · LOSLASSEN · NERVENSYSTEM · AUSZEIT FÜR FRAUEN", `Du hast deinen Nacken heute bestimmt schon oft gespürt.
+Am Laptop, im Auto, beim Tragen,
+und jedes Mal sind deine Schultern ein kleines Stück höher gewandert.
 
-Speicher dir das für die grauen Wochen 🤍`],
-  "2027-01-12": ["MADEROTHERAPIE MAINZ · NACKEN UND SCHULTERN · LOSLASSEN · NERVENSYSTEM · AUSZEIT FÜR FRAUEN", `So arbeite ich an deinem Nacken. Ganz ohne Eile.
-
-Du hast ihn heute schon hundertmal gespürt.
-Am Laptop. Im Auto. Beim Tragen.
-Und jedes Mal die Schultern ein Stück höher gezogen.
-
+Wenn du auf meiner Liege liegst, sehe ich das oft als Erstes.
 Dein Nacken trägt nicht nur deinen Kopf.
-Er trägt auch die Verantwortung, die du jeden Tag mitnimmst.
+Er trägt auch die Verantwortung, die du jeden Tag mit dir nimmst.
 
-Auf meiner Liege bekommt er viel Zeit.
+Darum bekommt er bei mir ganz viel Zeit.
 ${M}
-Meine Tools gleiten ruhig vom Nacken zu den Schultern.
-Ich spüre, wie dein Kopf schwerer wird in meinen Händen.
-Und wie du endlich loslässt.
+Meine Tools gleiten ruhig vom Nacken zu den Schultern,
+und ich spüre, wie dein Kopf nach und nach schwerer wird
+und du aufhörst, ihn selbst zu halten.
 
-Danach drehst du den Kopf und merkst:
-Da ist wieder Platz.
+Und wenn du danach aufstehst und den Kopf vorsichtig drehst,
+merkst du plötzlich, wie viel Platz da wieder ist.
+Platz, von dem du gar nicht mehr wusstest, dass er fehlt.
 
-Wie fühlt sich dein Nacken gerade an? Von 1 bis 10?`],
-  "2027-01-13": ["ERSCHÖPFUNG · NERVENSYSTEM · MADEROTHERAPIE MAINZ · SPÜREN · AUSZEIT FÜR FRAUEN", `Es ist nicht nur der Januar. Es ist das fehlende Licht.
+Wie fühlt sich dein Nacken gerade an?`],
+  "2027-01-13": ["ERSCHÖPFUNG · NERVENSYSTEM · MADEROTHERAPIE MAINZ · SPÜREN · AUSZEIT FÜR FRAUEN", `Du gehst im Dunkeln los und kommst im Dunkeln wieder heim.
+Und dazwischen kommt dein Körper einfach nicht richtig in Gang.
 
-Du gehst im Dunkeln los.
-Und kommst im Dunkeln heim.
-Und dazwischen kommt dein Körper einfach nicht in Gang.
+Vielleicht fühlst du dich gerade faul.
+Dabei bist du es nicht.
+Dein Körper richtet sich nach dem Licht, und wenn es fehlt, läuft alles langsamer.
 
-Du bist nicht faul.
-Dein Körper richtet sich nach Licht.
-Fehlt es, läuft alles langsamer.
+Vielleicht gehst du tagsüber für zehn Minuten raus, auch wenn es grau ist,
+und bist ein bisschen nachsichtiger mit dir.
 
-Geh tagsüber raus, auch nur zehn Minuten.
-Und sei nachsichtig mit dir.
-
-Auf meiner Liege darfst du langsam sein.
+Bei mir darfst du langsam sein.
 ${M}
-Ruhig. Gleichmäßig.
-Bis du spürst, dass du nichts hinterherrennen musst.
+Ruhig und gleichmäßig,
+bis du spürst, dass du gerade nichts und niemandem hinterherrennen musst.
 
 Langsam ist auch ein Tempo.
+Und manchmal genau das richtige.
 
-Wann warst du heute schon draußen?`],
-  "2027-01-14": ["MADEROTHERAPIE MAINZ · ERSTE BEHANDLUNG · SICHERHEIT · ANKOMMEN · AUSZEIT FÜR FRAUEN", `Du traust dich nicht zu mir, weil du dich für deinen Körper schämst?
+Warst du heute schon draußen?`],
+  "2027-01-14": ["MADEROTHERAPIE MAINZ · ERSTE BEHANDLUNG · SICHERHEIT · ANKOMMEN · AUSZEIT FÜR FRAUEN", `Vielleicht willst du schon so lange etwas für dich tun.
+Und dann kommt dieser eine Gedanke: Aber nicht so. Nicht mit diesem Körper.
 
-Ich weiß, wie sich das anfühlt.
-Du willst etwas für dich tun.
-Und dann kommt dieser Gedanke: Aber nicht so. Nicht mit diesem Körper.
+Ich weiß, wie viel Mut es kostet, sich trotzdem hinzulegen.
+Darum möchte ich dir sagen, wie es bei mir ist.
 
-Auf meiner Liege bewertet niemand.
-Ich sehe Spannung und Atem. Nicht Formen.
-Du bist zugedeckt, wo ich gerade nicht arbeite.
-Und du sagst mir, was sich gut anfühlt.
+Auf meiner Liege bewertet dich niemand.
+Ich sehe Spannung und Atem, keine Formen.
+Du bist zugedeckt, wo ich gerade nicht arbeite,
+und du sagst mir jederzeit, was sich gut anfühlt.
 
 ${M}
-Langsam. Behutsam.
-Bis dein Nervensystem merkt: Hier passiert nichts. Ich bin sicher.
+Langsam und behutsam,
+bis dein Nervensystem merkt: Hier passiert mir nichts. Ich bin sicher.
 
-Und vielleicht spürst du danach zum ersten Mal seit Langem:
-Mein Körper ist nicht mein Gegner.
+Und vielleicht spürst du danach zum ersten Mal seit Langem,
+dass dein Körper nicht dein Gegner ist.
+Er hat die ganze Zeit nur auf dich gewartet.
 
-Wenn dich das betrifft: Schreib mir einfach. Wir reden zuerst.`],
+Wenn du dich darin wiedererkennst, schreib mir einfach. Wir reden zuerst.`],
   "2027-01-15": ["OSÉA STUDIOS · MADEROTHERAPIE MAINZ · OSÉA WELT · ANKOMMEN · AUSZEIT FÜR FRAUEN", `Oséa habe ich zuerst im Traum gesehen.
 
-Ich heiße Sevda.
-Sevda bedeutet Liebe.
-
-Eines Nachts habe ich ein Wort geträumt: Oséa.
-Es ist aus meinem eigenen Namen entstanden.
-Um zwei Uhr nachts saß ich wach und habe die Domain gekauft.
-Und gleich alles festgemacht.
+Ich heiße Sevda, und Sevda bedeutet Liebe.
+Eines Nachts habe ich ein Wort geträumt, das aus meinem eigenen Namen entstanden ist: Oséa.
+Ich bin aufgewacht, und um zwei Uhr nachts saß ich da und habe die Domain gekauft.
 
 Das war die Geburt von Oséa.
 Ein Ort, der aus Liebe gewachsen ist.
 
 Und genau das möchte ich dir geben, wenn du auf meiner Liege liegst.
 ${M}
-Mit Ruhe. Mit Zeit. Mit ganz viel Herz.
+Mit Ruhe, mit Zeit und mit ganz viel Herz,
+damit du bei dir ankommen darfst.
 
-Damit du ankommen darfst. Bei dir.
-
-Hättest du gedacht, dass Oséa so entstanden ist? 🤍`],
+Manchmal denke ich an diese Nacht zurück,
+wenn du nach deiner Behandlung noch einen Moment liegen bleibst.
+Dann weiß ich, warum ich damals nicht weitergeschlafen habe. 🤍`],
   "2027-01-16": ["NERVENSYSTEM · ATMUNG · LOSLASSEN · MADEROTHERAPIE MAINZ · AUSZEIT FÜR FRAUEN", `Merkst du gerade, dass du die Luft anhältst?
 
-Beim Lesen von Nachrichten.
-Beim Tippen von Mails.
-Beim Warten auf eine Antwort.
+Beim Lesen von Nachrichten, beim Tippen einer Mail,
+beim Warten auf eine Antwort.
+Ganz kurz und ganz unbewusst,
+und dein Nervensystem versteht: Achtung, bleib wachsam.
 
-Ganz kurz. Ganz unbewusst.
-Und dein Nervensystem versteht: Achtung. Bleib wachsam.
-
-Auf meiner Liege ist das oft das Erste, was sich verändert.
+Auf meiner Liege ist der Atem oft das Erste, was sich verändert.
 ${M}
-Meine Tools bewegen sich langsam.
-Und irgendwann kommt dieser eine tiefe Atemzug.
-Dein Bauch hebt sich. Deine Schultern sinken.
-Und du lässt los, ohne es zu merken.
+Meine Tools bewegen sich langsam,
+und irgendwann kommt dieser eine tiefe Atemzug, auf den ich jedes Mal warte.
+Dein Bauch hebt sich, deine Schultern sinken,
+und du lässt los, ohne es zu merken.
 
-Atme jetzt einmal langsam aus. Länger als du einatmest.
+Atme jetzt einmal langsam aus, ein bisschen länger, als du eingeatmet hast.
 
 Spürst du es?
 
-Schick das jemandem, der gerade Mails liest 😉`],
-  "2027-01-17": ["MADEROTHERAPIE MAINZ · ENTSPANNUNG · NERVENSYSTEM · ANKOMMEN · AUSZEIT FÜR FRAUEN", `Das läuft, während du auf meiner Liege liegst.
+Schick das einer Frau, die gerade wieder Mails liest. 😉`],
+  "2027-01-17": ["MADEROTHERAPIE MAINZ · ENTSPANNUNG · NERVENSYSTEM · ANKOMMEN · AUSZEIT FÜR FRAUEN", `Am Anfang hörst du die Musik in meinem Studio noch ganz bewusst.
+Nach ein paar Minuten nur noch von fern,
+und irgendwann gar nicht mehr.
 
-Am Anfang hörst du die Musik noch ganz bewusst.
-Nach ein paar Minuten nur noch von fern.
-Und irgendwann gar nicht mehr.
-
-Dann bist du angekommen.
+Das ist für mich der Moment, in dem ich weiß, dass du angekommen bist.
 
 Musik ist bei mir kein Hintergrund.
-Sie gibt den Rhythmus vor.
-Für meine Hände. Und für deinen Atem.
-
+Sie gibt den Rhythmus vor, für meine Hände und für deinen Atem.
 ${M}
-Meine Tools bewegen sich im Takt der Musik.
-Dein Herzschlag wird ruhiger.
-Dein Atem folgt.
+Meine Tools bewegen sich im Takt der Musik,
+dein Herzschlag wird ruhiger, und dein Atem folgt ganz von allein.
 
-Hier sind drei Lieder, die du bei mir oft hörst.
+In diesem Video hörst du ein paar Lieder, die bei mir oft laufen.
+Vielleicht schließt du kurz die Augen dabei.
 
-Welches Lied bringt dich runter? Ich sammle für meine Playlist.`],
-  "2027-01-18": ["MADEROTHERAPIE MAINZ · VERTRAUEN · SICHERHEIT · ANKOMMEN · AUSZEIT FÜR FRAUEN", `Drei Dinge, die ich in meiner Arbeit nie tun würde.
+Welches Lied bringt dich runter? Ich sammle gerade für meine Playlist.`],
+  "2027-01-18": ["MADEROTHERAPIE MAINZ · VERTRAUEN · SICHERHEIT · ANKOMMEN · AUSZEIT FÜR FRAUEN", `Es gibt drei Dinge, die ich in meiner Arbeit nie tun würde.
 
 Ich würde dir nie versprechen, dass du nach einer Behandlung ein anderer Mensch bist.
 Ich würde dich nie zu einem Paket überreden.
-Und ich würde nie weitermachen, wenn du sagst, es ist zu viel.
+Und ich würde nie weitermachen, wenn du sagst, dass es zu viel ist.
 
-Weil du so oft schon überredet wurdest.
-Zu mehr. Zu schneller. Zu noch einem Termin.
+Weil ich weiß, wie oft du schon überredet wurdest.
+Zu mehr, zu schneller, zu noch einem Termin.
 
 Auf meiner Liege bekommst du genau das, was du heute brauchst.
 ${M}
-Nicht mehr. Nicht weniger.
-In deinem Tempo.
+Nicht mehr und nicht weniger, in deinem Tempo.
 
-Denn dein Körper lässt nur los, wenn er sich sicher fühlt.
+Denn dein Körper lässt nur dann los, wenn er sich sicher fühlt.
+Und Sicherheit beginnt damit, dass du gehört wirst.
 
 Was ist dir bei einer Behandlung am wichtigsten?`],
   "2027-01-19": ["MADEROTHERAPIE MAINZ · LOSLASSEN · NERVENSYSTEM · ALLTAG · AUSZEIT FÜR FRAUEN", `Wie oft hattest du heute etwas in der Hand?
+Das Handy, die Tasche, den Einkauf, dein Kind, den Laptop.
 
-Handy. Tasche. Einkauf. Kind. Laptop.
-Deine Hände greifen den ganzen Tag.
-Und deine Unterarme halten mit.
+Deine Hände greifen den ganzen Tag,
+und deine Unterarme halten still mit, bis es sich ganz normal anfühlt.
 
-Festhalten passiert nicht nur im Kopf.
-Es passiert in deinen Händen.
-Den ganzen Tag. Bis es sich normal anfühlt.
-
-Auf meiner Liege dürfen sie endlich offen liegen.
+Wenn ich auf meiner Liege deine Hände nehme,
+spüre ich oft, wie schwer es ihnen fällt, einfach offen zu liegen.
 ${M}
-Ich arbeite langsam an deinen Unterarmen und Händen.
-Deine Finger entspannen sich.
-Deine Schultern sinken mit.
+Ich arbeite langsam an deinen Unterarmen und Händen,
+und nach und nach lösen sich deine Finger,
+und deine Schultern sinken ganz von allein mit.
 
-Und du spürst, wie lange du eigentlich festgehalten hast.
+Und dann siehst du vielleicht auf deine offenen Hände
+und merkst, wie lange du eigentlich festgehalten hast.
 
 Was hattest du heute am längsten in der Hand?`],
-  "2027-01-20": ["MADEROTHERAPIE MAINZ · OSÉA WELT · STUDIO MAINZ · ANKOMMEN · AUSZEIT FÜR FRAUEN", `Ein ganz normaler Studiotag. Ohne Filter.
+  "2027-01-20": ["MADEROTHERAPIE MAINZ · OSÉA WELT · STUDIO MAINZ · ANKOMMEN · AUSZEIT FÜR FRAUEN", `Ein ganz normaler Tag in meinem Studio, ohne Filter.
 
-Mein Tag beginnt nicht mit dir.
-Sondern mit einer Tasse Tee. Und Stille.
+Mein Tag beginnt nicht mit dir, sondern mit ein paar ruhigen Minuten für mich.
+Dann kommen Wäsche, Nachrichten, Vorbereiten,
+und irgendwann gehst du durch die Tür, mit vollem Kopf.
 
-Dazwischen: Wäsche. Nachrichten. Vorbereiten.
-Und dann kommst du.
-Mit vollem Kopf. Und gehst mit ruhigem Atem.
-Ich sehe, wie du loslässt.
-
+Und eine Stunde später gehst du mit ruhigem Atem wieder hinaus.
 ${M}
-Jede Behandlung ist anders.
-Darum brauche ich auch zwischen den Terminen meine Momente.
+Jede Behandlung ist anders,
+und darum brauche ich auch zwischen den Terminen meine stillen Momente.
 Damit ich bei dir wieder ganz da sein kann.
 
-Am Abend bin ich dankbar. Und auch müde.
+Am Abend bin ich dankbar und auch müde.
 Beides darf sein.
+Und ich glaube, genau das darfst du bei mir auch lernen.
 
 Was möchtest du noch über meinen Alltag wissen?`],
   "2027-01-21": ["LYMPHAKTIVIERUNG MAINZ · MADEROTHERAPIE MAINZ · OSÉA FIRST TOUCH · ANKOMMEN · AUSZEIT FÜR FRAUEN", `Maderotherapie oder Lymphaktivierung?
+Diese Frage bekomme ich oft, und meistens kommt sie von einer Frau,
+die spürt, dass sie etwas braucht, aber noch nicht weiß, was.
 
-Vielleicht stehst du genau da.
-Du spürst, dass du etwas brauchst.
-Aber du weißt nicht, was.
+Und das musst du auch nicht wissen.
 
-Musst du auch nicht.
-
-Beides ist langsam.
-Beides hat dein Nervensystem im Blick.
-In den Folien zeige ich dir, wie es sich anfühlt.
+Beides ist langsam, und beides hat dein Nervensystem im Blick.
+In den Folien zeige ich dir, wie sich beides anfühlt.
 
 Auf meiner Liege entscheide ich nicht nach Schema.
 ${M}
-Manchmal mehr Lymphe. Manchmal mehr Gewebe.
-Oft beides, im Rhythmus deines Körpers.
+Manchmal mehr Lymphe, manchmal mehr Gewebe,
+oft beides, im Rhythmus deines Körpers.
 
-Unsicher, was zu dir passt? Das finden wir im First Touch zusammen heraus.`],
-  "2027-01-22": ["MADEROTHERAPIE MAINZ · ERFAHRUNGEN · TIEFER SCHLAF · DANKBARKEIT · AUSZEIT FÜR FRAUEN", `Was mir geschrieben wird, wenn ihr wieder zuhause seid.
+Du darfst einfach kommen.
+Was du brauchst, finden wir gemeinsam heraus.
+
+Unsicher, was zu dir passt? Im First Touch schauen wir zusammen.`],
+  "2027-01-22": ["MADEROTHERAPIE MAINZ · ERFAHRUNGEN · TIEFER SCHLAF · DANKBARKEIT · AUSZEIT FÜR FRAUEN", `Manchmal bekomme ich abends eine Nachricht, wenn eine Frau wieder zu Hause ist.
+Und ich lese sie dann oft mehr als einmal.
 
 „Ich hab mich direkt sehr wohl bei dir gefühlt.“
 
@@ -830,291 +806,286 @@ Unsicher, was zu dir passt? Das finden wir im First Touch zusammen heraus.`],
 
 „I didn't even know I needed that release.“
 
-Nach jeder Behandlung bitte ich um eine kleine Rückmeldung.
-Und diese Nachrichten lese ich immer wieder.
-
-Weil sie mir zeigen, was auf meiner Liege passiert, wenn du dich sicher fühlst.
+Diese Sätze zeigen mir, was auf meiner Liege passieren darf,
+wenn du dich sicher fühlst.
 ${M}
 Und dann darfst du einfach loslassen.
 
-Danke für euer Vertrauen 🤍
-
-Magst du auch erzählen, wie es dir bei mir ging? Schreib mir.`],
-  "2027-01-23": ["MADEROTHERAPIE MAINZ · NACKEN UND SCHULTERN · LOSLASSEN · NERVENSYSTEM · AUSZEIT FÜR FRAUEN", `Du lachst darüber, aber dein Nacken knirscht bei jeder Drehung.
-
-„Das ist halt so“, sagst du.
-Und ziehst die Schultern wieder hoch.
+Danke für euer Vertrauen.
+Jede dieser Nachrichten trage ich ein Stück mit mir. 🤍`],
+  "2027-01-23": ["MADEROTHERAPIE MAINZ · NACKEN UND SCHULTERN · LOSLASSEN · NERVENSYSTEM · AUSZEIT FÜR FRAUEN", `Du lachst darüber, wenn dein Nacken bei jeder Drehung knirscht.
+„Das ist halt so“, sagst du, und ziehst die Schultern wieder hoch.
 
 Vielleicht.
-Oder dein Nacken trägt seit Monaten mehr, als er möchte.
-Und du hast dich einfach daran gewöhnt.
+Oder dein Nacken trägt seit Monaten mehr, als er möchte,
+und du hast dich einfach daran gewöhnt.
 
 Auf meiner Liege bekommt er Zeit.
 ${M}
-Langsame, gleichmäßige Bewegungen.
-Es wird warm.
-Und dein Kopf darf endlich schwer werden.
-Du lässt los.
+Langsame, gleichmäßige Bewegungen, es wird warm,
+und dein Kopf darf endlich schwer werden, weil du ihn nicht mehr halten musst.
 
-Wenn du aufstehst, drehst du ihn ganz vorsichtig.
-Und lachst wieder. Diesmal anders.
+Wenn du danach aufstehst, drehst du ihn ganz vorsichtig,
+fast so, als würdest du ihm nicht trauen.
+Und dann lachst du wieder.
+Aber diesmal anders.
 
-Knirscht es bei dir auch? Schreib mir 🙋‍♀️`],
-  "2027-01-24": ["SELBSTFÜRSORGE · ERSCHÖPFUNG · SPÜREN · LOSLASSEN · AUSZEIT FÜR FRAUEN", `Manchmal ist es ganz einfach.
+Knirscht es bei dir auch? Schreib mir. 🙋‍♀️`],
+  "2027-01-24": ["SELBSTFÜRSORGE · ERSCHÖPFUNG · SPÜREN · LOSLASSEN · AUSZEIT FÜR FRAUEN", `Das Verrückte ist: Manchmal ist es ganz einfach.
 Und gerade darum so schwer.
 
-Ein paar Sätze, die ich auf meiner Liege immer wieder spüre.
-Und die ich selbst kenne.
+In diesen Folien stehen ein paar Sätze, die ich auf meiner Liege immer wieder spüre,
+oft noch bevor eine Frau ein einziges Wort gesagt hat.
+Und ich kenne sie auch von mir selbst.
 
-Lies sie langsam.
-Bleib bei dem, der dich trifft.
+Lies sie langsam,
+und bleib bei dem einen, der dich trifft.
+
+Vielleicht merkst du dann, dass du mit diesem Gefühl nie so allein warst,
+wie du dachtest.
 
 Welcher Satz bist heute du?
 
-Schick es der Frau, die das heute lesen sollte 🤍`],
+Schick ihn der Frau, die ihn heute lesen sollte. 🤍`],
   "2027-01-25": ["WECHSELJAHRE · MADEROTHERAPIE MAINZ · NERVENSYSTEM · KÖRPERGEFÜHL · AUSZEIT FÜR FRAUEN", `Die Wechseljahre beginnen oft leiser und früher, als du denkst.
 
-Du schläfst schlechter.
-Du bist schneller gereizt.
-Dein Körper fühlt sich irgendwie fremd an.
-
-Und du fragst dich: Bin das noch ich?
+Du schläfst schlechter, bist schneller gereizt,
+und dein Körper fühlt sich manchmal an, als gehöre er jemand anderem.
+Und irgendwann stehst du vor dem Spiegel und fragst dich: Bin das noch ich?
 
 Ja. Du bist es.
-Dein Körper verändert sich, und dein Nervensystem reagiert feiner.
+Dein Körper verändert sich, und dein Nervensystem reagiert feiner als früher.
 Du brauchst mehr Ruhe, um wirklich runterzukommen.
 Für alles Medizinische ist deine Ärztin da.
 
 Auf meiner Liege bekommst du diese Ruhe.
 ${M}
-Ganz behutsam. In deinem Tempo.
-Dein Atem wird tiefer.
-Du spürst dich wieder.
-Und dein Körper fühlt sich vertraut an.
+Ganz behutsam, in deinem Tempo,
+bis dein Atem tiefer wird und du dich wieder spürst.
 
-Du darfst freundlicher mit dir sein.
+Und wenn du danach aufstehst,
+fühlt sich dein Körper vielleicht wieder ein bisschen mehr nach dir an.
 
-Wie alt warst du, als du das erste Mal etwas gemerkt hast?`],
-  "2027-01-26": ["MADEROTHERAPIE MAINZ · ANKOMMEN · ERDUNG · NERVENSYSTEM · AUSZEIT FÜR FRAUEN", `Deine Füße bekommen bei mir mehr Zeit, als du denkst.
+Du darfst freundlicher mit dir sein, gerade jetzt.`],
+  "2027-01-26": ["MADEROTHERAPIE MAINZ · ANKOMMEN · ERDUNG · NERVENSYSTEM · AUSZEIT FÜR FRAUEN", `Deine Füße tragen dich von morgens bis abends,
+durch jeden Termin, jede Treppe, jeden Einkauf.
+Und sie bekommen dafür fast nie Aufmerksamkeit.
 
-Sie tragen dich von morgens bis abends.
-Durch jeden Termin. Jede Treppe. Jeden Einkauf.
-Und bekommen dafür fast nie Aufmerksamkeit.
-
-Auf meiner Liege beginne ich oft genau da.
+Auf meiner Liege beginne ich oft genau dort.
 ${M}
-Langsam. Mit ruhigen Bewegungen.
-Deine Füße werden warm.
-Deine Beine schwer.
+Langsam und mit ruhigen Bewegungen,
+und nach ein paar Minuten werden deine Füße warm
+und deine Beine schwer.
 
-Und dein Körper spürt: Ich habe Boden. Ich bin hier.
+Ich mag diesen Moment sehr.
+Weil ich spüre, wie dein Körper versteht: Ich habe Boden unter mir. Ich bin hier.
 
 Ankommen beginnt manchmal ganz unten.
+Bei dem Teil von dir, der dich den ganzen Tag getragen hat, ohne je zu fragen.
 
 Bist du eher kalte Füße oder warme Füße?`],
-  "2027-01-27": ["MADEROTHERAPIE MAINZ · AUSZEIT FÜR FRAUEN · SICHERHEIT · ANKOMMEN · OSÉA WELT", `Warum ich nur mit Frauen arbeite.
+  "2027-01-27": ["MADEROTHERAPIE MAINZ · AUSZEIT FÜR FRAUEN · SICHERHEIT · ANKOMMEN · OSÉA WELT", `Manchmal fragen mich Menschen, warum ich nur mit Frauen arbeite.
 
-Weil du vielleicht erst hier merkst, wie viel du hältst.
+Weil du vielleicht erst hier merkst, wie viel du eigentlich hältst.
 Weil es Dinge gibt, die du lieber einer Frau erzählst.
 Und weil Oséa ein Ort sein soll, an dem du nichts erklären musst.
 
 Auf meiner Liege musst du keine Rolle spielen.
-Nicht stark sein. Nicht freundlich sein. Nicht funktionieren.
-
+Du musst nicht stark sein, nicht freundlich sein, nicht funktionieren.
 ${M}
-Meine Tools bewegen sich langsam, in einem ruhigen Rhythmus.
-Und dein Nervensystem versteht: Hier darf ich loslassen.
+Meine Tools bewegen sich langsam, in einem ruhigen Rhythmus,
+bis dein Nervensystem versteht: Hier darf ich loslassen.
 
-Einfach so.
+Und oft ist genau das der Moment, in dem du tief ausatmest,
+als hättest du darauf schon sehr lange gewartet.
 
-Teil das mit einer Freundin, die genau so einen Ort braucht 🤍`],
-  "2027-01-28": ["ZYKLUS · KÖRPERGEFÜHL · SPÜREN · SELBSTFÜRSORGE · AUSZEIT FÜR FRAUEN", `Du bist nicht jeden Tag gleich. Musst du auch nicht sein.
-
-An manchen Tagen willst du die Welt umarmen.
-An anderen nur unter die Decke.
+Teil das mit einer Freundin, die genau so einen Ort braucht. 🤍`],
+  "2027-01-28": ["ZYKLUS · KÖRPERGEFÜHL · SPÜREN · SELBSTFÜRSORGE · AUSZEIT FÜR FRAUEN", `An manchen Tagen willst du die ganze Welt umarmen,
+und an anderen nur unter die Decke.
+Und oft verstehst du selbst nicht, warum.
 
 Dein Körper hat seinen eigenen Rhythmus.
-Wenn du ihn kennst, kannst du freundlicher mit dir sein.
+Wenn du ihn ein bisschen kennst,
+kannst du so viel freundlicher mit dir sein.
 
-Das ist keine Regel.
-Nur eine Einladung, dich einen Monat lang zu spüren.
+In diesen Folien findest du keine Regeln.
+Nur eine Einladung, dich einen Monat lang ganz bewusst zu spüren.
 
-Speicher dir das und beobachte dich einen Monat lang 🤍`],
-  "2027-01-29": ["SELBSTFÜRSORGE · ERSCHÖPFUNG · LOSLASSEN · MADEROTHERAPIE MAINZ · AUSZEIT FÜR FRAUEN", `Würdest du so mit deiner besten Freundin reden?
-
-„Stell dich nicht so an.“
+Speicher dir das und schau einmal, was dir dein Körper in diesem Monat erzählt. 🤍`],
+  "2027-01-29": ["SELBSTFÜRSORGE · ERSCHÖPFUNG · LOSLASSEN · MADEROTHERAPIE MAINZ · AUSZEIT FÜR FRAUEN", `„Stell dich nicht so an.“
 „Andere schaffen das auch.“
 „Du bist einfach zu faul.“
 
+Würdest du so mit deiner besten Freundin reden?
 Zu ihr würdest du so etwas nie sagen.
-Warum dann zu dir?
+Und trotzdem sagst du es zu dir, manchmal mehrmals am Tag.
 
 Dein Körper hört jeden dieser Sätze mit.
 Und hält ein bisschen fester.
 
-Auf meiner Liege musst du dich für nichts rechtfertigen. Nicht für Spannung, nicht für Müdigkeit.
+Auf meiner Liege musst du dich für nichts rechtfertigen,
+nicht für deine Spannung und nicht für deine Müdigkeit.
 ${M}
-Langsam. Freundlich.
-So, wie du mit dir reden dürftest.
-Und du spürst, wie gut das tut.
+Langsam und freundlich, so, wie du mit dir selbst reden dürftest.
 
-Schreib einen Satz, den du dir heute stattdessen sagst 🤍`],
-  "2027-01-30": ["ZYKLUS · NERVENSYSTEM · STILLE · MADEROTHERAPIE MAINZ · AUSZEIT FÜR FRAUEN", `Ein paar Tage im Monat ist dir einfach alles zu laut?
+Und vielleicht spürst du dabei, wie gut es tut,
+einmal nicht bewertet zu werden.
+Auch nicht von dir.
 
-Geräusche. Fragen. Nachrichten.
-Selbst das Klappern in der Küche ist zu viel.
-Und du würdest am liebsten verschwinden.
+Schreib mir einen Satz, den du dir heute stattdessen sagst. 🤍`],
+  "2027-01-30": ["ZYKLUS · NERVENSYSTEM · STILLE · MADEROTHERAPIE MAINZ · AUSZEIT FÜR FRAUEN", `Es gibt diese Tage im Monat, an denen dir einfach alles zu laut ist.
+Die Fragen, die Nachrichten, selbst das Klappern in der Küche.
+Und du würdest am liebsten für eine Weile verschwinden.
 
 Du bist an diesen Tagen nicht schwierig.
-Dein Nervensystem ist feiner eingestellt.
-Oft hängt das mit deinem Zyklus zusammen.
+Dein Nervensystem ist feiner eingestellt,
+und oft hängt das mit deinem Zyklus zusammen.
 
 Auf meiner Liege wird es still.
 ${M}
-Leise Musik. Langsame Bewegungen.
-Und ein Körper, der endlich nichts mehr filtern muss.
+Leise Musik, langsame Bewegungen,
+und ein Körper, der endlich nichts mehr filtern muss.
 
-Stille. Ruhe. Angekommen.
+Ich sehe dann oft, wie sich die Stirn entspannt
+und der Kiefer loslässt, den du den ganzen Tag zusammengehalten hast.
 
 Kennst du diese Tage? Ein 🤍 reicht.`],
-  "2027-01-31": ["NERVENSYSTEM · ATMUNG · LOSLASSEN · SELBSTFÜRSORGE · AUSZEIT FÜR FRAUEN", `Januar war lang. Atme einmal mit mir aus.
+  "2027-01-31": ["NERVENSYSTEM · ATMUNG · LOSLASSEN · SELBSTFÜRSORGE · AUSZEIT FÜR FRAUEN", `Der Januar war lang.
+Magst du einmal mit mir ausatmen?
 
-Einatmen.
-Und ganz lang ausatmen.
+Atme ein,
+und dann ganz lang wieder aus.
+Und noch einmal.
 
-Noch einmal.
+Spürst du, wie deine Schultern ein kleines Stück tiefer sinken
+und dein Bauch loslässt?
 
-Spürst du, wie deine Schultern ein Stück tiefer sinken?
-Wie dein Bauch loslässt?
-
-Das ist dein Nervensystem, das kurz durchatmet.
+Das ist dein Nervensystem, das für einen Moment durchatmen darf.
+So fängt es auf meiner Liege auch an.
+Mit einem einzigen Atemzug, der dir zeigt, wie viel du gehalten hast.
 
 Der Februar darf leichter werden.
 
 Wie war dein Januar, in einem Wort?`],
-  "2027-02-01": ["RITUALE FÜR DICH · SELBSTFÜRSORGE · ANKOMMEN · NERVENSYSTEM · MADEROTHERAPIE MAINZ", `Warum ich Rituale lieber mag als Routinen.
-
-Eine Routine machst du, damit es erledigt ist.
+  "2027-02-01": ["RITUALE FÜR DICH · SELBSTFÜRSORGE · ANKOMMEN · NERVENSYSTEM · MADEROTHERAPIE MAINZ", `Eine Routine machst du, damit etwas erledigt ist.
 Ein Ritual machst du, damit du da bist.
 
-Gleiche Tasse Tee.
-Aber du trinkst sie anders.
-Mit beiden Händen. Mit einem Atemzug davor.
+Es kann dieselbe Tasse Tee sein.
+Aber du trinkst sie anders,
+mit beiden Händen und einem tiefen Atemzug davor.
 
-Dein Nervensystem liebt solche Momente.
-Immer gleich. Immer ruhig.
+Dein Nervensystem liebt solche Momente, immer gleich und immer ruhig.
 Und irgendwann reicht schon der Duft vom Tee, und du kommst runter.
 
-Auch meine Behandlungen beginnen jedes Mal gleich.
+Darum beginnen auch meine Behandlungen jedes Mal auf dieselbe Weise.
 ${M}
-Damit dein Körper sich erinnert und schneller ankommt.
+Damit dein Körper sich erinnert und schneller ankommt,
+manchmal schon, bevor du richtig liegst.
 
 Hast du schon ein kleines Ritual? Erzähl es mir.`],
-  "2027-02-02": ["MADEROTHERAPIE MAINZ · HOLZMASSAGE MAINZ · RÜCKEN ENTSPANNEN · LOSLASSEN · NERVENSYSTEM", `Eine Minute. Kein Schnitt. Nur Holz und Rücken.
+  "2027-02-02": ["MADEROTHERAPIE MAINZ · HOLZMASSAGE MAINZ · RÜCKEN ENTSPANNEN · LOSLASSEN · NERVENSYSTEM", `Eine Minute, kein Schnitt.
+Nur Holz und Rücken, im Rhythmus, in dem ich arbeite.
 
-Keine Musik, die etwas überdeckt.
-Kein schneller Wechsel.
-Nur der Rhythmus, in dem ich arbeite.
+Ich wollte dir einmal zeigen, wie ruhig es auf meiner Liege wirklich ist.
+Ohne schnelle Wechsel und ohne Musik, die etwas überdeckt.
 
 ${M}
-Meine Tools gleiten langsam über den Rücken.
-Der Atem wird tiefer.
-Und das Nervensystem bekommt das Signal: Du darfst loslassen.
+Meine Tools gleiten langsam über den Rücken,
+der Atem wird tiefer,
+und das Nervensystem bekommt ganz leise das Signal, dass es loslassen darf.
 
 Schau es dir an, wenn du heute einen ruhigen Moment brauchst.
-Und atme mit.
+Vielleicht atmest du beim Zusehen mit, ohne es zu merken.
 
-Hast du beim Zusehen ausgeatmet? 🤍`],
-  "2027-02-03": ["ABENDRITUAL · SELBSTFÜRSORGE · TIEFER SCHLAF · LOSLASSEN · AUSZEIT FÜR FRAUEN", `Drei Fragen, die ich mir jeden Abend stelle.
+Hast du ausgeatmet? 🤍`],
+  "2027-02-03": ["ABENDRITUAL · SELBSTFÜRSORGE · TIEFER SCHLAF · LOSLASSEN · AUSZEIT FÜR FRAUEN", `Drei Fragen, die ich dir für deinen Abend mitgeben möchte.
 
 Was hat mir heute gut getan?
-Wo habe ich mich übergangen?
+Wo habe ich mich heute übergangen?
 Was brauche ich morgen?
 
-Ich stelle sie mir im Bett.
-Mit der Hand auf dem Bauch.
-
+Stell sie dir im Bett, mit der Hand auf dem Bauch.
 Es dauert keine zwei Minuten.
-Aber die Gedanken müssen danach nicht mehr kreisen.
-Du lässt los. Der Tag darf gehen.
+
+Und oft passiert dabei etwas Schönes:
+Die Gedanken müssen nicht mehr kreisen, weil sie gehört wurden.
+Der Tag darf gehen.
 
 Und du schläfst anders ein.
-Leichter. Ruhiger. Bei dir.
+Leichter, ruhiger und ein bisschen mehr bei dir.
 
-Speicher dir die drei Fragen für heute Abend 🤍`],
-  "2027-02-04": ["KAKAOZEREMONIE MAINZ · RITUALE FÜR DICH · FRAUENABEND MAINZ · ANKOMMEN · AUSZEIT FÜR FRAUEN", `Zeremonieller Kakao ist kein heißer Kakao mit Sahne.
+Speicher dir die drei Fragen für heute Abend. 🤍`],
+  "2027-02-04": ["KAKAOZEREMONIE MAINZ · RITUALE FÜR DICH · ZEREMONIELLER KAKAO · ANKOMMEN · AUSZEIT FÜR FRAUEN", `Zeremonieller Kakao ist kein heißer Kakao mit Sahne.
+Er ist herb, ehrlich und langsam.
 
-Er ist herb. Ehrlich. Langsam.
-Und für mich ein Ritual, das dich zu dir zurückholt.
+Wenn du die Tasse zum ersten Mal in beiden Händen hältst,
+spürst du die Wärme und merkst, wie du von allein langsamer wirst.
+Ich erinnere mich noch gut an dieses Gefühl bei meiner ersten Tasse.
 
-Du hältst die Tasse.
-Spürst die Wärme in deinen Händen.
-Und merkst, wie du langsamer wirst.
+In den Folien erzähle ich dir, woher er kommt
+und warum man ihn langsam trinkt.
 
-In den Folien erzähle ich dir, woher er kommt und warum man ihn langsam trinkt.
+Für mich ist er ein Ritual, das dich zu dir zurückholt.
 
-Ankommen. Spüren. Loslassen.
+Über das Jahr wird es mehrere Kakao-Abende geben. Schreib mir KAKAO, dann sag ich dir Bescheid, sobald die Termine stehen.`],
+  "2027-02-05": ["KAKAOZEREMONIE MAINZ · FRAUENABEND MAINZ · OSÉA WELT · ANKOMMEN · AUSZEIT FÜR FRAUEN", `Ich plane gerade meine Kakao-Abende für dieses Jahr,
+und ich möchte dich etwas fragen, statt einfach zu raten.
 
-Über das Jahr wird es mehrere Kakao-Abende geben.
-Schreib mir KAKAO, dann sag ich dir Bescheid, sobald die Termine stehen.`],
-  "2027-02-05": ["KAKAOZEREMONIE MAINZ · FRAUENABEND MAINZ · OSÉA WELT · ANKOMMEN · AUSZEIT FÜR FRAUEN", `Ich plane meine Kakao-Abende für dieses Jahr. Was wünschst du dir?
+Was wünschst du dir?
+Mehr Stille oder mehr Austausch?
+Schreiben, Musik, oder einfach nur liegen und nichts tun?
 
-Mehr Stille?
-Mehr Austausch?
-Schreiben, Musik oder einfach nur liegen?
-
-Ich möchte, dass diese Abende sich nach dir anfühlen.
-Darum frag ich lieber, statt zu raten.
+Ich möchte, dass sich diese Abende nach dir anfühlen.
 
 Stell dir einen Abend vor, an dem du nichts musst.
 Wie sieht er aus?
 Und wie fühlt es sich an, dort anzukommen?
 
-Schreib mir deinen Wunsch in die Kommentare. Ich lese alles.`],
-  "2027-02-06": ["ERSCHÖPFUNG · TIEFER SCHLAF · MADEROTHERAPIE MAINZ · NERVENSYSTEM · AUSZEIT FÜR FRAUEN", `Du freust dich die ganze Woche aufs Wochenende. Und dann verschläfst du es.
+Schreib mir deinen Wunsch in die Kommentare. Ich lese jeden einzelnen.`],
+  "2027-02-06": ["ERSCHÖPFUNG · TIEFER SCHLAF · MADEROTHERAPIE MAINZ · NERVENSYSTEM · AUSZEIT FÜR FRAUEN", `Du freust dich die ganze Woche aufs Wochenende.
+Und dann verschläfst du es.
 
-Samstag bis elf im Bett.
-Sonntag auf dem Sofa.
-Und Montag fühlst du dich, als wärst du nie weg gewesen.
+Samstag bis elf im Bett, Sonntag auf dem Sofa,
+und am Montag fühlst du dich, als wärst du nie weg gewesen.
 
-Du bist nicht faul.
-Dein Körper lief einfach zu lange auf Reserve.
-Und zwei Tage reichen nicht für Wochen voller Anspannung.
+Und vielleicht erzählst du es mir mit einem schlechten Gewissen.
+Dabei bist du nicht faul.
+Dein Körper lief einfach zu lange auf Reserve,
+und zwei Tage reichen nicht für Wochen voller Anspannung.
 
 Auf meiner Liege kommst du tiefer zur Ruhe als auf jedem Sofa.
 ${M}
-Langsam löse ich, was festhält.
-Du spürst, wie du schwer wirst.
-Dein Nervensystem darf wirklich runterfahren. Nicht nur kurz.
+Langsam löse ich, was festhält,
+und du spürst, wie du schwer wirst und dein Nervensystem wirklich runterfährt.
 
-Und oft merkst du erst in der Nacht danach, wie erholsam Schlaf sein kann.
+Und vielleicht merkst du in der Nacht danach,
+wie erholsam Schlaf wieder sein kann.
 
 Wie war dein Samstagmorgen? 😴`],
-  "2027-02-07": ["FUSSBAD RITUAL · SONNTAGSRITUAL · SCHWERE BEINE · SELBSTFÜRSORGE · AUSZEIT FÜR FRAUEN", `Eine Schüssel, warmes Wasser, zehn Minuten.
+  "2027-02-07": ["FUSSBAD RITUAL · SONNTAGSRITUAL · SCHWERE BEINE · SELBSTFÜRSORGE · AUSZEIT FÜR FRAUEN", `Eine Schüssel, warmes Wasser und zehn Minuten nur für dich.
 
-Du setzt dich hin.
-Stellst die Füße ins Wasser.
-Und spürst, wie die Wärme langsam nach oben steigt.
-
+Du setzt dich hin, stellst die Füße hinein
+und spürst, wie die Wärme langsam in deine Beine steigt.
 Eine Handvoll Salz, wenn du magst.
-Kein Handy.
-Nur deine Füße und dein Atem.
+Kein Handy, nur deine Füße und dein Atem.
 
-Deine Beine werden leichter.
-Dein Kopf ruhiger.
+Es ist so ein kleines Ritual.
+Und trotzdem merkst du, wie deine Beine leichter werden
+und dein Kopf ganz ruhig.
 
-Danach Socken an, Beine hoch.
-Das ist dein Sonntag.
+Danach Socken an und die Beine hoch.
+Mehr braucht dein Sonntag heute nicht.
 
-Speicher dir das für heute Abend 🤍`],
-  "2027-02-08": ["MAINZ · ROSENMONTAG · STILLE · AUSZEIT FÜR FRAUEN · ANKOMMEN", `Helau aus Mainz. Und an alle, denen heute alles zu laut ist.
+Speicher dir das für heute Abend. 🤍`],
+  "2027-02-08": ["MAINZ · ROSENMONTAG · STILLE · AUSZEIT FÜR FRAUEN · ANKOMMEN", `Helau aus Mainz.
+Und an alle, denen heute alles ein bisschen zu laut ist.
 
-Draußen Musik, Farben, Menschen.
-Mainz feiert. Und das ist schön.
+Draußen ist Musik, sind Farben und ganz viele Menschen.
+Mainz feiert, und das ist schön.
 
-Und wenn du heute lieber auf dem Sofa liegst, ist das genauso richtig.
-Mit Tee. Mit Decke. Mit Stille.
-Ganz bei dir angekommen.
+Und wenn du heute lieber auf dem Sofa liegst,
+mit Tee, mit Decke und mit Stille,
+dann ist das genauso richtig.
 
 Beides gehört zu dieser Stadt.
 Und beides darfst du sein.
@@ -1122,63 +1093,60 @@ Und beides darfst du sein.
 Bist du heute auf der Straße oder auf dem Sofa? 🎭`],
   "2027-02-09": ["GUTSCHEIN MAINZ · VALENTINSTAG · MADEROTHERAPIE MAINZ · AUSZEIT VERSCHENKEN · AUSZEIT FÜR FRAUEN", `Valentinstag ist nicht nur für Paare.
 
-Vielleicht denkst du gerade an deine Freundin.
-An deine Schwester. An deine Mama.
-Die, die immer für alle da ist.
+Vielleicht denkst du gerade an deine Freundin, an deine Schwester oder an deine Mama.
+An die eine Frau, die immer für alle da ist
+und selbst nie etwas für sich einfordert.
 
-Oder an dich selbst. Auch das ist Liebe.
+Oder du denkst an dich. Auch das ist Liebe.
 
 Auf meiner Liege muss niemand etwas tun.
 ${M}
-Meine Tools bewegen sich ruhig über den Körper.
-Der Atem wird tiefer.
-Und für eine Stunde heißt es nur: ankommen, spüren, empfangen.
+Meine Tools bewegen sich ruhig, der Atem wird tiefer,
+und für eine Stunde darf man einfach nur empfangen.
+
+Und ich sehe es danach oft in den Augen,
+wie berührt man ist, wenn einem jemand so eine Stunde schenkt.
 
 Meine Gutscheine bekommst du per Nachricht an mich, digital als PDF oder zum Abholen im Studio.
 
-Wem würdest du ihn schenken? Markier sie 🤍`],
-  "2027-02-10": ["FASTENZEIT · SELBSTFÜRSORGE · NERVENSYSTEM · LOSLASSEN · AUSZEIT FÜR FRAUEN", `Was, wenn du in der Fastenzeit nicht beim Essen verzichtest?
-
-Sondern auf das, was dich jeden Tag Kraft kostet.
+Wem würdest du ihn schenken? Markier sie. 🤍`],
+  "2027-02-10": ["FASTENZEIT · SELBSTFÜRSORGE · NERVENSYSTEM · LOSLASSEN · AUSZEIT FÜR FRAUEN", `Was wäre, wenn du in der Fastenzeit nicht beim Essen verzichtest,
+sondern bei dem, was dich jeden Tag Kraft kostet?
 
 Das Handy im Bett.
 Das Ja, das eigentlich ein Nein ist.
 Der Termin ohne Pause dazwischen.
 
-Du spürst es sofort, wenn du daran denkst.
-Dieses kleine Ziehen im Bauch.
+Vielleicht spürst du schon beim Lesen dieses kleine Ziehen im Bauch.
+Genau da ist es.
 
-Dein Körper erholt sich nicht nur durch das, was du tust.
-Sondern durch das, was du weglässt.
+Dein Körper erholt sich nicht nur durch das, was du tust,
+sondern auch durch das, was du weglässt.
 
-40 Tage. Such dir eins aus.
-Und lass es los.
+40 Tage. Such dir eine Sache aus und lass sie los.
 
 Worauf verzichtest du? Schreib es mir, dann halten wir uns gegenseitig dran.`],
-  "2027-02-11": ["NERVENSYSTEM · ATMUNG · LOSLASSEN · MADEROTHERAPIE MAINZ · AUSZEIT FÜR FRAUEN", `Warum ich dich auf meiner Liege so oft ausatmen lasse.
-
-Du liegst da.
-Und ich sage leise: Atme aus.
-Länger als du einatmest.
+  "2027-02-11": ["NERVENSYSTEM · ATMUNG · LOSLASSEN · MADEROTHERAPIE MAINZ · AUSZEIT FÜR FRAUEN", `Atme aus. Etwas länger, als du einatmest.
+Das sage ich auf meiner Liege oft ganz leise zu dir.
 
 Und dann spürst du es.
-Dein Herzschlag wird langsamer.
-Deine Muskeln hören auf, sich bereitzuhalten.
-Dein Nervensystem versteht: Ich bin sicher.
+Dein Herzschlag wird langsamer,
+deine Muskeln hören auf, sich bereitzuhalten,
+und dein Nervensystem versteht: Ich bin sicher.
 
 ${M}
-Meine Tools folgen deinem Atem.
-Mit jedem Ausatmen lässt du ein Stück mehr los.
-Und dein Körper schaltet vom Funktionieren ins Erholen.
+Meine Tools folgen deinem Atem,
+und mit jedem Ausatmen lässt du ein Stück mehr los,
+bis dein Körper vom Funktionieren ins Erholen wechselt.
 
-Das kannst du auch zuhause. Jetzt gleich.
+Das Schöne ist: Diesen Atemzug nimmst du mit nach Hause.
+Du kannst ihn jederzeit wiederfinden, auch jetzt gleich.
 
 Probier es aus und sag mir, wie es sich anfühlt.`],
-  "2027-02-12": ["SELBSTLIEBE · KÖRPERGEFÜHL · VALENTINSTAG · SPÜREN · AUSZEIT FÜR FRAUEN", `Schreib deinem Körper zum Valentinstag drei Sätze.
+  "2027-02-12": ["SELBSTLIEBE · KÖRPERGEFÜHL · VALENTINSTAG · SPÜREN · AUSZEIT FÜR FRAUEN", `Was wäre, wenn du deinem Körper zum Valentinstag drei Sätze schreibst?
+Nicht über ihn, sondern an ihn.
 
-Nicht über ihn. An ihn.
-
-Zum Beispiel:
+Vielleicht so:
 Danke, dass du mich trägst.
 Es tut mir leid, dass ich so selten zuhöre.
 Ich versuche es.
@@ -1187,294 +1155,279 @@ Vielleicht kommen dir beim Schreiben die Tränen.
 Das darf sein.
 
 Auf meiner Liege spüre ich oft, wie lange ein Körper nur benutzt wurde.
-Und wie viel sich verändert, wenn du anfängst, ihm zuzuhören.
+Und wie viel sich verändert, wenn du anfängst, ihm zuzuhören,
+manchmal schon in einem einzigen Atemzug.
 
-Du musst die Sätze niemandem zeigen. Aber du darfst.
+Du musst diese Sätze niemandem zeigen.
+Aber dein Körper wird sie spüren.
 
-Wenn du magst, schreib mir einen deiner Sätze 🤍`],
+Wenn du magst, schreib mir einen deiner Sätze. 🤍`],
   "2027-02-13": ["ERSCHÖPFUNG · TIEFER SCHLAF · ABSCHALTEN · NERVENSYSTEM · MADEROTHERAPIE MAINZ", `Du bist so müde und scrollst trotzdem noch eine Stunde.
+Weil es die einzige Stunde am Tag ist, in der niemand etwas von dir will.
 
-Weil das die einzige Stunde am Tag ist, die niemand von dir will.
 Ich verstehe dich so gut.
-
-Aber du liegst da, und du kommst nicht zur Ruhe.
-Das Licht, die vielen Bilder, alles hält dich wach.
-Und am nächsten Morgen bist du noch müder.
+Aber dann liegst du da und kommst nicht zur Ruhe,
+das Licht und die vielen Bilder halten dich wach,
+und am nächsten Morgen bist du noch müder als vorher.
 
 Auf meiner Liege bekommst du diese Stunde zurück.
 ${M}
-Keine Bilder. Kein Licht. Nur langsame Bewegungen und dein Atem.
-Bis du spürst, wie sich echte Ruhe anfühlt.
+Keine Bilder, kein Licht, nur langsame Bewegungen und dein Atem,
+bis du spürst, wie sich echte Ruhe anfühlt.
 
-Vielleicht holst du dir diese Stunde ab morgen früher. Ohne Bildschirm.
+Vielleicht ist es gar nicht die Zeit am Handy, die dir fehlt.
+Vielleicht ist es nur eine Stunde, die wirklich dir gehört.
 
 Ertappt? Ein 🙈 reicht.`],
   "2027-02-14": ["VALENTINSTAG · SELBSTLIEBE · ANKOMMEN · AUSZEIT FÜR FRAUEN · MADEROTHERAPIE MAINZ", `Ein Brief zum Valentinstag. An dich.
 
 Liebe du,
-heute geht es überall um Liebe für jemand anderen.
-Blumen. Karten. Tische für zwei.
+heute geht es überall um die Liebe zu jemand anderem,
+um Blumen, Karten und Tische für zwei.
 
 Ich wünsche dir, dass ein kleiner Teil davon heute bei dir bleibt.
+Nicht als großes Gefühl,
+sondern als ein Moment, in dem du freundlich zu dir bist.
+Eine Tasse Tee, die du trinkst, solange sie noch warm ist.
+Ein Abend, an dem du einfach früher ins Bett gehst.
 
-Nicht als großes Gefühl.
-Als ein Moment, in dem du freundlich zu dir bist.
-Eine Tasse Tee, die du warm trinkst.
-Ein Abend, an dem du früher ins Bett gehst.
+Ich sehe auf meiner Liege so oft, wie viel Liebe du gibst,
+und wie wenig davon bei dir selbst ankommt.
 
-Spür heute mal hin, was dir gut tut.
-Du bist es wert. Einfach so.
+Spür heute einmal hin, was dir gut tut.
+Du bist es wert. Einfach so. 🤍`],
+  "2027-02-15": ["NEIN SAGEN · GRENZEN · LOSLASSEN · NERVENSYSTEM · MADEROTHERAPIE MAINZ", `Du sagst Ja,
+und im selben Moment spürst du, wie sich dein Bauch zusammenzieht.
+Weil du eigentlich nicht mehr kannst.
 
-Ich denk heute an dich 🤍`],
-  "2027-02-15": ["NEIN SAGEN · GRENZEN · LOSLASSEN · NERVENSYSTEM · MADEROTHERAPIE MAINZ", `Ein Nein zu anderen ist oft ein Ja zu deinem Körper.
-
-Du sagst Ja.
-Und spürst im selben Moment, wie dein Bauch sich zusammenzieht.
-Weil du eigentlich nicht kannst.
-
-Dein Körper zahlt für jedes dieser Jas.
-Mit Müdigkeit. Mit festen Schultern. Mit kurzen Nächten.
+Dein Körper zahlt für jedes dieser Jas,
+mit Müdigkeit, mit festen Schultern, mit Nächten, die zu kurz sind.
+Ich spüre das oft unter meinen Händen, lange bevor du es mir erzählst.
 
 Auf meiner Liege musst du zu nichts Ja sagen.
 ${M}
-Langsam löse ich, was sich angesammelt hat.
-Und du spürst, wie es ist, wenn nichts von dir verlangt wird.
+Langsam löse ich, was sich angesammelt hat,
+und du spürst, wie es ist, wenn für eine Stunde nichts von dir verlangt wird.
 
-Ein Nein ist manchmal das Freundlichste, was du für dich tun kannst.
+Ein Nein zu anderen ist manchmal das Freundlichste,
+was du für deinen Körper tun kannst.
 
 Wem hast du diese Woche schon Nein gesagt?`],
-  "2027-02-16": ["MADEROTHERAPIE MAINZ · SICHERHEIT · VERTRAUEN · LOSLASSEN · AUSZEIT FÜR FRAUEN", `Stopp ist bei mir kein schwieriges Wort.
-
-Vielleicht kennst du das:
+  "2027-02-16": ["MADEROTHERAPIE MAINZ · SICHERHEIT · VERTRAUEN · LOSLASSEN · AUSZEIT FÜR FRAUEN", `Vielleicht kennst du das.
 Es ist dir zu viel, aber du sagst nichts.
-Du hältst einfach aus.
-So wie immer.
+Du hältst einfach aus, so wie immer.
 
 Bei mir musst du das nicht.
-Ein Wort reicht, und ich halte an.
-Ohne Diskussion. Ohne Augenrollen.
+Stopp ist auf meiner Liege kein schwieriges Wort.
+Ein Wort reicht, und ich halte an, ohne Diskussion und ohne dass du dich erklären musst.
 
 ${M}
-Ich frage nach. Ich höre hin.
-Und genau darum kannst du loslassen.
+Ich frage nach, ich höre hin,
+und genau deshalb kannst du loslassen.
 
-Denn dein Körper lässt nur los, wenn er weiß, dass er gehört wird.
+Denn dein Körper lässt nur dann los, wenn er weiß, dass er gehört wird.
+Und manchmal ist das das erste Mal seit Langem,
+dass jemand wirklich darauf wartet, was du brauchst.
 
 Fällt es dir schwer, Stopp zu sagen?`],
-  "2027-02-17": ["NEIN SAGEN · GRENZEN · NERVENSYSTEM · SPÜREN · SELBSTFÜRSORGE", `Warum sich ein Nein für dich wie Herzklopfen anfühlt.
+  "2027-02-17": ["NEIN SAGEN · GRENZEN · NERVENSYSTEM · SPÜREN · SELBSTFÜRSORGE", `Du willst Nein sagen.
+Dein Mund wird trocken, dein Bauch zieht sich zusammen,
+und am Ende sagst du doch wieder Ja.
 
-Du willst es sagen.
-Dein Mund wird trocken.
-Dein Bauch zieht sich zusammen.
-Und am Ende sagst du doch Ja.
+Wenn du jahrelang gelernt hast, es allen recht zu machen,
+kennt dein Körper das Nein einfach nicht.
+Er reagiert mit Unruhe, mit Herzklopfen, mit diesem Ziehen im Bauch.
 
-Wenn du jahrelang gelernt hast, gefällig zu sein, kennt dein Körper das Nein einfach nicht.
-Er reagiert mit Unruhe.
-
-Das heißt nicht, dass es falsch ist.
+Das heißt nicht, dass dein Nein falsch ist.
 Es heißt nur, dass es neu ist.
 
-Fang klein an. Mit einem Nein, das nicht viel kostet.
-Und spür danach in deinen Körper.
+Fang ganz klein an, mit einem Nein, das nicht viel kostet,
+und spür danach in deinen Körper hinein.
 
 Vielleicht ist da Herzklopfen.
-Und darunter ganz leise: Erleichterung.
+Und darunter, ganz leise, Erleichterung.
 
-Speicher dir das für dein nächstes Nein 🤍`],
+Speicher dir das für dein nächstes Nein. 🤍`],
   "2027-02-18": ["NEIN SAGEN · GRENZEN · SELBSTFÜRSORGE · LOSLASSEN · AUSZEIT FÜR FRAUEN", `Nein sagen fühlt sich für dich an wie unhöflich sein?
+Ich verstehe das so gut.
+Und ich möchte dir zeigen, dass es auch anders geht.
 
-Ist es nicht.
+In diesen Folien findest du fünf Sätze,
+die freundlich bleiben und trotzdem klar sind.
 
-Hier sind fünf Sätze, die freundlich bleiben und trotzdem klar sind.
+Lies sie einmal laut
+und spür, welcher sich nach dir anfühlt.
+Vielleicht probierst du genau den diese Woche aus.
 
-Lies sie laut.
-Spür, welcher sich nach dir anfühlt.
-Und probier ihn diese Woche aus.
+Speicher dir die Sätze für den nächsten Moment, in dem du eigentlich Nein meinst. 🤍`],
+  "2027-02-19": ["RUHE · NERVENSYSTEM · ERSCHÖPFUNG · LOSLASSEN · MADEROTHERAPIE MAINZ", `Du liegst endlich auf dem Sofa,
+und sofort meldet sich das schlechte Gewissen.
+Die Wäsche, die Mails, die Nachricht, die du noch nicht beantwortet hast.
 
-Speicher dir die Sätze für den nächsten Moment, in dem du eigentlich Nein meinst 🤍`],
-  "2027-02-19": ["RUHE · NERVENSYSTEM · ERSCHÖPFUNG · LOSLASSEN · MADEROTHERAPIE MAINZ", `Du liegst endlich auf dem Sofa, und sofort meldet sich das schlechte Gewissen?
-
-Die Wäsche.
-Die Mails.
-Die Nachricht, die du noch nicht beantwortet hast.
-
-Das Gewissen ist so laut, weil Ruhe für dich ungewohnt ist.
-Dein Körper hat gelernt, dass Stillstand nicht erlaubt ist.
+Es ist so laut, weil Ruhe für dich ungewohnt ist.
+Dein Körper hat irgendwann gelernt, dass Stillstand nicht erlaubt ist.
 
 Auf meiner Liege darfst du das neu lernen.
 ${M}
-Langsam. Gleichmäßig.
-Bis die Gedanken leiser werden.
-Und nur noch dein Atem da ist.
-Du lässt los.
+Langsam und gleichmäßig, bis die Gedanken leiser werden
+und irgendwann nur noch dein Atem da ist.
+
+Und vielleicht merkst du danach,
+dass du eine ganze Stunde lang nicht an deine Liste gedacht hast.
 
 Bleib heute trotzdem liegen.
 Fünf Minuten länger, als es sich gut anfühlt.
-
-Du darfst.
-
-Bleibst du heute liegen? 🛋️`],
+Du darfst.`],
   "2027-02-20": ["BAUCH ENTSPANNEN · NERVENSYSTEM · ABSCHALTEN · MADEROTHERAPIE MAINZ · LOSLASSEN", `Dein Handy vibriert, und dein Bauch zieht sich zusammen.
-
-Noch bevor du weißt, wer schreibt.
-Noch bevor du hinschaust.
+Noch bevor du weißt, wer schreibt, noch bevor du überhaupt hinschaust.
 
 Dein Körper ist auf ständige Erreichbarkeit eingestellt.
-Jeder Ton ein kleines: Achtung.
-Und dein Bauch hält fest. Den ganzen Tag.
+Jeder Ton ist ein kleines Achtung,
+und dein Bauch hält fest, den ganzen Tag.
 
 Auf meiner Liege ist das Handy weit weg.
 ${M}
-Ich arbeite ganz behutsam an deinem Bauch.
-Langsame, kreisende Bewegungen.
-Dein Atem fließt wieder bis tief nach unten.
-Und dein Bauch darf loslassen.
+Ich arbeite ganz behutsam an deinem Bauch, mit langsamen, kreisenden Bewegungen,
+und dein Atem fließt wieder bis tief nach unten.
 
-Danach fühlt er sich frei an. Warm. Wieder ein Teil von dir.
+Und dann spüre ich, wie dein Bauch unter meinen Händen warm wird und nachgibt.
+Als hätte er nur darauf gewartet, endlich nicht mehr bereit sein zu müssen.
 
-Probier heute eine Stunde Flugmodus. Und spür, was dein Bauch dazu sagt.
+Probier heute eine Stunde Flugmodus und spür, was dein Bauch dazu sagt. ✈️`],
+  "2027-02-21": ["SONNTAGSRITUAL · ATMUNG · ANKOMMEN · SELBSTFÜRSORGE · AUSZEIT FÜR FRAUEN", `Mach heute Morgen einmal das Fenster auf.
 
-Schaffst du eine Stunde? ✈️`],
-  "2027-02-21": ["SONNTAGSRITUAL · ATMUNG · ANKOMMEN · SELBSTFÜRSORGE · AUSZEIT FÜR FRAUEN", `Fenster auf. Kalte Luft. Drei Atemzüge.
+Die Luft ist kalt auf deiner Haut,
+und für einen Moment ist alles ganz klar.
 
-Du stehst am Fenster.
-Die Luft ist kalt auf deiner Haut.
-Und für einen Moment ist alles ganz klar.
-
-Einatmen.
-Ausatmen.
-Noch zweimal.
+Atme ein.
+Atme aus.
+Und noch zweimal.
 
 Mehr braucht es manchmal nicht, damit dein Körper merkt:
 Ich bin da. Ich bin angekommen.
 
+Ich liebe diese kleinen Momente,
+weil sie dir zeigen, dass Ruhe nicht weit weg ist.
+Sie wartet manchmal nur hinter einem offenen Fenster.
+
 Dann darf die Woche kommen.
 
 Machst du heute mit?`],
-  "2027-02-22": ["MADEROTHERAPIE MAINZ · LYMPHAKTIVIERUNG MAINZ · ERSCHÖPFUNG · LEICHTIGKEIT · AUSZEIT FÜR FRAUEN", `Die Tage werden länger, und du wirst trotzdem nicht wacher?
+  "2027-02-22": ["MADEROTHERAPIE MAINZ · LYMPHAKTIVIERUNG MAINZ · ERSCHÖPFUNG · LEICHTIGKEIT · AUSZEIT FÜR FRAUEN", `Draußen wird es endlich heller,
+und drinnen fühlst du dich immer noch wie im Januar.
+Du fragst dich, warum du einfach nicht hinterherkommst.
 
-Draußen wird es hell.
-Drinnen fühlst du dich noch wie im Januar.
-Und du fragst dich, warum du nicht hinterherkommst.
+Dein Rhythmus braucht ein paar Wochen, um sich umzustellen.
+Der Winter steckt noch in dir, im Schlaf, im Atem, in deinen Beinen.
+Ich spüre das gerade oft auf meiner Liege.
 
-Dein Rhythmus braucht ein paar Wochen, um umzustellen.
-Der Winter steckt noch in dir.
-Im Schlaf. Im Atem. In deinen Beinen.
-
-Auf meiner Liege helfe ich deinem Körper, ganz sanft aufzuwachen.
+Ich helfe deinem Körper, ganz sanft aufzuwachen.
 ${M}
-Deine Lymphe kommt in Fluss.
-Dein Atem wird tiefer.
+Deine Lymphe kommt in Fluss, dein Atem wird tiefer,
+und du spürst, wie viel leichter du sein kannst.
 
-Und du spürst, wie viel leichter du sein kannst.
-
-Geh raus, so oft es geht. Der Frühling wartet auf dich.
+Du musst nicht schon Frühling sein, nur weil draußen Frühling ist.
+Du darfst langsam nachkommen.
 
 Wie wach fühlst du dich gerade, von 1 bis 10?`],
   "2027-02-23": ["MADEROTHERAPIE MAINZ · HOLZMASSAGE MAINZ · LOSLASSEN · NERVENSYSTEM · AUSZEIT FÜR FRAUEN", `Dieses Holz nehme ich fast bei jeder Behandlung.
+Vielleicht hast du es schon auf deinem Rücken gespürt,
+ganz am Anfang, wenn du noch nicht ganz da bist.
 
-Vielleicht hast du es schon auf deinem Rücken gespürt.
-Ganz am Anfang.
-Wenn du noch nicht ganz da bist.
-
-Es liegt am besten in meiner Hand.
-Und ich spüre damit am genauesten, wo du gerade festhältst.
+Es liegt am besten in meiner Hand,
+und ich spüre damit am genauesten, wo du gerade festhältst.
 
 ${M}
-Langsam gleitet es über deinen Rücken.
-Ich spüre, wo es fest ist und wo du schon nachgibst.
-Und dein Nervensystem bekommt das Signal: Du darfst loslassen.
+Langsam gleitet es über deinen Rücken,
+und ich merke, wo es noch fest ist und wo du schon nachgibst.
 
-Jede hat so ein Lieblingsstück. Das ist meins.
+Ich glaube, jede von uns hat so ein Lieblingsstück,
+etwas, das sich einfach richtig anfühlt.
+Das hier ist meins.
+Und vielleicht ist es auch ein kleines bisschen deins, ohne dass du es wusstest.
 
 Hättest du gedacht, dass es so eins gibt?`],
-  "2027-02-24": ["NERVENSYSTEM · FRÜHLING · LOSLASSEN · SELBSTFÜRSORGE · AUSZEIT FÜR FRAUEN", `Frühjahrsputz für dein Nervensystem: drei Dinge zum Aussortieren.
+  "2027-02-24": ["NERVENSYSTEM · FRÜHLING · LOSLASSEN · SELBSTFÜRSORGE · AUSZEIT FÜR FRAUEN", `Frühjahrsputz, aber diesmal für dein Nervensystem.
 
 Eine Benachrichtigung, die dich jeden Tag stört.
-Ein Termin in der Woche, der nur aus Gewohnheit da ist.
-Ein Satz, den du dir ständig sagst und der nicht stimmt.
+Ein Termin in der Woche, der nur noch aus Gewohnheit da ist.
+Ein Satz, den du dir ständig sagst und der einfach nicht stimmt.
 
-Du spürst sie, diese kleinen Störungen.
-Einzeln nicht schlimm.
-Zusammen machen sie dich müde.
+Einzeln sind sie nicht schlimm.
+Aber zusammen machen sie dich müde, Tag für Tag.
 
 Wenn du drei davon gehen lässt, wird es ruhiger in dir.
-Nicht sofort. Aber spürbar.
+Nicht sofort, aber spürbar.
 
-Loslassen darf auch klein sein.
+Loslassen muss nicht groß sein.
+Manchmal beginnt es mit einem einzigen Häkchen in den Einstellungen.
 
 Was sortierst du als Erstes aus?`],
-  "2027-02-25": ["FRÜHLINGSRITUAL · SELBSTFÜRSORGE · RITUALE FÜR DICH · ANKOMMEN · AUSZEIT FÜR FRAUEN", `Der Frühling kommt nicht über Nacht. Du auch nicht.
+  "2027-02-25": ["FRÜHLINGSRITUAL · SELBSTFÜRSORGE · RITUALE FÜR DICH · ANKOMMEN · AUSZEIT FÜR FRAUEN", `Der Frühling kommt nicht über Nacht. Und du auch nicht.
 
-Vielleicht spürst du schon, dass sich etwas bewegen will.
-Aber du weißt nicht, wo anfangen.
+Vielleicht spürst du schon, dass sich in dir etwas bewegen will,
+aber du weißt noch nicht, wo du anfangen sollst.
 
-Vier Wochen.
-Jede Woche ein kleiner Schritt.
-Mehr nicht.
+In diesen Folien findest du vier Wochen mit je einem kleinen Schritt.
+Kein Programm und kein Muss,
+nur eine Einladung, langsam wieder in deinem Körper anzukommen.
 
-Kein Programm. Kein Muss.
-Nur eine Einladung, langsam wieder in deinem Körper anzukommen.
+Speicher dir das und fang am Montag an. 🤍`],
+  "2027-02-26": ["MADEROTHERAPIE MAINZ · ERSTER SCHRITT · OSÉA FIRST TOUCH · ANKOMMEN · AUSZEIT FÜR FRAUEN", `Vielleicht überlegst du schon seit Wochen, ob du zu mir kommst.
+Du hast mein Profil gespeichert, eine Nachricht angefangen und wieder gelöscht.
 
-Speicher dir das und fang am Montag an 🤍`],
-  "2027-02-26": ["MADEROTHERAPIE MAINZ · ERSTER SCHRITT · OSÉA FIRST TOUCH · ANKOMMEN · AUSZEIT FÜR FRAUEN", `Du überlegst seit Wochen, ob du kommst? Das passiert, wenn du mir schreibst.
-
-Du schreibst mir.
-Ich antworte dir persönlich.
-Wir finden zusammen einen Termin, in Ruhe.
-
+Darum erzähle ich dir, was passiert, wenn du mir schreibst.
+Ich antworte dir persönlich,
+und wir finden in Ruhe einen Termin, der zu dir passt.
 Vorher bekommst du ein paar Fragen, damit ich dich ein bisschen kennenlerne.
 Mehr nicht.
 
 Und dann liegst du auf meiner Liege.
 ${M}
-Ich beginne langsam.
-Dein Atem wird tiefer.
-Und du lässt los, was du so lange gehalten hast.
+Ich beginne langsam, dein Atem wird tiefer,
+und du lässt los, was du so lange gehalten hast.
 
-Und irgendwann merkst du:
-Das Überlegen hat länger gedauert als das Ankommen.
+Und irgendwann merkst du,
+dass das Überlegen viel länger gedauert hat als das Ankommen.
 
-Hast du noch eine Frage, bevor du schreibst? Stell sie mir hier in den Kommentaren 🤍`],
-  "2027-02-27": ["SCHWERE BEINE · LYMPHAKTIVIERUNG MAINZ · MADEROTHERAPIE MAINZ · LEICHTIGKEIT · FRÜHLING", `Die ersten warmen Tage, und dein Körper fühlt sich noch wie Winter an.
-
-Die Sonne ist da.
-Alle sind draußen.
-Und deine Beine sind schwer, dein Kopf ist müde.
+Hast du noch eine Frage, bevor du schreibst? Stell sie mir gern hier. 🤍`],
+  "2027-02-27": ["SCHWERE BEINE · LYMPHAKTIVIERUNG MAINZ · MADEROTHERAPIE MAINZ · LEICHTIGKEIT · FRÜHLING", `Die ersten warmen Tage sind da, alle sind draußen,
+und du fühlst dich, als wärst du noch mitten im Winter.
+Deine Beine sind schwer, und dein Kopf ist müde.
 
 Nach Monaten mit wenig Bewegung braucht dein Körper Zeit.
 Das ist kein Rückstand.
-Er braucht einfach etwas länger.
+Er braucht einfach etwas länger als der Kalender.
 
 Auf meiner Liege darf er nachkommen.
 ${M}
-Vom Knöchel aufwärts, in einem ruhigen Rhythmus.
-Deine Beine werden leichter. Dein Atem tiefer.
-Und du spürst, wie du loslässt.
+Ich arbeite vom Knöchel aufwärts, in einem ruhigen Rhythmus,
+bis deine Beine leichter werden und dein Atem tiefer.
 
-Und du gehst raus in den Frühling.
-Mit Beinen, die dich wieder tragen.
+Und wenn du danach hinausgehst in die Sonne,
+merkst du vielleicht, dass deine Beine dich wieder tragen,
+statt dass du sie tragen musst.
 
 Fühlst du dich schon nach Frühling? 🌱`],
   "2027-02-28": ["MADEROTHERAPIE MAINZ · AUSZEIT FÜR FRAUEN · FRÜHLING · ANKOMMEN · LOSLASSEN", `Ein Brief für den Übergang in den Frühling.
 
 Liebe du,
-wir haben den Winter zusammen geschafft.
-Die stillen Nächte. Den langen Januar. Die grauen Wochen.
+wir haben diesen Winter zusammen geschafft.
+Die stillen Nächte, den langen Januar, die grauen Wochen.
 
-Ich hoffe, du hast in dieser Zeit ein paar Momente gefunden, die nur dir gehört haben.
-
-Und wenn nicht: Das ist okay.
+Ich hoffe, du hast in dieser Zeit ein paar Momente gefunden,
+die nur dir gehört haben.
+Und wenn nicht, dann ist das auch in Ordnung.
 Der Frühling ist ein guter Anfang.
 
 Auf meiner Liege bist du jederzeit willkommen.
 ${M}
-Langsam. In deinem Tempo.
-Damit du leichter in die neue Jahreszeit gehst.
+Langsam und in deinem Tempo,
+damit du leichter in die neue Jahreszeit gehst.
 
-Ich bin da.
+Ich bin da, wenn du so weit bist.
 
-Kommentiere ANKOMMEN, und ich schicke dir meinen kostenlosen Guide.`],
+Wenn du ganz klein anfangen magst, kommentiere ANKOMMEN, und ich schicke dir meinen kostenlosen Guide. 🤍`],
 };
 
 // Fertige Caption: Text + fester Abschluss + Keywords. Hashtags nur, wenn in den Einstellungen eingeschaltet.
