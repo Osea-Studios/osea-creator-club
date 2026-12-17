@@ -1,5 +1,5 @@
 import { openPublish } from "./publish.js";
-import { CAROUSELS, PLAN, PLAN_WEEKS, POSTED_HOOKS, FIXED_DATES, planCaption, planHow, similar } from "./ready.js";
+import { CAROUSELS, PLAN, PLAN_WEEKS, POSTED_HOOKS, FIXED_DATES, DROPPED, planCaption, planHow, similar } from "./ready.js";
 import { CAPTION_END, suggestKeywords, tagsFor } from "./profil.js";
 // Teil 3: Karussell-Studio und Planer. Alles bleibt auf dem Gerät (IndexedDB über die Helfer aus app.js).
 const $ = (id) => document.getElementById(id);
@@ -426,7 +426,7 @@ async function loadReady(silent) {
   }
   const posted = await postedLines();
   for (const p of PLAN) {
-    const id = "rp2-" + p.date; if (list.some(x => x.id === id)) continue;
+    const id = "rp2-" + p.date; if (DROPPED.has(p.date) || list.some(x => x.id === id)) continue;
     const c = p.car && CAROUSELS.find(x => x.id === p.car);
     list.push({ id, date: p.date, time: "18:00", title: p.title, kind: p.kind, status: c ? "Fertig" : "Idee", goal: p.goal, hook: p.hook || "", week: p.week,
       how: planHow(p), note: planCaption(p, st.captionEnd, tagsFor(st)), ref: c ? "car:" + c.id : "", media: [] }); addP++;
@@ -440,7 +440,21 @@ async function loadReady(silent) {
       if (p) { e.note = planCaption(p, st.captionEnd, tagsFor(st)); e.how = planHow(p); }
     }
   }
-  await h.kvPut("carousels", have); await savePlan(list); await h.kvPut("planV2", true); await h.kvPut("planV3", true); await h.kvPut("planVer", 12);
+  // 17.12.: Rücken-Post hat Sevda schon woanders gepostet -> raus und in „Schon gepostet“. Kakao ohne Werbung, neue Test-Caption 18.12.
+  if (((await h.kvGet("planVer")) || 0) < 13) {
+    const ow = (e) => e.orig || e.date;
+    const gone = list.filter(e => DROPPED.has(ow(e)) && /^(rp2?|ready)-/.test(e.id) && !(e.media && e.media.length));
+    list = list.filter(e => !gone.includes(e));
+    const own = String((await h.kvGet("posted")) || "").split("\n").map(x => x.trim()).filter(Boolean);
+    for (const d of DROPPED) { const p = PLAN.find(x => x.date === d); if (p && p.hook && !own.includes(p.hook)) own.push(p.hook); }
+    await h.kvPut("posted", own.join("\n"));
+    for (const e of list) {
+      const p = PLAN.find(x => x.date === ow(e));
+      if (!p || !["2026-12-16", "2026-12-18"].includes(p.date) || !(/^(rp2?|ready)-/.test(e.id) || e.title === p.title)) continue;
+      e.note = planCaption(p, st.captionEnd, tagsFor(st)); e.how = planHow(p); e.goal = p.goal;
+    }
+  }
+  await h.kvPut("carousels", have); await savePlan(list); await h.kvPut("planV2", true); await h.kvPut("planV3", true); await h.kvPut("planVer", 13);
   if (!silent) { const first = new Date(PLAN[0].date); month = new Date(first.getFullYear(), first.getMonth(), 1); }
   await drawMonth();
   const dups = list.filter(e => e.id.startsWith("rp2-") && dupOf(e, posted)).length;
@@ -456,7 +470,7 @@ const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0
 export async function openPlanner(prefill) {
   h.show("plan");
   if (!month) { const d = new Date(); month = new Date(d.getFullYear(), d.getMonth(), 1); }
-  if (((await h.kvGet("planVer")) || 0) < 12) await loadReady(true);
+  if (((await h.kvGet("planVer")) || 0) < 13) await loadReady(true);
   await catchUp();
   $("postedList").value = (await h.kvGet("posted")) || "";
   await drawMonth();

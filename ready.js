@@ -152,8 +152,8 @@ const WEEKS = [
       "Du hast dazu schon einen fertigen Post. Füg ihn einfach hier hinzu.\nSonst: " + ICH + " Tools langsam am unteren Rücken.",
       ["Stundenlang sitzen. Kinder auf der Hüfte. Heben, tragen, aushalten.", "Dein unterer Rücken und dein Becken machen das alles mit, oft ohne dass du es merkst.", "Mit meinen Tools arbeite ich hier besonders langsam. Damit das Gewebe nachgeben kann, statt sich zu wehren."],
       "Wo sitzt es bei dir: Rücken, Becken oder Hüfte?"),
-    t("Zeremonieller Kakao", "Einladung", "Zeremonieller Kakao ist kein heißer Kakao.", "was ist zeremonieller kakao?",
-      ["Er wird aus ganzen Kakaobohnen gemacht, kaum verarbeitet, ohne Zucker.", "Er schmeckt herb. Man trinkt ihn langsam, nicht nebenbei.", "Für mich ist er ein Ritual: ein Moment, in dem du dich fragst, wofür du heute hier bist.", "Am 19. und 20.12. trinken wir ihn gemeinsam bei meinen Rauhnächte-Abenden in Mainz."],
+    t("Zeremonieller Kakao", "Nähe", "Zeremonieller Kakao ist kein heißer Kakao.", "was ist zeremonieller kakao?",
+      ["Er wird aus ganzen Kakaobohnen gemacht, kaum verarbeitet, ohne Zucker.", "Er schmeckt herb. Man trinkt ihn langsam, nicht nebenbei.", "Für mich ist er ein Ritual: ein Moment, in dem du dich fragst, wofür du heute hier bist."],
       "Schreib mir KAKAO, wenn du noch dabei sein magst."),
     c("r2-faq", "Fertig gestaltet in deinem hellen Marken-Look. Bitte einmal lesen, ob die Antworten zu deinem Ablauf passen."),
     v("Studio-Vorbereitung", "Nähe", "Was ich mache, während du noch auf dem Weg zu mir bist.", "während du noch unterwegs bist",
@@ -424,7 +424,9 @@ function spokenHow(x, date) {
 
 // Hashtags nur, wenn tg übergeben wird (Einstellung „Hashtags anhängen“). Standard: keine.
 // Beiträge, die an ihren Tag gebunden sind (Feiertage, Rauhnächte, Wochentag, Jahreszeit). Sie rutschen nicht nach hinten.
-export const FIXED_DATES = new Set(["2026-12-16", "2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26",
+// Sevda hat diese Themen schon über ihr anderes Projekt gepostet (15.12. unterer Rücken am 16.12.): nicht mehr einplanen
+export const DROPPED = new Set(["2026-12-15"]);
+export const FIXED_DATES = new Set(["2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26",
   "2026-12-28", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03", "2027-01-04", "2027-01-06", "2027-01-08", "2027-01-31", "2027-02-05", "2027-02-06", "2027-02-07",
   "2027-02-08", "2027-02-09", "2027-02-10", "2027-02-12", "2027-02-14", "2027-02-21", "2027-02-22", "2027-02-24", "2027-02-25", "2027-02-27", "2027-02-28"]);
 export function readyCaption(lines, cta, hook, end = CAPTION_END, kw = KEYWORDS_TEXT, tg = "") {

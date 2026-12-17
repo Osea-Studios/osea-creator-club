@@ -122,7 +122,7 @@ Wenn du danach aufstehst, stehst du anders.
 Aufrechter, ruhiger, ein bisschen mehr bei dir.
 Und manchmal merkst du erst in diesem Moment,
 wie lange du alles allein getragen hast.`],
-  "2026-12-16": ["KAKAOZEREMONIE MAINZ · RAUHNÄCHTE MAINZ · ANKOMMEN · LOSLASSEN · AUSZEIT FÜR FRAUEN", `Als ich bei meiner Ausbildung das erste Mal zeremoniellen Kakao getrunken habe,
+  "2026-12-16": ["ZEREMONIELLER KAKAO · KAKAO MAINZ · ANKOMMEN · VERBUNDENHEIT · AUSZEIT FÜR FRAUEN", `Als ich bei meiner Ausbildung das erste Mal zeremoniellen Kakao getrunken habe,
 habe ich etwas gespürt, das ich so nicht erwartet hatte.
 
 Ich hielt die warme Tasse in beiden Händen,
@@ -130,23 +130,21 @@ und plötzlich war da nichts anderes mehr.
 Kein Handy, keine Liste, kein Gedanke an morgen.
 Nur ich. Und dieser Moment.
 
-Zeremonieller Kakao ist kein heißer Kakao zum Nebenbei-Trinken.
-Er ist herb, ehrlich und langsam.
-Er wärmt dich von innen und holt dich zurück in deinen Körper.
-Genau dorthin, wo ich dich auch auf meiner Liege hinbegleite.
+Ich habe mich verbunden gefühlt.
+Mit mir, mit meinem Körper
+und mit Mutter Natur, aus der diese kleine Bohne kommt.
 
-Seitdem wollte ich dieses Gefühl mit dir teilen.
-Und jetzt ist es so weit.
+Was genau in diesem Moment in mir passiert ist,
+behalte ich noch ein bisschen für mich.
+Manche Dinge muss man selbst erleben.
 
-Am Samstag, 19.12., trinken wir ihn gemeinsam bei meinem Rauhnächte-Abend in Mainz.
-Bei Kerzenlicht, in Stille, mit Frauen, die sich vielleicht noch nicht kennen
-und am Ende des Abends trotzdem verbunden sind.
-Wir schauen zurück, lassen los, was dich beschwert hat,
-und schreiben deine 13 Wünsche für das neue Jahr.
+Nur so viel:
+Es war eine ganz besondere Erfahrung für mich.
+Und sie begleitet mich bis heute,
+auch auf meiner Liege, wenn ich dich langsam zurück in deinen Körper begleite.
 
-Es gibt noch wenige Plätze.
-Wenn du spürst, dass dieser Abend für dich ist,
-schreib mir einfach per DM oder WhatsApp. 🤍`],
+Vielleicht kennst du so einen Moment.
+In dem du plötzlich einfach nur da bist. 🤍`],
   "2026-12-17": ["MADEROTHERAPIE MAINZ · ERSTE BEHANDLUNG · VERTRAUEN · ANKOMMEN · AUSZEIT FÜR FRAUEN", `Was ziehe ich an?
 Muss ich reden?
 Was, wenn ich einschlafe?
@@ -163,25 +161,30 @@ Und dann darfst du einfach liegen.
 Ankommen. Spüren. Loslassen.
 
 Welche Frage fehlt dir noch? Schreib sie mir in die Kommentare.`],
-  "2026-12-18": ["MADEROTHERAPIE MAINZ · ANKOMMEN · AUSZEIT FÜR FRAUEN · LOSLASSEN · NERVENSYSTEM", `Was ich mache, während du noch auf dem Weg zu mir bist.
+  "2026-12-18": ["MADEROTHERAPIE MAINZ · ANKOMMEN · ZEIT FÜR DICH · NERVENSYSTEM · AUSZEIT FÜR FRAUEN", `Kurz bevor du klingelst, wird es in meinem Studio ganz still.
 
-Du parkst gerade noch.
-Beantwortest schnell eine letzte Nachricht.
-Dein Kopf ist noch mitten im Tag.
+Ich lege meine Tools bereit, mache die Liege für dich fertig
+und denke einen Moment an dich.
+An das, was du mir beim letzten Mal erzählt hast.
+Oder, wenn du zum ersten Mal kommst,
+an das, was du mir vorher geschrieben hast.
 
-Und ich beziehe die Liege frisch.
-Lege meine Tools bereit.
-Zünde eine Kerze an. Setze Tee auf.
+Du bist zu dieser Zeit meistens noch unterwegs.
+Du suchst einen Parkplatz, tippst schnell die letzte Nachricht,
+und dein Kopf ist noch mitten in deinem Tag.
 
-Und dann werde ich selbst still.
-Damit ich ganz bei dir sein kann, wenn du durch die Tür kommst.
+Das ist in Ordnung.
+Du musst nicht entspannt bei mir ankommen.
+Dafür bin ich da.
 
+Auf meiner Liege beginne ich erst, wenn du wirklich da bist.
 ${M}
-Ich beginne erst, wenn du angekommen bist.
-Langsam. Im Rhythmus deines Atems.
-Bis du spürst: Hier darf ich loslassen.
+Ich arbeite langsam, im Rhythmus deines Atems,
+bis ich spüre, wie dein Körper mir nach und nach vertraut.
 
-Alles ist bereit. Nur für dich.`],
+Und am Ende sehe ich es oft in deinen Augen.
+Du bereitest jeden Tag alles für alle anderen vor.
+Hier war einmal alles nur für dich bereit.`],
   "2026-12-19": ["KAKAOZEREMONIE MAINZ · RAUHNÄCHTE MAINZ · FRAUENABEND MAINZ · LOSLASSEN · AUSZEIT FÜR FRAUEN", `Heute Abend bleibt das Handy in der Tasche.
 
 Du kommst rein.
