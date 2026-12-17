@@ -413,7 +413,14 @@ const WEEKS = [
 ];
 const START = new Date(2026, 11, 14);
 const isoD = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-export const PLAN = WEEKS.flatMap((w, wi) => w.map((x, di) => { const d = new Date(START); d.setDate(START.getDate() + wi * 7 + di); const date = isoD(d); return { ...x, onscreen: ONSCREEN[date] || x.onscreen, date, week: wi }; }));
+export const PLAN = WEEKS.flatMap((w, wi) => w.map((x, di) => { const d = new Date(START); d.setDate(START.getDate() + wi * 7 + di); const date = isoD(d); return { ...x, how: spokenHow(x, date), onscreen: ONSCREEN[date] || x.onscreen, date, week: wi }; }));
+// Sprech-Text für Talking-Head-Reels kommt aus der aktuellen Caption (Sevdas Ton-Regeln), ohne Aufruf am Ende
+function spokenHow(x, date) {
+  if (!CAPS[date] || !String(x.how || "").startsWith(MIC)) return x.how;
+  const paras = CAPS[date][1].split(/\n\s*\n/).filter(p => !/(Kommentiere|Schreib mir|Schreib MIT|Speicher dir|Schick das|Teil das|Markier|Erzähl|Ein 🤍|Ein 🙈|Machst du|Schaffst du|Bleibst du|Wie war|Wie viel|Wie fühlt|Wie wach|Wann warst|Welche|Welches|Was war|Was sortierst|Wem |Worauf|Fällt es|Knirscht|Kennst du das\?|Hast du|Bist du|Fühlst du|Probier es aus|Magst du|Hättest du)/.test(p));
+  const extra = String(x.how).split("\n").slice(2).join("\n");
+  return `${MIC}\n„${paras.join(" ").replace(/\s*\n\s*/g, " ")}“` + (extra ? `\n${extra}` : "");
+}
 
 // Hashtags nur, wenn tg übergeben wird (Einstellung „Hashtags anhängen“). Standard: keine.
 // Beiträge, die an ihren Tag gebunden sind (Feiertage, Rauhnächte, Wochentag, Jahreszeit). Sie rutschen nicht nach hinten.
