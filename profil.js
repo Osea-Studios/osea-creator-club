@@ -236,7 +236,8 @@ Und wenn du dann aufstehst, siehst du mich an, und ich sehe es in deinen Augen:
 Dankbarkeit. Leichtigkeit. Ruhe.
 Ein Gefühl, das sich kaum beschreiben lässt. Man muss es spüren.`;
 // Aufbau, den Claude und die Vorlagen einhalten sollen
-export const CAPTION_RULES = `TON-REGELN FÜR JEDE OSÉA-CAPTION (von Sevda, genau so einhalten):
+export const CAPTION_RULES = `LEITSATZ (Sevda, 17.12.): Schreibe wie Sevda erzählt: aus einem echten Moment auf ihrer Liege oder aus ihrem eigenen Erleben, in fließenden, warmen Sätzen statt Stakkato, ehrlich (auch wenn etwas spürbar ist), mit einer leisen emotionalen Wendung am Ende, die die Leserin berührt und sich wiedererkennen lässt. Keine erfundenen Zitate.
+TON-REGELN FÜR JEDE OSÉA-CAPTION (von Sevda, genau so einhalten):
 1. GEFÜHL VOR ERKLÄRUNG: Jede Caption muss sich anfühlen, nicht nur informieren. Die Leserin soll sich wiedererkennen und berührt sein. Erst das Gefühl, dann kurz der Körper bzw. das Nervensystem. Wissen nur als ein, zwei Sätze, nie als Belehrung. Keine Ratgeber-Einstiege wie „Was viele nicht wissen“, „Wusstest du“, „Tipp“, „Fakt ist“.
 2. DIREKTE ANSPRACHE: Immer „du“, so als säße sie vor mir. Nie über „Frauen“ oder „sie“ erzählen. Ich-Sicht von Sevda: „auf meiner Liege“, „meine Tools“, „ich spüre“, „ich sehe es in deinen Augen“.
 3. AUFBAU (OSÉA-BOGEN): Davor: ein konkreter, ehrlicher Moment aus ihrem Alltag oder Gefühl. Auf der Liege: was ich tue und was sie dabei spürt (Tools, Rhythmus, Atem, Nervensystem fährt runter), mit dem Satz „Mit den Werkzeugen der Maderotherapie gestalte ich meine eigene, auf dich abgestimmte Behandlung.“ Danach: wie sie sich fühlt, wenn sie aufsteht (leicht, still, bei sich, dankbar). Mindestens ein Satz zu Ankommen, Spüren oder Loslassen. Wo es passt: Auch emotionale Blockaden dürfen sich lösen, nicht nur Gewebe (körperlich erklärt, nie esoterisch).

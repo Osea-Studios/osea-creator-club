@@ -76,64 +76,77 @@ export const ONSCREEN = {
 
 // Datum: [Keywords (Oséa-Sprache, mit Mainz), Text bis vor den festen Abschluss]
 export const CAPS = {
-  "2026-12-14": ["MADEROTHERAPIE MAINZ · ERSTE BEHANDLUNG · VERTRAUEN · LOSLASSEN · AUSZEIT FÜR FRAUEN", `Tut das weh?
-Du fragst es ganz leise.
-Kurz bevor du dich traust, auf meine Liege zu kommen.
+  "2026-12-14": ["MADEROTHERAPIE MAINZ · LOSLASSEN · NERVENSYSTEM · ANKOMMEN · AUSZEIT FÜR FRAUEN", `Fast jede Frau stellt mir diese Frage, bevor sie sich hinlegt.
+Tut das weh?
 
-Und ich verstehe dich.
-Du hast so lange ausgehalten.
-Da willst du nicht noch etwas aushalten müssen.
+Und ich verstehe sie so gut.
+Wenn du ein ganzes Jahr lang nur funktioniert hast,
+willst du nicht auch noch hier etwas aushalten müssen.
 
-Auf meiner Liege bestimmst du das Tempo.
-${M}
-Ich beginne langsam und frage dich, wie es sich anfühlt.
-Du spürst die Tools.
-Manchmal da, wo dein Körper schon lange festhält.
-Und mit jedem Atemzug lässt er ein Stück mehr los.
+Deshalb sage ich dir ganz ehrlich:
+Ja, es gibt Stellen, die du spürst.
+Dort, wo dein Körper lange festgehalten hat.
+Aber du bist nie allein damit.
+Ich frage dich, ich höre dir zu, und ich passe mich deinem Körper an.
 
-Wenn du aufstehst, ist da vor allem eins:
-Erleichterung.
-Dass du gekommen bist.
+Und dann passiert etwas, das ich jedes Mal wieder berührend finde:
+Irgendwann fragst du nicht mehr.
+Dein Atem wird tief, dein Bauch lässt los,
+und du merkst, dass du gerade zum ersten Mal seit Langem einfach nur da bist.
 
-Du bestimmst. Immer.`],
-  "2026-12-15": ["MADEROTHERAPIE MAINZ · RÜCKEN ENTSPANNEN · LOSLASSEN · AUSZEIT FÜR FRAUEN · ANKOMMEN", `Wenn du abends nicht mehr weißt, wie du sitzen sollst.
-Erst aufs Sofa. Dann aufs Bett. Dann wieder hoch.
-Und nichts fühlt sich richtig an.
+Manchmal kommen Tränen. Manchmal ein tiefes Ausatmen.
+Weil sich mit dem Gewebe auch das löst, was du so lange getragen hast.
 
-Dein unterer Rücken hat heute wieder alles mitgemacht.
-Das Sitzen. Das Kind auf der Hüfte. Das Heben und Tragen.
-Ohne dass ihn jemand gefragt hat.
+Und wenn du aufstehst, weißt du die Antwort selbst.
+Es hat nicht wehgetan.
+Es hat gutgetan.`],
+  "2026-12-15": ["MADEROTHERAPIE MAINZ · RÜCKEN ENTSPANNEN · LOSLASSEN · ANKOMMEN · AUSZEIT FÜR FRAUEN", `Es ist meistens am Abend.
+Du sitzt erst auf dem Sofa, dann auf dem Stuhl,
+dann stehst du doch wieder auf, weil sich nichts mehr richtig anfühlt.
 
-Auf meiner Liege bekommt er endlich Zeit.
-${M}
-Meine Tools bewegen sich hier besonders langsam.
-Ich spüre, wo du festhältst.
-Und dein Becken darf schwer werden, dein Atem sinkt tiefer.
+Ich kenne dieses Gefühl gut.
+Und ich sehe es oft schon, wenn du dich auf meine Liege legst
+und dein Rücken einfach nicht ankommen will.
 
-Wenn du aufstehst, stehst du anders.
-Aufrechter. Ruhiger. Bei dir.
+Dein unterer Rücken trägt so viel, ohne dass du es merkst.
+Das lange Sitzen, das Kind auf der Hüfte, das Heben und Tragen,
+und oft auch das, was du den ganzen Tag still aushältst.
 
-Und du merkst, wie lange du das gebraucht hast.`],
-  "2026-12-16": ["KAKAOZEREMONIE MAINZ · RAUHNÄCHTE MAINZ · FRAUENABEND MAINZ · ANKOMMEN · AUSZEIT FÜR FRAUEN", `Zeremonieller Kakao ist kein heißer Kakao.
+Auf meiner Liege bekommt genau dieser Bereich Zeit.
+Mit den Werkzeugen der Maderotherapie gestalte ich meine eigene, auf dich abgestimmte Behandlung.
+Ich arbeite dort ganz langsam, im Rhythmus deines Atems,
+und spüre, wie dein Becken nach und nach schwer wird
+und dein Körper aufhört, sich festzuhalten.
 
-Du hältst die Tasse in beiden Händen.
-Spürst die Wärme.
-Und merkst, wie dein Tag langsam von dir abfällt.
+Wenn du danach aufstehst, stehst du anders.
+Aufrechter, ruhiger, ein bisschen mehr bei dir.
+Und manchmal merkst du erst in diesem Moment,
+wie lange du alles allein getragen hast.`],
+  "2026-12-16": ["KAKAOZEREMONIE MAINZ · RAUHNÄCHTE MAINZ · ANKOMMEN · LOSLASSEN · AUSZEIT FÜR FRAUEN", `Als ich bei meiner Ausbildung das erste Mal zeremoniellen Kakao getrunken habe,
+habe ich etwas gespürt, das ich so nicht erwartet hatte.
 
-Er schmeckt herb und ehrlich.
-Man trinkt ihn nicht nebenbei.
-Man trinkt ihn, um anzukommen.
+Ich hielt die warme Tasse in beiden Händen,
+und plötzlich war da nichts anderes mehr.
+Kein Handy, keine Liste, kein Gedanke an morgen.
+Nur ich. Und dieser Moment.
 
-Für mich ist er ein Ritual.
-Ein Moment, in dem du dich fragst:
-Wofür bin ich heute hier?
+Zeremonieller Kakao ist kein heißer Kakao zum Nebenbei-Trinken.
+Er ist herb, ehrlich und langsam.
+Er wärmt dich von innen und holt dich zurück in deinen Körper.
+Genau dorthin, wo ich dich auch auf meiner Liege hinbegleite.
 
-Am 19. und 20.12. trinken wir ihn gemeinsam bei meinen Rauhnächte-Abenden in Mainz.
-Kerzen. Stille. Wünsche für dein neues Jahr.
+Seitdem wollte ich dieses Gefühl mit dir teilen.
+Und jetzt ist es so weit.
 
-Ein Abend, an dem du einfach da sein darfst.
+Am Samstag, 19.12., trinken wir ihn gemeinsam bei meinem Rauhnächte-Abend in Mainz.
+Bei Kerzenlicht, in Stille, mit Frauen, die sich vielleicht noch nicht kennen
+und am Ende des Abends trotzdem verbunden sind.
+Wir schauen zurück, lassen los, was dich beschwert hat,
+und schreiben deine 13 Wünsche für das neue Jahr.
 
-Schreib mir KAKAO, wenn du noch dabei sein magst.`],
+Es gibt noch wenige Plätze.
+Wenn du spürst, dass dieser Abend für dich ist,
+schreib mir einfach per DM oder WhatsApp. 🤍`],
   "2026-12-17": ["MADEROTHERAPIE MAINZ · ERSTE BEHANDLUNG · VERTRAUEN · ANKOMMEN · AUSZEIT FÜR FRAUEN", `Was ziehe ich an?
 Muss ich reden?
 Was, wenn ich einschlafe?
@@ -205,26 +218,32 @@ Danke an jede, die gekommen ist.
 Und danke an Linn und @connectingpeople.community für diesen Abend.
 
 Warst du dabei? Erzähl mir, was du mitgenommen hast 🤍`],
-  "2026-12-21": ["MADEROTHERAPIE MAINZ · NERVENSYSTEM · LOSLASSEN · AUSZEIT FÜR FRAUEN · ANKOMMEN", `Dezember ist kein ruhiger Monat. Er tut nur so.
+  "2026-12-21": ["MADEROTHERAPIE MAINZ · NERVENSYSTEM · LOSLASSEN · ZEIT FÜR DICH · AUSZEIT FÜR FRAUEN", `Vielleicht kennst du diesen Moment.
+Es ist Abend, die Kerzen brennen, die Lichterkette leuchtet.
+Alles sieht so friedlich aus.
+Und du sitzt da und merkst plötzlich, wie müde du bist.
 
-Überall Lichter und Kerzen.
-Und du rennst dazwischen hin und her.
-Geschenke. Essen planen. Familie. Jahresende im Job.
+Alle sagen, das ist die ruhigste Zeit im Jahr.
+Aber in dir ist es alles andere als ruhig.
+Die Geschenke, das Essen, die Familie, der Jahresabschluss.
+Dein Kopf plant schon das Nächste, bevor das Erste erledigt ist.
 
-Vielleicht schläfst du gerade schlechter.
-Vielleicht ist dein Kiefer abends fest.
-Dein Nervensystem merkt den Unterschied, auch wenn alles nach Ruhe aussieht.
+Und genau jetzt, wo es endlich ruhiger werden dürfte,
+spürst du, wie viel dein Körper dieses Jahr getragen hat.
 
-Auf meiner Liege darf dein Dezember für eine Stunde still werden.
-${M}
-Meine Tools gleiten langsam und gleichmäßig.
-Dein Atem wird tiefer.
-Und dein Körper bekommt endlich das Signal: Du darfst runterfahren.
+Das ist der Moment, in dem ich dich auf meiner Liege empfangen möchte.
+Mit den Werkzeugen der Maderotherapie gestalte ich meine eigene, auf dich abgestimmte Behandlung.
+Ganz langsam, im Rhythmus deines Atems.
+Und ich spüre, wie dein Körper nach und nach nachgibt.
+Erst das Gewebe. Dann dein Atem.
+Und irgendwann auch das, was dich innerlich so lange festgehalten hat.
 
-Und wenn du aufstehst, spürst du echte Ruhe.
-Nicht nur der Anschein davon.
+Wenn die Behandlung vorbei ist, bleibst du oft noch einen Moment liegen.
+Einfach so.
+Und zum ersten Mal in diesem Dezember ist es in dir wirklich still.
 
-Schick das der Frau, die gerade alles organisiert 🤍`],
+Vielleicht kennst du eine Frau, die gerade alles für alle organisiert.
+Schick ihr das. 🤍`],
   "2026-12-22": ["GUTSCHEIN MAINZ · MADEROTHERAPIE MAINZ · AUSZEIT VERSCHENKEN · WEIHNACHTSGESCHENK · AUSZEIT FÜR FRAUEN", `Das Geschenk, das man nicht auspacken kann.
 
 Vielleicht bist du die, die für alle etwas besorgt.
