@@ -1,4 +1,5 @@
 import { openPublish } from "./publish.js";
+import { openImageText } from "./imgtext.js";
 import { CAROUSELS, PLAN, PLAN_WEEKS, POSTED_HOOKS, FIXED_DATES, DROPPED, planCaption, planHow, similar } from "./ready.js";
 import { CAPTION_END, suggestKeywords, tagsFor } from "./profil.js";
 // Teil 3: Karussell-Studio und Planer. Alles bleibt auf dem Gerät (IndexedDB über die Helfer aus app.js).
@@ -350,15 +351,32 @@ async function shareToInstagram() {
   const f = shareFiles, isCar = $("peKind").value === "Karussell" || f.length > 1 || (f[0] && f[0].type.startsWith("image"));
   openPublish({ title: $("peTitle").value || "Dein Beitrag", caption: $("peNote").value || "", kind: isCar ? "carousel" : "reel", files: async () => f });
 }
+// Text & Cover auf ein eigenes Bild (statt Canva). Das Original bleibt gespeichert, damit man später neu anfangen kann.
+async function editImageText(k) {
+  const m = curMedia[k]; if (!m) return;
+  const src = await h.getBlob(m.orig || m.key); if (!src) { h.toast("Das Bild wurde nicht gefunden."); return; }
+  const p = PLAN.find(x => x.date === editOrig);
+  const hook = editHook || (p && p.hook) || $("peTitle").value || "", onscreen = (p && p.onscreen) || "";
+  const r = await openImageText({ blob: src, hook, onscreen, toast: h.toast }); if (!r || !r.blob) return;
+  const key = `plan:${editId}:${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`;
+  await h.putBlob(key, r.blob);
+  const item = { key, name: r.cover ? "cover.jpg" : "bild-mit-text.jpg", type: "image/jpeg", size: r.blob.size, orig: m.orig || m.key };
+  if (r.add) { const ok = key + ":orig"; await h.putBlob(ok, src); item.orig = ok; curMedia.splice(r.cover ? k : k + 1, 0, item); }
+  else { if (m.orig) await h.delBlob(m.key); curMedia[k] = item; }
+  drawMedia(); await persistMedia();
+  h.toast(r.add ? (r.cover ? "Cover ist jetzt das erste Bild." : "Bild mit Text ist dazugekommen.") : "Bild mit Text ist gespeichert. Jetzt „Veröffentlichen“.", 5000);
+}
 // Eigenes Material (Video/Bild) direkt am Planer-Eintrag
 let curMedia = [];
 function drawMedia() {
   const box = $("peMedia"); box.innerHTML = "";
   curMedia.forEach((m, k) => {
     const d = document.createElement("div"); d.className = "pem";
-    d.innerHTML = `<span>${m.type.startsWith("video") ? "🎬" : "🖼"} </span><b></b><small>${(m.size / 1048576).toFixed(1).replace(".", ",")} MB</small><button class="ghost small">✕</button>`;
+    const isImg = (m.type || "").startsWith("image");
+    d.innerHTML = `<span>${isImg ? "🖼" : "🎬"} </span><b></b><small>${(m.size / 1048576).toFixed(1).replace(".", ",")} MB</small>${isImg ? `<button class="small pet">✏️ Text & Cover</button>` : ""}<button class="ghost small pex">✕</button>`;
     d.querySelector("b").textContent = m.name;
-    d.querySelector("button").onclick = async () => { await h.delBlob(m.key); curMedia.splice(k, 1); drawMedia(); await persistMedia(); };
+    d.querySelector(".pex").onclick = async () => { await h.delBlob(m.key); if (m.orig) await h.delBlob(m.orig); curMedia.splice(k, 1); drawMedia(); await persistMedia(); };
+    if (isImg) d.querySelector(".pet").onclick = () => editImageText(k);
     box.appendChild(d);
   });
   $("peMediaInfo").textContent = curMedia.length ? "" : "Noch nichts hinzugefügt.";

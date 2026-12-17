@@ -579,3 +579,8 @@ h3.soc-grp { font-family: var(--serif); text-transform: none; letter-spacing: 0;
 .cal .pe.dup { outline: 2px solid #d9822b; }
 .bitem.karussell .btext { font-family: "Cormorant Garamond", Georgia, serif; font-size: 17px; }
 #peFile { display: none !important; }
+.itprev { display: flex; justify-content: center; align-items: flex-start; }
+.itprev canvas { width: 100%; max-height: 70vh; object-fit: contain; border-radius: 14px; background: #ddd5cd; }
+.itrow { align-items: center; gap: 6px; margin: 6px 0; }
+.itl { font-size: 13px; color: #8a7d78; min-width: 120px; }
+.pem .pet { white-space: nowrap; }
