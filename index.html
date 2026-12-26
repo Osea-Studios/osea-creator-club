@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="style.css?v=20261217e">
+<link rel="stylesheet" href="style.css?v=20261226a">
 <style>
 @font-face{font-family:Montserrat;font-weight:400;src:url(fonts/montserrat-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:Montserrat;font-weight:400;src:url(fonts/montserrat-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -113,7 +113,7 @@
   <div class="grp open flat" data-grp="bottom">
     <div class="gi"><button data-go="settings"><i>⚙</i>Einstellungen</button></div>
   </div>
-  <small id="appVer" style="display:block;padding:14px 22px;opacity:.55;font-size:11px">Stand: 17.12.2026, 21:45 Uhr</small>
+  <small id="appVer" style="display:block;padding:14px 22px;opacity:.55;font-size:11px">Stand: 26.12.2026, 23:45 Uhr</small>
 </aside>
 <div class="side-back" id="sideBack"></div>
 <!-- Startseite -->
@@ -380,7 +380,7 @@
         <div class="row wrap" id="capStyles"></div>
         <div class="stepl"><span>2</span>Extras</div>
         <div class="capx">
-          <label class="check"><input type="checkbox" id="capTags"> 3–5 Hashtags dazu</label>
+          <label class="check hidden"><input type="checkbox" id="capTags"> Hashtags</label>
           <label class="check"><input type="checkbox" id="capKws"> KEYWORDS-Zeile dazu</label>
           <label>Keyword für den Aufruf <input id="capKeyword" placeholder="z. B. ANKOMMEN"></label>
         </div>
@@ -601,7 +601,7 @@
       <button class="round" id="planPrev">‹</button><h2 id="planMonth" style="margin:0"></h2><button class="round" id="planNext">›</button>
     </div>
     <div class="cal" id="planGrid"></div>
-    <p class="hint">Tippe auf einen Beitrag. Dort steht, was du filmst. Du fügst dein Video oder Bild hinzu und tippst auf „Veröffentlichen“. Caption und Hashtags sind schon fertig.</p>
+    <p class="hint">Tippe auf einen Beitrag. Dort steht, was du filmst. Du fügst dein Video oder Bild hinzu und tippst auf „Veröffentlichen“. Caption mit Schlussblock und Keywords ist schon fertig.</p>
     <div class="planready" id="planReady"></div>
     <div class="row wrap"><button class="primary" onclick="App.loadReady()">Fertige Planung bis Februar laden</button><button class="ghost" onclick="App.fillWeek()">Meinen Wochenrhythmus eintragen</button><button class="ghost" onclick="App.icsDownload(true)">Alle kommenden in meinen Kalender</button></div>
     <p class="hint">Wochenrhythmus: Mo/Mi/Fr Podcast-Reel · Di Behandlung/Oséa Welt · Do Wissen · Sa Pain Point · So Inspiration · Stories täglich 18–20 Uhr.</p>
@@ -690,8 +690,8 @@
     <label>Fester Abschluss jeder Caption (kommt vor die Keywords) <textarea id="s_captionEnd" rows="7"></textarea></label>
     <p class="hint">Kein Gruß mit Namen in Social Media. „Von Herzen, Sevda“ nur in Mail und WhatsApp. Der Maderotherapie-Satz steht nicht hier, sondern in der Mitte der Caption. Bei Videos von plomerphotography kannst du „Video &amp; Foto: @plomerphotography“ über „📍 Mainz“ ergänzen.</p>
     <label>Lieblings-KEYWORDS (die App wählt bei jedem Beitrag 5 passend zum Thema, diese hier füllen auf) <input id="s_keywords"></label>
-    <label class="check"><input type="checkbox" id="s_tagsOn"> Hashtags an Captions anhängen (in deinen Captions sonst keine)</label>
-    <label>Hashtags (höchstens 5 werden genutzt) <input id="s_hashtags"></label>
+    <label class="check hidden"><input type="checkbox" id="s_tagsOn"> Hashtags</label>
+    <label class="hidden">Hashtags <input id="s_hashtags"></label>
     <h3>Markenfarben &amp; Schrift (Standard für neue Reels)</h3>
     <div class="grid3">
       <label>Text <input type="color" id="s_textColor"></label>
@@ -741,7 +741,7 @@
   }, 9000);
 })();
 </script>
-<script type="importmap">{"imports":{"./app.js":"./app.js?v=20261217e","./audio-extract.js":"./audio-extract.js?v=20261217e","./bank.js":"./bank.js?v=20261217e","./captions.js":"./captions.js?v=20261217e","./hooks.js":"./hooks.js?v=20261217e","./imgtext.js":"./imgtext.js?v=20261217e","./media.js":"./media.js?v=20261217e","./overlay.js":"./overlay.js?v=20261217e","./profil.js":"./profil.js?v=20261217e","./publish.js":"./publish.js?v=20261217e","./ready.js":"./ready.js?v=20261217e","./render.js":"./render.js?v=20261217e","./social.js":"./social.js?v=20261217e","./studio.js":"./studio.js?v=20261217e","./textreel.js":"./textreel.js?v=20261217e"}}</script>
-<script type="module" src="app.js?v=20261217e"></script>
+<script type="importmap">{"imports":{"./app.js":"./app.js?v=20261226a","./audio-extract.js":"./audio-extract.js?v=20261226a","./bank.js":"./bank.js?v=20261226a","./captions.js":"./captions.js?v=20261226a","./hooks.js":"./hooks.js?v=20261226a","./master.js":"./master.js?v=20261226a","./imgtext.js":"./imgtext.js?v=20261226a","./media.js":"./media.js?v=20261226a","./overlay.js":"./overlay.js?v=20261226a","./profil.js":"./profil.js?v=20261226a","./publish.js":"./publish.js?v=20261226a","./ready.js":"./ready.js?v=20261226a","./render.js":"./render.js?v=20261226a","./social.js":"./social.js?v=20261226a","./studio.js":"./studio.js?v=20261226a","./textreel.js":"./textreel.js?v=20261226a"}}</script>
+<script type="module" src="app.js?v=20261226a"></script>
 </body>
 </html>

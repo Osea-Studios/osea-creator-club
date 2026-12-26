@@ -133,7 +133,7 @@ export const BANK_THEMES = {
 
 // Allgemeine Hooks nach Art (ohne festes Thema)
 export const BANK_KINDS = {
-  "Frage aus dem Schmerzpunkt": ["Wann hast du dich zuletzt wirklich gespürt?", "Kennst du das, wenn alles zu viel ist, aber du trotzdem weitermachst?", "Wer hat dir eigentlich beigebracht, dich hinten anzustellen?", "Was würde dein Körper sagen, wenn er sprechen könnte?", "Wann hast du dir das letzte Mal einen Moment geschenkt?"],
+  "Frage aus dem Schmerzpunkt": ["Weißt du noch, wie sich dein Bauch ohne Anspannung anfühlt?", "Kennst du das, wenn alles zu viel ist, aber du trotzdem weitermachst?", "Wer hat dir eigentlich beigebracht, dich hinten anzustellen?", "Was würde dein Körper sagen, wenn er sprechen könnte?", "Wann hast du dir das letzte Mal einen Moment geschenkt?"],
   "Spiegel (Du-Satz)": ["Du kümmerst dich um alle. Nur nicht um dich.", "Du sagst „geht schon“. Dein Körper sagt etwas anderes.", "Du hältst durch. Jeden Tag. Und niemand sieht es.", "Du bist so viel für so viele.", "Du sehnst dich nach Ruhe und weißt nicht, wo du anfangen sollst."],
   "Liege-Moment": ["Auf meiner Liege musst du dir nichts verdienen.", "Nach der Behandlung bleibst du noch liegen. Und willst gar nicht mehr aufstehen.", "Auf meiner Liege passiert oft etwas, das ich nicht planen kann.", "Kein Zeitgefühl. Kein Gedanke an später. Nur du.", "Der Moment, wenn dein Atem auf meiner Liege tiefer wird."],
   "Erlaubnis": ["Du darfst langsamer machen.", "Du darfst müde sein.", "Du musst nichts richtig machen. Du darfst einfach da sein.", "Du darfst dich zuerst um dich kümmern.", "Du darfst weich werden."],
@@ -159,13 +159,13 @@ export const WEEK_IDEAS = [
   ] },
   { day: 3, label: "Mittwoch · Podcast-Reel", kind: "Reel", ideas: [
     ["Loslassen passiert nicht im Kopf", "Sprich über Gefühle, die sich im Körper zeigen.", "Loslassen passiert nicht im Kopf"],
-    ["Tränen auf der Liege", "Warum Tränen sein dürfen, ohne Kundinnen erkennbar zu machen.", "Manchmal kommen auf meiner Liege Tränen. Und das ist gut so."],
+    ["Tränen auf der Liege", "Warum Tränen auf der Liege sein dürfen, ohne jemanden erkennbar zu machen.", "Manchmal kommen auf meiner Liege Tränen. Und das ist gut so."],
     ["Mein eigener Weg", "Ein ehrlicher Moment aus deinem Leben, warum du Oséa machst.", "Ich war selbst eine Frau, die nur noch funktioniert hat"],
   ] },
   { day: 4, label: "Donnerstag · Wissen", kind: "Karussell", ideas: [
     ["Was ist Maderotherapie?", "Karussell mit 6 Folien: Herkunft, Tools, was passiert, für wen, wie es sich anfühlt, Einladung.", "Was ist eigentlich Maderotherapie?"],
     ["Lymphfluss im Alltag", "3 kleine Dinge für deinen Lymphfluss, als Karussell.", "3 kleine Dinge für deinen Lymphfluss im Alltag"],
-    ["Nervensystem einfach erklärt", "Alarm und Ruhe, wie Berührung ein Signal von Sicherheit gibt.", "Dein Körper braucht ein Signal: Du bist sicher."],
+    ["Nervensystem einfach erklärt", "Wie langsame Arbeit mit den Tools deinem Nervensystem Sicherheit gibt.", "Dein Körper braucht ein Signal: Du bist sicher."],
     ["Tut Maderotherapie weh?", "Ehrliche Antwort, ruhig erklärt.", "Tut Maderotherapie weh? Meine ehrliche Antwort."],
   ] },
   { day: 5, label: "Freitag · Podcast-Reel", kind: "Reel", ideas: [

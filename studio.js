@@ -1,5 +1,6 @@
 import { openPublish } from "./publish.js";
 import { openImageText } from "./imgtext.js";
+import { postingTime } from "./master.js";
 import { CAROUSELS, PLAN, PLAN_WEEKS, POSTED_HOOKS, FIXED_DATES, DROPPED, planCaption, planHow, similar } from "./ready.js";
 import { CAPTION_END, suggestKeywords, tagsFor } from "./profil.js";
 // Teil 3: Karussell-Studio und Planer. Alles bleibt auf dem Gerät (IndexedDB über die Helfer aus app.js).
@@ -304,9 +305,9 @@ const SLIDE_SCHEMA = { type: "object", additionalProperties: false, required: ["
     layout: { type: "string", enum: ["titel", "text", "liste", "zitat", "cta"] }, title: { type: "string" }, body: { type: "string" } } } } } };
 async function aiCarousel(topic) {
   const st = h.settings();
-  const r = await h.ask("Erstelle ein Instagram-Karussell auf Deutsch (Du-Form, warm und klar) mit 6 bis 8 Folien.\n" +
+  const r = await h.ask("Erstelle ein Instagram-Karussell genau nach meinem Master-Prompt (Stimme Teil 3, verbotene Wörter Teil 4, Hook-Liste Teil 9 prüfen) mit 6 bis 8 Folien. Folie 1 ist der Cover-Hook.\n" +
     "Folie 1: layout titel, starker Titel (höchstens 8 Wörter), kurzer Untertitel. Mittlere Folien: text oder liste (bei liste: ein Punkt pro Zeile im body, höchstens 4 Punkte), je höchstens 40 Wörter. Optional eine zitat-Folie. Letzte Folie: layout cta mit Handlungsaufforderung (speichern, teilen, folgen).\n" +
-    `Über die Marke: ${(st.brand || "keine Angaben") + (st.taboo ? "\nDiese Wörter NIEMALS verwenden: " + st.taboo.split("\n").filter(Boolean).join(", ") : "")}\n\nThema oder Inhalt:\n<inhalt>\n${topic}\n</inhalt>\nGib auch einen kurzen Namen für das Karussell an.`, SLIDE_SCHEMA);
+    `${st.taboo ? "Zusätzlich NIEMALS verwenden: " + st.taboo.split("\n").filter(Boolean).join(", ") : ""}\n\nThema oder Inhalt:\n<inhalt>\n${topic}\n</inhalt>\nGib auch einen kurzen Namen für das Karussell an.`, SLIDE_SCHEMA);
   await newCarousel(r.slides, r.name);
 }
 async function aiCarouselClick() {
@@ -446,7 +447,7 @@ async function loadReady(silent) {
   for (const p of PLAN) {
     const id = "rp2-" + p.date; if (DROPPED.has(p.date) || list.some(x => x.id === id)) continue;
     const c = p.car && CAROUSELS.find(x => x.id === p.car);
-    list.push({ id, date: p.date, time: "18:00", title: p.title, kind: p.kind, status: c ? "Fertig" : "Idee", goal: p.goal, hook: p.hook || "", week: p.week,
+    list.push({ id, date: p.date, time: postingTime(p.date), title: p.title, kind: p.kind, status: c ? "Fertig" : "Idee", goal: p.goal, hook: p.hook || "", week: p.week,
       how: planHow(p), note: planCaption(p, st.captionEnd, tagsFor(st)), ref: c ? "car:" + c.id : "", media: [] }); addP++;
   }
   // Fassung 5 (13.12.): Captions im Aufbau von Sevdas echten Captions, Keywords je Thema. Noch nicht gepostete Einträge bekommen die neue Caption.
@@ -545,7 +546,7 @@ async function drawMonth() {
   $("planStats").textContent = `Nächste 7 Tage: ${next.length} geplant · ${next.filter(x => x.status === "Fertig").length} fertig · ${list.filter(x => x.status === "Gepostet").length} insgesamt gepostet`;
 }
 async function editEntry(id, pre) {
-  const list = await plan(); const e = id ? list.find(x => x.id === id) : { id: null, date: "", time: "18:00", title: "", kind: "Reel", status: "Idee", note: "", ref: "", ...(pre || {}) };
+  const list = await plan(); const e = id ? list.find(x => x.id === id) : { id: null, date: "", time: postingTime(""), title: "", kind: "Reel", status: "Idee", note: "", ref: "", ...(pre || {}) };
   editHow = e.how || ""; editGoal = e.goal || ""; editHook = e.hook || "";
   $("peHow").classList.toggle("hidden", !editHow);
   $("peHow").innerHTML = editHow ? `<div class="eyebrow">Dein Fahrplan für diesen Beitrag</div>` + esc(editHow).replace(/^(Ziel|Hook|Text im Bild|So machst du es):/gm, "<b>$1:</b>").replace(/\n/g, "<br>") : "";
@@ -587,7 +588,7 @@ async function fillWeek() {
     const d = new Date(); d.setDate(d.getDate() + k); const date = iso(d);
     const r = WEEK.find(x => x.day === d.getDay()); if (!r) continue;
     if (list.some(e => e.date === date && e.title === r.title)) continue;
-    list.push({ id: uid(), date, time: "18:00", title: r.title, kind: r.kind, status: "Idee", note: "", ref: "" }); added++;
+    list.push({ id: uid(), date, time: postingTime(date), title: r.title, kind: r.kind, status: "Idee", note: "", ref: "" }); added++;
   }
   await savePlan(list); drawMonth(); h.toast(added ? `${added} Termine für die nächsten 7 Tage eingetragen. Stories täglich 18–20 Uhr nicht vergessen.` : "Die nächsten 7 Tage sind schon eingetragen.", 6000);
 }
@@ -618,8 +619,8 @@ async function aiIdeas() {
   const b = $("planAiBtn"); b.disabled = true; b.textContent = "Claude denkt nach …";
   try {
     const st = h.settings();
-    const r = await h.ask("Schlage 10 Content-Ideen für Instagram auf Deutsch vor, passend zur Marke. Mische Formate (Reel, Karussell, Story). Jede Idee: kurzer Titel (höchstens 10 Wörter) und ein Satz, worum es geht.\n" +
-      `Über die Marke: ${(st.brand || "keine Angaben") + (st.taboo ? "\nDiese Wörter NIEMALS verwenden: " + st.taboo.split("\n").filter(Boolean).join(", ") : "")}\n` + ($("planTopic").value.trim() ? `Schwerpunkt: ${$("planTopic").value.trim()}\n` : ""),
+    const r = await h.ask("Schlage 10 Content-Ideen für Instagram vor, genau nach meinem Master-Prompt: neue Blickwinkel, Pflicht-Check gegen die Hook-Liste in Teil 9 und die belegten Themenfelder in Teil 6. Mische Formate (Reel, Karussell, Story). Jede Idee: kurzer Titel (höchstens 10 Wörter) und als note der Cover-Hook plus ein Satz, worum es geht.\n" +
+      `${st.taboo ? "Zusätzlich NIEMALS verwenden: " + st.taboo.split("\n").filter(Boolean).join(", ") : ""}\n` + ($("planTopic").value.trim() ? `Schwerpunkt: ${$("planTopic").value.trim()}\n` : ""),
       { type: "object", additionalProperties: false, required: ["ideas"], properties: { ideas: { type: "array", items: { type: "object", additionalProperties: false, required: ["title", "kind", "note"], properties: { title: { type: "string" }, kind: { type: "string", enum: ["Reel", "Karussell", "Story"] }, note: { type: "string" } } } } } });
     const list = await plan(); for (const i of r.ideas) list.push({ id: uid(), date: "", time: "", title: i.title, kind: i.kind, status: "Idee", note: i.note, ref: "" });
     await savePlan(list); drawMonth(); h.toast(`${r.ideas.length} Ideen im Ideen-Speicher.`);

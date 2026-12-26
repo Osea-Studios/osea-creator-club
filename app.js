@@ -7,6 +7,7 @@ import { PROFILE_TEXT, TABOO_TEXT, KEYWORDS_TEXT, OLD_KEYWORDS, CAPTION_END, OLD
 import { initTextReel } from "./textreel.js";
 import { initStudio, openPlanner, carouselFromReel, newCarousel } from "./studio.js";
 import { initPublish, openPublish } from "./publish.js";
+import { MASTER_PROMPT, MASTER_VER, MASTER_POSTED, MASTER_END, postingTime, postingHint } from "./master.js";
 import { initSocial, openSocial, chatClaude, openTour, voiceText } from "./social.js";
 import { FILTERS, filterCss, tintColor, analyzeLight, drawItems, syncItemVideos, drawBadge, drawFiltered, activeItems, isVideoKind,
          SFX, MUSIC, makeSfx, makeMusic, wavBlob, speakingAt } from "./media.js";
@@ -171,6 +172,21 @@ async function loadSettings() {
     saved.captionV3 = true;
     if (!String(saved.captionExamples || "").includes("Denk einmal kurz zurück")) saved.captionExamples = (String(saved.captionExamples || "").trim() && !saved.captionExamples.includes("Abends legst du die Beine hoch") ? saved.captionExamples.trim() + "\n\n---\n\n" : "") + CAPTION_EXAMPLES;
     await kvPut("settings", saved);
+  }
+  if (saved.masterV !== MASTER_VER) { // 26.12.: Sevdas Master-Prompt ist die eine Quelle. Alte Marken-, Stil- und Abschlusstexte werden ersetzt.
+    const extra = String(saved.taboo || "").split("\n").map(x => x.trim()).filter(Boolean);
+    const seen = new Set(), out = [];
+    for (const w of [...TABOO_TEXT.split("\n"), ...extra]) { if (/^weich werden$/i.test(w) && seen.has("weich werden")) continue; if (seen.has(w.toLowerCase())) continue; seen.add(w.toLowerCase()); out.push(w); }
+    Object.assign(saved, { masterV: MASTER_VER, brand: PROFILE_TEXT, taboo: out.join("\n"), captionEnd: CAPTION_END, captionExamples: CAPTION_EXAMPLES, tagsOn: false });
+    await kvPut("settings", saved);
+    try { // Hook-Liste (Teil 9) in „Schon gepostet“, Posting-Zeiten (Teil 5) für unveränderte Planer-Zeiten, alte Stimme durch die Master-Stimme ersetzen
+      const own = String((await kvGet("posted")) || "").split("\n").map(x => x.trim()).filter(Boolean);
+      await kvPut("posted", [...own, ...MASTER_POSTED.filter(x => !own.includes(x))].join("\n"));
+      const plan = (await kvGet("plan")) || []; let ch = false;
+      for (const e of plan) if (e.date && (!e.time || e.time === "18:00")) { e.time = postingTime(e.date); ch = true; }
+      if (ch) await kvPut("plan", plan);
+      const v = await kvGet("voice"); if (v && !v.master) await kvPut("voice", null);
+    } catch {}
   }
   if (!saved.nameV2) { saved.nameV2 = true; if (!saved.appName || /cutter/i.test(saved.appName)) saved.appName = "Oséa Creator Club"; await kvPut("settings", saved); }
   if (!saved.asrV2) { // genauere Spracherkennung als Standard
@@ -1338,12 +1354,13 @@ async function ask(prompt, schema) {
     model: "claude-opus-5-5", max_tokens: 16000,
     betas: ["server-side-fallback-2026-07-01"], fallbacks: "default",
     output_config: { effort: "low", format: { type: "json_schema", schema } },
+    system: MASTER_PROMPT, // Sevdas Master-Prompt (Teil 1 bis 9) gilt für jeden Auftrag
     messages: [{ role: "user", content: prompt }],
   });
   if (resp.stop_reason === "refusal") throw new Error("Claude hat diese Anfrage abgelehnt.");
   return JSON.parse(resp.content.find(b => b.type === "text").text);
 }
-const brandCtx = () => (S.settings.brand || "keine Angaben") + (S.settings.taboo ? "\nDiese Wörter NIEMALS verwenden: " + S.settings.taboo.split("\n").filter(Boolean).join(", ") : "") + "\n\n" + voiceText();
+const brandCtx = () => "Es gilt mein Master-Prompt (Teil 1 bis 9) aus der Systemanweisung, ohne Ausnahme.";
 const transcriptText = () => S.project.words.filter(w => !w.cut).map(w => w.t).join(" ");
 // Warnung, wenn ein Wort aus deiner „Niemals“-Liste im Text steht
 function tabooCheck(id, text) {
@@ -1390,9 +1407,8 @@ async function kiHooks() {
   if (!S.settings.hasApiKey) { freeHooks(); return; }
   const b = $("btnHooks"); b.disabled = true; b.textContent = "Claude denkt nach …";
   try {
-    const r = await ask("Du schreibst Hook-Texte für Instagram-Reels auf Deutsch. Ein Hook ist der kurze Text, der in den ersten 3 Sekunden oben im Video steht und zum Weiterschauen bringt.\n" +
-      `Über die Marke: ${brandCtx()}\n\nDas wird im Video gesagt:\n<transkript>\n${transcriptText()}\n</transkript>\n\n` +
-      "Schreibe 6 verschiedene Hooks (je höchstens 9 Wörter), passend zum Inhalt, in Du-Form, ohne Emojis und ohne Hashtags. Mische Stile: Frage, Versprechen, Fehler-Warnung, Zahl, Neugier, Meinung.",
+    const r = await ask("Auftrag: Schreib mir 6 neue COVER-HOOKS für dieses Reel, nach meinem Master-Prompt (Stimme Teil 3, verbotene Wörter Teil 4, Pflicht-Check gegen die Hook-Liste Teil 9 aus Teil 6, Selbst-Check Teil 7). Jeder Hook ein bis zwei Sätze, direkt aus dem Schmerzpunkt der Frau, kein Angst-Hook. Liefere hier nur die 6 Hooks, ohne Code-Blöcke.\n" +
+      `\nDas wird im Video gesagt:\n<transkript>\n${transcriptText()}\n</transkript>`,
       { type: "object", properties: { hooks: { type: "array", items: { type: "string" } } }, required: ["hooks"], additionalProperties: false });
     showHookIdeas(r.hooks);
   } catch (e) { toast(e.message, 7000); }
@@ -1402,15 +1418,16 @@ async function kiCaption() {
   if (!S.settings.hasApiKey) { freeCaption(); return; }
   const b = $("btnCaption"); b.disabled = true; b.textContent = "Claude schreibt …";
   try {
-    const ex = S.settings.captionExamples;
-    const r = await ask("Schreibe eine Instagram-Caption auf Deutsch zu diesem Reel. Du-Form, Ich-Sicht der Behandlerin, ruhig und körperlich konkret. " + CAPTION_RULES + " Höchstens 1 Emoji. Den festen Abschluss hänge ich selbst an, schreib ihn nicht. Dazu 5 Keywords in GROSSBUCHSTABEN, nach denen Frauen auf Instagram und Google suchen würden, passend zum Thema, mindestens eins mit Mainz (z. B. MADEROTHERAPIE MAINZ, LYMPHDRAINAGE MAINZ, SCHWERE BEINE, AUSZEIT FÜR FRAUEN).\n" +
-      `Über die Marke: ${brandCtx()}\n` + (ex ? `So schreibt die Person sonst (Stil übernehmen):\n<beispiele>\n${ex}\n</beispiele>\n` : "") +
+    const hook = (S.project.hook && S.project.hook.text) || "";
+    const r = await ask("Auftrag: Schreib mir den kompletten Post zu diesem Reel, genau nach meinem Master-Prompt (Teil 1 bis 9), mit Selbst-Check aus Teil 7. Gib die drei Teile aus Teil 5 als einzelne Felder zurück statt als Code-Blöcke: cover_hook, text_auf_dem_video, caption (die Caption nach dem Oséa-Bogen MIT dem Schlussblock bzw. der richtigen Ausnahme und den 5 Keywords am Ende, genau wie in Teil 5) und posten (Empfehlung Tag und Uhrzeit).\n" +
+      (hook ? `Mein Cover-Hook steht schon: „${hook}“. Behalte ihn als cover_hook, außer er verstößt gegen den Master-Prompt.\n` : "") +
       `\nDas wird im Video gesagt:\n<transkript>\n${transcriptText()}\n</transkript>`,
-      { type: "object", properties: { caption: { type: "string" }, keywords: { type: "array", items: { type: "string" } } }, required: ["caption", "keywords"], additionalProperties: false });
-    let cap = r.caption.trim().replace(/\n+(von herzen|alles liebe)[^\n]*$/i, "");
-    if (!cap.includes(MADERO_SATZ)) cap = cap.replace(/(Auf meiner Liege[^\n]*|Genau da setze ich an\.)/, `$1\n${MADERO_SATZ}`);
-    const kws = (r.keywords || []).map(x => String(x).trim().toUpperCase()).filter(Boolean).slice(0, 5).join(" · ") || suggestKeywords(cap, S.settings.keywords);
-    const text = [cap, (S.settings.captionEnd || CAPTION_END).trim(), kws, tagsFor(S.settings)].filter(Boolean).join("\n\n");
+      { type: "object", properties: { cover_hook: { type: "string" }, text_auf_dem_video: { type: "string" }, caption: { type: "string" }, posten: { type: "string" } }, required: ["cover_hook", "text_auf_dem_video", "caption", "posten"], additionalProperties: false });
+    let text = String(r.caption || "").trim();
+    if (!text.includes("Sanft · Begleitend · Bewusst") && !/deine Sevda/.test(text)) text = text + "\n\n" + MASTER_END; // Schlussblock ist Pflicht (Teil 5)
+    if (!hook && r.cover_hook) { S.project.hook.text = r.cover_hook; if ($("hookText")) $("hookText").value = r.cover_hook; }
+    S.project.overlayIdea = r.text_auf_dem_video || ""; S.project.postHint = r.posten || "";
+    toast(`Text auf dem Video: „${r.text_auf_dem_video}“ · Posten: ${r.posten}`, 12000);
     tabooCheck("caption", text);
     $("caption").value = text; S.project.caption = text; save();
   } catch (e) { toast(e.message, 7000); }

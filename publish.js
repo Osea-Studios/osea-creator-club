@@ -36,16 +36,16 @@ export function captionFor(platform, caption, st = {}) {
   const p = parts(caption);
   if (platform === "instagram") return caption || "";
   if (platform === "tiktok") {
-    const tags = (st.hashtags || HASHTAGS_TEXT).split(/\s+/).filter(x => x.startsWith("#")).slice(0, 3);
-    return [p.hook, p.body[0] ? firstSentence(p.body[0]) : "", "Speicher dir das 🤍", [...tags, "#fürfrauen"].join(" ")].filter(Boolean).join("\n\n");
+    // Master-Prompt Teil 5: keine Hashtags, Keywords in Großbuchstaben bleiben
+    const kw = String(caption || "").split("\n").map(x => x.trim()).filter(x => / · /.test(x) && x === x.toUpperCase()).pop() || "";
+    return [p.hook, p.body[0] ? firstSentence(p.body[0]) : "", "Speicher dir das 🤍", kw].filter(Boolean).join("\n\n");
   }
   // LinkedIn: sachlicher, ohne Emojis im Text, wenige Hashtags
   const clean = (t) => t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]️?/gu, "").replace(/\s+([.,!?])/g, "$1").trim();
   const body = p.body.filter(x => !/kommentier|kommentare|link in (meiner )?bio|speicher dir|schick das/i.test(x)).slice(0, 3).map(clean);
   return [clean(p.hook), ...body,
     "Ich bin Sevda und begleite Frauen in Mainz, die nur noch funktionieren, mit Maderotherapie, Lymphaktivierung und Ritualen zurück in ihren Körper.",
-    "Wie schaffst du dir im Alltag Momente, in denen du wirklich abschaltest?",
-    "#Nervensystem #Selbstfürsorge #Mainz"].filter(Boolean).join("\n\n");
+    "Wie schaffst du dir im Alltag Momente, in denen du wirklich abschaltest?"].filter(Boolean).join("\n\n");
 }
 
 let toastFn = (m) => console.log(m), settingsFn = () => ({});

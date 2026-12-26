@@ -1,6 +1,8 @@
 // Social-Media-Studio: Werkzeuge für Instagram in deiner Stimme.
 // Alles läuft kostenlos im Browser (Vorlagen + Prüfungen). Für jedes Werkzeug gibt es zusätzlich einen
 // fertigen Auftrag („Prompt“) für Claude zum Kopieren. Mit Claude-Schlüssel geht es auch direkt.
+import { MASTER_PROMPT, MASTER_PART, MASTER_TABOO, postingHint } from "./master.js";
+import { captionBuild } from "./hooks.js";
 import { THEMES, WEEK, CTAS, findTaboo, matchTheme, TABOO_TEXT, KEYWORDS_TEXT, HASHTAGS_TEXT, CAPTION_END, CAPTION_RULES, MADERO_SATZ, BODY_QUESTIONS, suggestKeywords, tagsFor } from "./profil.js";
 const capEnd = () => (h.settings().captionEnd || CAPTION_END).trim();
 import { CAROUSELS, carCaption, similar, POSTED_HOOKS } from "./ready.js";
@@ -23,32 +25,34 @@ const VOICE_FIELDS = [
   ["typisch", "Wörter, die typisch für mich sind", "Ein Wort pro Zeile"],
   ["anfaenge", "So fange ich Sätze an", "Ein Satzanfang pro Zeile"],
   ["thema", "Mein Thema", "Worüber du sprichst"],
-  ["zielgruppe", "Für wen ich schreibe (Social Media)", "Deine Wunschkundin"],
+  ["zielgruppe", "Für wen ich schreibe (Social Media)", "Die Frau, für die du schreibst"],
   ["zielgruppe2", "Für wen ich schreibe (Website, E-Book, andere Texte)", "Darf offener sein"],
   ["nogos", "Was ich nie tun würde", "Ein Punkt pro Zeile"],
   ["abschluss", "Abschluss und Emoji", "Wie deine Captions enden"],
   ["beispiel", "So klinge ich (echte Sätze von mir)", "Ein Satz pro Zeile"],
 ];
+// Seit 26.12.2026: „Meine Stimme“ kommt aus Sevdas Master-Prompt (Teil 2, 3, 4, 5, 8). Ändern nur über den Master-Prompt.
+function masterLines(n, from, to) { const t = MASTER_PART(n); const i = from ? t.indexOf(from) : 0; const j = to ? t.indexOf(to, i + 1) : -1; return t.slice(i < 0 ? 0 : i, j < 0 ? undefined : j).trim(); }
 function defaultVoice() {
   return {
-    v2: true, v3: true, v4: true,
-    ansprache: "Immer „du“, direkt und persönlich, nah wie unter Freundinnen, aber mit Ruhe. Nie über „eine Frau“ oder „sie“ erzählen, sondern sie selbst ansprechen.\nIch-Sicht: „auf meiner Liege“, „meine Tools“, „ich spüre“.\nTon: sanft, warm, ruhig, ehrlich, begleitend, geerdet, körperlich konkret. Nie esoterisch, nie belehrend.\nGefühl: gesehen, verstanden, eingeladen statt gefordert. Ohne Druck.\nHook direkt und berührend aus ihrem Schmerzpunkt, danach weich und begleitend.\nKurze, ruhige Sätze. Oft Dreierrhythmus. Viel Weißraum zwischen den Gedanken.",
-    nie: TABOO_TEXT,
-    typisch: "ankommen\nloslassen\nheimkommen\nspüren\nsich wieder spüren\nKörper\nKörpergefühl\nNervensystem\nRegulation\nrunterfahren\nGewebe\nfesthalten\nlösen\nRhythmus\nlangsam\nbehutsam\nsanft\nLiege\nTools\nBegleitung\nbegleiten\nSicherheit\nsicher fühlen\neinfach du sein\neinfach sein\nLeichtigkeit\nStille\ndurchatmen\ntragen\nablegen\nMoment\nRitual\ndu darfst\nbei dir\nzu dir\nOséa Welt\nKörper und Seele\nHerz\nDankbarkeit\nWärme\nKompass",
-    anfaenge: "Auf meiner Liege …\nMit meinen Tools …\nDu kommst mit … und gehst mit …\nVielleicht merkst du gerade …\nVielleicht …\nDein Körper ist …\nDein Nervensystem darf …\nKennst du das …\nDu darfst …\nBei mir darfst du …\nEs geht nicht um …, es geht um …",
-    thema: "Ich begleite Frauen, die nur noch funktionieren, über Berührung, Rituale und Stille zurück in ihren Körper. Mit Maderotherapie, Lymphaktivierung, Kakao-Zeremonien und Frauenabenden in Mainz löse ich, was Gewebe, Nervensystem und Seele festhalten, damit sie ankommen, loslassen und sich wieder spüren.",
-    zielgruppe: "Frauen von ca. 30 bis 55 in Mainz und Umgebung. Sie tragen viele Rollen (Mama, Partnerin, Kollegin, Tochter), sind erschöpft und kraftlos, haben schwere Beine, einen harten Bauch und einen festen Rücken, ihr Nervensystem läuft im Dauerbetrieb. Sie stellen sich selbst immer hinten an und sehnen sich danach, sich wieder zu spüren. Nur Frauen, nichts, was Männer anspricht.",
-    zielgruppe2: "Frauen von 25 bis 60, die viel tragen und nur noch funktionieren: im Alltag erschöpft, in den Wechseljahren, mit Endometriose, schwanger oder nach der Geburt, oder auf der Suche nach einem eigenen Ritual für sich. Nicht auf eine Lebensphase festlegen.",
-    nogos: "Angst machen oder mit Alarm-Hooks arbeiten\nDruck, Rabatte, Countdowns, künstliche Knappheit oder Preise in normalen Posts\nHeil- oder Wirkungsversprechen machen, Veränderung versprechen\nKörper bewerten oder Scham auslösen\nEsoterisch, abgehoben oder übertrieben klingen\nBelehren oder von oben herab schreiben\nEtwas posten oder versprechen, das ich nicht selbst fühle und lebe\nHooks oder Gedanken wiederholen, die schon im Feed waren\nKundinnen erkennbar machen oder Zitate erfinden\nBerührung so beschreiben, dass sie sexualisiert gelesen werden kann\n„Raum“ nur ganz selten",
-    abschluss: "Der Satz „Mit den Werkzeugen der Maderotherapie gestalte ich meine eigene, auf dich abgestimmte Behandlung.“ steht in der MITTE, direkt nach „Auf meiner Liege …“ oder „Genau da setze ich an.“, danach 2 bis 4 Körpersätze.\nIn Social Media endet jede Caption mit meinem festen Abschluss: „Bei mir darfst du ankommen …“, Link in Bio, „Sanft · Begleitend · Bewusst“, 📍 Mainz. Danach 5 Keywords in Großbuchstaben, jedes Mal passend zum Thema (wie SEO, mit Mainz). Keine Hashtags.\nNIE mit Gruß und Namen enden („Von Herzen, Sevda“ nur in Mail und WhatsApp).\nEmoji meist 🤍",
-    beispiel: "Vielleicht weinst du auf meiner Liege. Nicht vor Schmerz. Sondern weil du merkst, dass du dir nie einen Moment geschenkt hast.\nNach der Behandlung bleibst du noch liegen. Und willst eigentlich gar nicht mehr aufstehen.\nKein Zeitgefühl. Kein Gedanke an später. Nur du und das Gefühl, angekommen zu sein.\nDu kommst mit einem vollen Kopf. Und gehst mit einem stillen.\nMit meiner Begleitung darf dein Nervensystem endlich runterfahren.\nDein Körper ist dein Kompass.\nMeine Tools lösen, was Gewebe und Nervensystem festhalten.\nMama, Partnerin, Kollegin, Tochter. Du trägst so viele Rollen. Und dein Körper trägt sie mit.\nAuf meiner Liege musst du dir nichts verdienen. Du darfst einfach da sein. Ohne schlechtes Gewissen.\nDabei gibt es kein Richtig und kein Falsch. Ich zeige dir einen Weg, und du spürst, was sich für dich stimmig anfühlt.\nFunktionierst du nur noch und spürst dich kaum?\nKomm an. Lass los. Spür dich.\nWas du loslässt, macht Platz für das, was kommen will.\nKein Handy. Kein Gespräch. Kein Gedanke an morgen. Nur fünf Minuten Stille.\nIch begleite deinen Körper behutsam. Weil dein Nervensystem nur so versteht, dass es loslassen darf.\nBei mir darfst du ankommen. An einem Ort, an dem du einfach du sein darfst.\nEs geht nicht um Vorsätze. Es geht ums Heimkommen, zu dir, zu deinem Körper, zu deinem eigenen Rhythmus.\nDu musst nichts richtig machen. Du darfst einfach da sein.\nEin Abend, um das Jahr sanft zu verabschieden und das neue zu begrüßen.",
+    v2: true, v3: true, v4: true, master: true,
+    ansprache: masterLines(3, "So schreibt Sevda:", "DER OSÉA-BOGEN"),
+    nie: MASTER_TABOO.join("\n"),
+    typisch: masterLines(3, "Sevdas Lieblingswörter").split("\n").slice(1).join(" ").split(/,\s*/).map(x => x.replace(/\.$/, "").trim()).filter(Boolean).join("\n"),
+    anfaenge: "Wenn du auf meiner Liege liegst, beginne ich ganz langsam.\nIch spüre, wo sich etwas festhält.\nIrgendwann merke ich, wie dein Atem tiefer wird.\nVielleicht kennst du diesen Moment.\nGenau so kommen gerade viele Frauen zu mir.",
+    thema: masterLines(1, "Du bist", "Du schreibst immer"),
+    zielgruppe: MASTER_PART(2).replace(/^TEIL 2 – [^\n]*\n=*\s*/, ""),
+    zielgruppe2: "Wie für Social Media: Frauen zwischen 25 und 60 Jahren, über das gemeinsame Gefühl im Körper angesprochen, nie über Diagnosen oder Gruppen-Etiketten.",
+    nogos: masterLines(4, "Kein Angst-Hook") + "\n" + masterLines(3, "DER OSÉA-BOGEN", "Sevdas Lieblingswörter"),
+    abschluss: masterLines(5, "CAPTION:", "POSTING-ZEITEN"),
+    beispiel: MASTER_PART(8).replace(/^TEIL 8 – [^\n]*\n=*\s*/, ""),
   };
 }
 let voice = null;
 async function loadVoice() {
   const saved = await h.kvGet("voice");
-  if (saved && saved.v2) { voice = { ...defaultVoice(), ...saved }; if (!saved.v4) { voice.v3 = true; voice.v4 = true; voice.abschluss = defaultVoice().abschluss; await h.kvPut("voice", voice); } }
-  else { voice = defaultVoice(); await h.kvPut("voice", voice); } // Sevdas Stimm-Profil vom 12.12. als Standard
+  if (saved && saved.master) voice = { ...defaultVoice(), ...saved };
+  else { voice = defaultVoice(); await h.kvPut("voice", voice); } // 26.12.: alte Stimme ersetzt, Standard ist der Master-Prompt
   return voice;
 }
 function voiceMd(v = voice) {
@@ -78,13 +82,13 @@ export const HOOK_FORMULAS = [
   ["Erlaubnis", "Du darfst beim Thema {T} langsamer machen"],
   ["Liege-Moment", "Auf meiner Liege höre ich beim Thema {T} immer denselben Satz"],
   ["Ehrlich", "Ehrlich gesagt: {T} ist kein Zeichen von Schwäche"],
-  ["Stopp", "Stopp. Lies das, bevor du heute wieder alles trägst"],
-  ["Frage an dich", "Wann hast du dich zuletzt wirklich gespürt?"],
+  ["Atempause", "Nur kurz, bevor du heute wieder alles trägst: Wie fühlt sich dein Bauch gerade an?"],
+  ["Frage an dich", "Weißt du noch, wie sich dein Bauch ohne Anspannung anfühlt?"],
   ["Kontrast", "Nicht mehr Disziplin, sondern mehr Ruhe. Beim Thema {T} zählt das"],
   ["Kleines Ritual", "Ein Ritual für heute Abend, wenn {T} dich begleitet"],
   ["Wissen", "Was dein Gewebe mit dem Thema {T} zu tun hat"],
   ["Geheimtipp", "Das mache ich selbst, wenn {T} zurückkommt"],
-  ["Missverständnis", "Das größte Missverständnis beim Thema {T}"],
+  ["Ehrliche Antwort", "Ja, das darf man spüren. Meine ehrliche Antwort zum Thema {T}"],
   ["Erwartung", "Ich dachte, {T} wäre normal. Dann kam dieser Moment"],
   ["Für dich, wenn", "Für dich, wenn {T} dich gerade begleitet"],
   ["Vergleich", "Kaffee oder Pause? Was beim Thema {T} wirklich hilft"],
@@ -162,7 +166,10 @@ function captionCheck(text) {
     [first.length > 0 && first.length <= 125, `Erste Zeile kurz genug (${first.length} von 125 Zeichen vor „mehr“)`],
     [ls.length >= 4, "Luftig, mit Absätzen"],
     [/(kommentier|speicher|schick|folg|link|termin|schreib)/i.test(text), "Aufruf (CTA) vorhanden"],
-    [tags <= 5, `Höchstens 5 Hashtags (${tags})`],
+    [tags === 0, `Keine Hashtags (${tags})`],
+    [/Sanft · Begleitend · Bewusst|deine Sevda/.test(text), "Schlussblock vorhanden"],
+    [/nervensystem/i.test(text) && /gewebe|lymphe/i.test(text) && /tool|holz/i.test(text), "Oséa-Bogen: Nervensystem, Gewebe/Lymphe und Tools kommen vor"],
+    [ls.some(l => / · /.test(l) && l === l.toUpperCase() && l.split(" · ").length === 5), "5 Keywords in Großbuchstaben"],
     [!findTaboo(text, tabooList()).length, "Keine Tabuwörter" + (findTaboo(text, tabooList()).length ? ": " + findTaboo(text, tabooList()).join(", ") : "")],
   ];
 }
@@ -187,7 +194,7 @@ const ctaFor = (v) => kw(v) ? `Kommentiere ${kw(v)} und ich schicke dir mehr daz
 
 const POST_TYPES = ["Tipp / Wissen", "Persönliche Geschichte", "Ankündigung", "Erfolg / Meilenstein", "Frage an die Community", "Meinung", "Humor", "Blick hinter die Kulissen", "Zitat / Inspiration"];
 const COMMENT_T = {
-  "Tipp / Wissen": ["Das mit {D} nehme ich mir heute Abend direkt mit. Danke fürs so klare Erklären.", "{D}: genau das erlebe ich auch bei meinen Kundinnen. Schön, dass du es so ruhig auf den Punkt bringst.", "Gespeichert. Vor allem {D} hätte ich gern früher gewusst."],
+  "Tipp / Wissen": ["Das mit {D} nehme ich mir heute Abend direkt mit. Danke fürs so klare Erklären.", "{D}: genau das erlebe ich auch bei den Frauen auf meiner Liege. Schön, dass du es so ruhig auf den Punkt bringst.", "Gespeichert. Vor allem {D} hätte ich gern früher gewusst."],
   "Persönliche Geschichte": ["Danke, dass du das so offen teilst. {D} hat mich gerade sehr berührt.", "Man spürt, wie viel hinter {D} steckt. Alles Liebe auf deinem Weg.", "So ehrlich. {D} werde ich heute noch öfter denken."],
   "Ankündigung": ["Wie schön! {D} klingt nach genau dem Richtigen zur richtigen Zeit. Ich drück dir die Daumen.", "Glückwunsch zu {D}. Man merkt, wie viel Herz drinsteckt.", "Ich freu mich mit dir. Auf {D} bin ich gespannt."],
   "Erfolg / Meilenstein": ["Von Herzen Glückwunsch zu {D}. Hast du dir verdient.", "{D}: wow. Feier das bitte richtig.", "Schön zu sehen, wie {D} aufgeht. Weiter so, in deinem Tempo."],
@@ -235,35 +242,32 @@ const TOOLS = [
     prompt: (v) => `Schreib mir ein Instagram-Reel-Skript (${v.laenge || 30} Sekunden) zum Thema „${v.thema || "…"}“.\nWas ich sagen will: ${lines(v.punkte).join("; ") || "(überlass ich dir)"}\nAufbau: Hook (max. 2 Sekunden, nutze die Hook-Formel „${v.formel !== "" && v.formel != null ? HOOK_FORMULAS[+v.formel][0] : "die stärkste für dieses Thema"}“), Gefühl/Problem, Wendung, Nutzen, klarer Aufruf${kw(v) ? ` mit dem Keyword ${kw(v)}` : ""}.\nGib mir außerdem 3 alternative Hooks und den Text fürs Bild.` },
   { id: "viral", grp: "Content erstellen", icon: "◎", name: "Viral-Check", desc: "Prüft eine Idee, bevor du sie filmst.",
     fields: [{ k: "idee", label: "Deine Idee in 1–2 Sätzen", type: "area" },
-      { k: "checks", label: "Trifft das zu?", type: "checks", options: ["Eine klare Wunschkundin fühlt sich angesprochen", "Löst ein Gefühl aus (Erleichterung, Aha, Gänsehaut)", "Etwas Überraschendes oder ein Widerspruch", "Man will es speichern oder weiterschicken", "Der Kern passt in einen Satz", "In den ersten 2 Sekunden ist klar, worum es geht", "Ich habe es so noch nicht gepostet", "Es passt zu meiner Marke"] }],
+      { k: "checks", label: "Trifft das zu?", type: "checks", options: ["Eine Frau aus deiner Zielgruppe fühlt sich angesprochen", "Löst ein Gefühl aus (Erleichterung, Aha, Gänsehaut)", "Etwas Überraschendes oder ein Widerspruch", "Man will es speichern oder weiterschicken", "Der Kern passt in einen Satz", "In den ersten 2 Sekunden ist klar, worum es geht", "Ich habe es so noch nicht gepostet", "Es passt zu meiner Marke"] }],
     local(v) {
       const c = (v.checks || []).length, idea = v.idee || "";
       let s = Math.round(c / 8 * 80) + (words(idea).length > 5 && words(idea).length < 40 ? 10 : 0) + (/\?|\d|nicht|statt|warum|fehler/i.test(idea) ? 10 : 0);
       const tb = findTaboo(idea, tabooList()); if (tb.length) s -= 20;
       s = Math.max(0, Math.min(100, s));
       const verdict = s >= 75 ? "Hat Potenzial. Film es!" : s >= 50 ? "Gute Basis. Schärf den Hook und den Nutzen nach." : "Noch nicht stark genug. Mach es konkreter und überraschender.";
-      const missing = ["Eine klare Wunschkundin fühlt sich angesprochen", "Löst ein Gefühl aus (Erleichterung, Aha, Gänsehaut)", "Etwas Überraschendes oder ein Widerspruch", "Man will es speichern oder weiterschicken", "Der Kern passt in einen Satz", "In den ersten 2 Sekunden ist klar, worum es geht", "Ich habe es so noch nicht gepostet", "Es passt zu meiner Marke"].filter(x => !(v.checks || []).includes(x));
+      const missing = ["Eine Frau aus deiner Zielgruppe fühlt sich angesprochen", "Löst ein Gefühl aus (Erleichterung, Aha, Gänsehaut)", "Etwas Überraschendes oder ein Widerspruch", "Man will es speichern oder weiterschicken", "Der Kern passt in einen Satz", "In den ersten 2 Sekunden ist klar, worum es geht", "Ich habe es so noch nicht gepostet", "Es passt zu meiner Marke"].filter(x => !(v.checks || []).includes(x));
       return { text: `${verdict}\n\n${missing.length ? "Daran kannst du noch arbeiten:\n" + missing.map(x => "• " + x).join("\n") : "Alles abgehakt."}${tb.length ? "\n\n⚠ Tabuwörter: " + tb.join(", ") : ""}`, score: { score: s, good: [], tips: [] } };
     },
     prompt: (v) => `Prüfe diese Reel-Idee ehrlich, bevor ich sie produziere: „${v.idee || "…"}“.\nBewerte auf einer Skala von 0 bis 100, ob sie Potenzial hat, sich zu verbreiten (Speichern, Teilen, Kommentare). Nenn die 3 größten Schwächen und mach die Idee stärker. Keine Schmeicheleien.` },
-  { id: "caption", grp: "Content erstellen", icon: "✎", name: "Caption", desc: "Hook in der ersten Zeile, klarer Aufruf, deine Hashtags.",
-    fields: [{ k: "thema", label: "Thema", type: "theme" }, { k: "hook", label: "Erste Zeile (Hook, optional)", type: "text" }, { k: "punkte", label: "Inhalt in Stichpunkten", type: "area" },
-      { k: "stil", label: "Stil", type: "select", options: [["frage", "Frage an deinen Körper"], ["geschichte", "Kleine Geschichte"], ["liste", "Tipp-Liste"], ["kurz", "Ruhig & kurz"]] },
+  { id: "caption", grp: "Content erstellen", icon: "✎", name: "Caption", desc: "Nach dem Oséa-Bogen, mit Schlussblock und 5 Keywords.",
+    fields: [{ k: "thema", label: "Thema", type: "theme" }, { k: "hook", label: "Cover-Hook (optional)", type: "text" }, { k: "punkte", label: "Inhalt in Stichpunkten", type: "area" },
+      { k: "stil", label: "Stil", type: "select", options: [["bogen", "Oséa-Bogen"], ["frage", "Frage an deinen Körper"], ["geschichte", "Kleine Geschichte"], ["kurz", "Ruhig & kurz"]] },
       { k: "keyword", label: "Keyword für den Aufruf", type: "text", ph: "z. B. ANKOMMEN" }],
     local(v) {
       const th = themeOf(v.thema), st = h.settings();
       const first = v.hook || (th ? pick(THEMES[th].hooks) : v.thema ? fillT(pick(HOOK_FORMULAS)[1], v.thema) : pick(THEMES[pick(Object.keys(THEMES))].hooks));
       const pts = lines(v.punkte).length ? lines(v.punkte) : (th ? THEMES[th].body : []);
-      const opener = pick(lines(voice.anfaenge).map(x => x.replace(/…$/, "").trim()).filter(Boolean)) || "Kennst du das";
-      let body = v.stil === "liste" ? pts.slice(0, 4).map((p, i) => `${i + 1}. ${p}`).join("\n")
-        : v.stil === "geschichte" ? [`${opener} …`, ...pts.slice(0, 2)].join("\n\n")
-        : v.stil === "kurz" ? (pts[0] || "")
-        : [pts[0], pick(BODY_QUESTIONS)].filter(Boolean).join("\n\n");
-      const mid = `${["Auf meiner Liege darfst du einfach liegen.", "Auf meiner Liege bekommt dein Körper Zeit."][first.length % 2]}\n${MADERO_SATZ}\nLangsam. Im Rhythmus deines Atems.\nIch spüre, wo du festhältst.\nUnd dein Nervensystem darf runterfahren.`;
-      const text = [first, body, mid, pick(AFTER), pick(STAY), ctaFor(v), capEnd(), suggestKeywords([v.thema, first, ...pts].join(" "), st.keywords), tagsFor(st)].filter(Boolean).join("\n\n");
-      return { text, checks: captionCheck(text), score: hookScore(first) };
+      const style = { frage: "Frage an deinen Körper", geschichte: "Kleine Geschichte", kurz: "Ruhig & kurz", bogen: "Oséa-Bogen" }[v.stil] || "Oséa-Bogen";
+      const text = captionBuild({ style, topic: th || v.thema, transcript: lines(v.punkte).join(". "), hook: first, keyword: v.keyword || "", keywords: suggestKeywords([v.thema, first, ...pts].join(" "), st.keywords), taboo: tabooList(), sign: capEnd() });
+      const th2 = th || matchTheme(first), onv = (th2 ? THEMES[th2].hooks.filter(x => x !== first) : [])[0] || "Auf meiner Liege darf dein Nervensystem herunterfahren.";
+      const post = `COVER-HOOK:\n${first}\n\nTEXT AUF DEM VIDEO:\n${onv}\n\nCAPTION:\n${text}\n\nPosten: ${["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"][new Date().getDay()]} ${postingHint()}`;
+      return { text: post, checks: captionCheck(text), score: hookScore(first) };
     },
-    prompt: (v) => `Schreib mir eine Instagram-Caption zum Thema „${v.thema || "…"}“.\nInhalt: ${lines(v.punkte).join("; ") || "(überlass ich dir)"}\n${v.hook ? `Erste Zeile: „${v.hook}“\n` : "Die erste Zeile muss als Hook funktionieren (max. 125 Zeichen).\n"}${CAPTION_RULES}\nDanach${kw(v) ? ` ein Aufruf mit dem Keyword ${kw(v)} und` : ""} genau dieser feste Abschluss (wörtlich, ohne Gruß mit Namen):\n${capEnd()}\nGanz am Ende 5 Keywords in GROSSBUCHSTABEN mit · getrennt, passend zu genau diesem Thema, wie SEO: Begriffe, nach denen Frauen auf Instagram und Google suchen, mindestens eins mit Mainz (Vorschlag: ${suggestKeywords([v.thema, ...lines(v.punkte)].join(" "))}). Keine Hashtags.` },
+    prompt: (v) => `Schreib mir einen kompletten Post zum Thema „${v.thema || "…"}“, genau im Ausgabeformat aus Teil 5 (Cover-Hook, Text auf dem Video, Caption mit Schlussblock und 5 Keywords, Posting-Zeit).\nInhalt: ${lines(v.punkte).join("; ") || "(überlass ich dir)"}\n${v.hook ? `Cover-Hook: „${v.hook}“\n` : ""}${kw(v) ? `Aufruf vor dem Schlussblock mit dem Kommentar-Wort ${kw(v)}.\n` : ""}` },
   { id: "carousel", grp: "Content erstellen", icon: "▤", name: "Karussell", desc: "Slide für Slide, mit Swipe-Logik. Direkt ins Karussell-Studio.",
     fields: [{ k: "thema", label: "Thema", type: "theme" }, { k: "punkte", label: "Deine Punkte (einer pro Zeile, optional)", type: "area" },
       { k: "anzahl", label: "Anzahl Folien", type: "select", options: [["5", "5"], ["7", "7"], ["9", "9"]] }, { k: "keyword", label: "Keyword für den Aufruf", type: "text", ph: "optional" }],
@@ -287,7 +291,7 @@ const TOOLS = [
       const end = { reel: "Story 6 · Übergang: „Das ganze Video dazu ist gerade online.“ + Beitrag teilen", termin: "Story 6 · Link-Sticker zu deinen Terminen: „Wenn du spürst, dass es Zeit für dich ist.“", guide: "Story 6 · „Schreib mir ANKOMMEN und ich schick dir den Guide.“", naehe: "Story 6 · Ein ruhiges Foto von dir mit einem Satz, wie es dir heute geht." }[v.ziel || "reel"];
       const text = [`Story 1 · Einstieg (Video von dir): „Ich muss dir was erzählen, über ${t}.“`,
         `Story 2 · Umfrage-Sticker: „Kennst du das?“ → „Ja, total“ / „Eher nicht“`,
-        `Story 3 · Einblick: ${th ? THEMES[th].body[0] : "Was ich bei meinen Kundinnen oft sehe."}`,
+        `Story 3 · Einblick: ${th ? THEMES[th].body[0] : "Was ich auf meiner Liege oft spüre."}`,
         `Story 4 · Frage-Sticker: „Was hilft dir, wenn ${t} dich begleitet?“`,
         `Story 5 · Mini-Tipp: ${th ? (THEMES[th].body[1] || THEMES[th].body[0]) : "Ein kleines Ritual für heute Abend."}`, end,
         `Story 7 · Antworten aus dem Frage-Sticker teilen (am nächsten Tag)`].join("\n\n");
@@ -332,7 +336,7 @@ const TOOLS = [
       const tips = [];
       if (!pts[1][0]) tips.push("Sag in der ersten Zeile, für wen du da bist. Neue Besucherinnen entscheiden in zwei Sekunden, ob sie folgen.");
       if (/SANFT · BEGLEITEND/i.test(v.links || "")) tips.push("Benenne den Guide-Link so, dass man ihn versteht, z. B. „FREE GUIDE: ANKOMMEN“. Und stell „DEIN ERSTER SCHRITT ZU MIR“ an die erste Stelle, weil jede Caption darauf verweist.");
-      if (/aufrufe/i.test(v.zahlen || "") && /\b\d{2,3} Follower/i.test(v.zahlen || "")) tips.push("Viele Aufrufe, wenige Follower: Deine Reels werden gesehen, aber das Profil überzeugt noch nicht zum Folgen. Pinne 3 Beiträge an: wer du bist, wie eine Behandlung abläuft, eine Kundinnenstimme.");
+      if (/aufrufe/i.test(v.zahlen || "") && /\b\d{2,3} Follower/i.test(v.zahlen || "")) tips.push("Viele Aufrufe, wenige Follower: Deine Reels werden gesehen, aber das Profil überzeugt noch nicht zum Folgen. Pinne 3 Beiträge an: wer du bist, wie eine Behandlung abläuft, eine Stimme einer Frau, die bei dir war.");
       if (!/über mich|behandlung/i.test(v.zahlen || "")) tips.push("Ergänze ein Highlight „Über mich“ oder „Behandlung“, damit neue Frauen dich und den Ablauf sofort kennenlernen.");
       return { text: `Dein Profil-Wert: ${score} von 100\n\n${tips.length ? "Was dir am meisten bringt:\n" + tips.map((t, i) => `${i + 1}. ${t}`).join("\n") + "\n\n" : ""}Vorschlag für deine Bio (${[...bioIdea].length} von 150 Zeichen):\n${bioIdea}\n\nName-Feld: ${name.includes("|") ? name + " (passt, das Suchwort ist drin)" : "Sevda | Maderotherapie Mainz"}`, checks: pts, score: { score, good: [], tips: [] } };
     },
@@ -427,8 +431,10 @@ const PROMPTS = [
 
 // ------------------------------------------------------------ Auftrag für Claude bauen
 function fullPrompt(task) {
+  // Jeder Auftrag an Claude enthält Sevdas kompletten Master-Prompt (Teil 1 bis 9), danach nur noch die Aufgabe.
   const st = h.settings();
-  return `${task}\n\n---\nSo klinge ich (bitte genau so schreiben):\n${voiceMd()}\n\nÜber meine Marke:\n${(st.brand || "").slice(0, 1800)}\n\nMein Wochenrhythmus: ${WEEK_IDEAS.map(x => x.label).join(", ")}.\nMeine Begleitungen: ${OFFERS.map(o => o.name).join(", ")}.\nSo baue ich Captions auf: ${CAPTION_RULES}\nJede Instagram-Caption endet (vor den Keywords) wörtlich mit diesem festen Abschluss, ohne Gruß mit Namen:\n${capEnd()}\nKeywords am Caption-Ende: 5 in GROSSBUCHSTABEN, mit · getrennt, bei jedem Beitrag neu passend zum Thema gewählt (wie SEO, auch für Google), mindestens eins mit Mainz. Zum Beispiel: ${st.keywords || KEYWORDS_TEXT}\nHashtags: ${st.tagsOn ? (st.hashtags || HASHTAGS_TEXT) : "keine"}\n${st.captionExamples ? `\nZwei meiner echten Captions als Vorlage (Stil, Länge und Aufbau genau so):\n${st.captionExamples.slice(0, 3500)}\n` : ""}\nWichtig: Schreib auf Deutsch, in meiner Stimme. Verwende NIE diese Wörter: ${lines(tabooList()).join(", ")}. Keine Gedankenstriche, keine KI-Floskeln.`;
+  const extra = lines(tabooList()).filter(w => !MASTER_TABOO.some(m => m.toLowerCase() === w.toLowerCase()));
+  return `${MASTER_PROMPT}\n==================================================\nAUFTRAG\n==================================================\n\n${task}${extra.length ? `\n\nZusätzlich NIE verwenden: ${extra.join(", ")}.` : ""}\n\nHalte dich bei allem genau an den Master-Prompt oben.`;
 }
 function copyText(t, msg = "Kopiert.") {
   // ohne await, damit Safari das Kopieren als Fingertipp erkennt
@@ -542,7 +548,7 @@ async function renderBank() {
       <div class="row wrap"><button id="bMore">In Claude öffnen</button><button class="ghost" id="bMoreCopy">Auftrag kopieren</button></div></section>`;
   $("bQ").oninput = (e) => { bQuery = e.target.value; drawBank(); };
   $("socBody").querySelectorAll("[data-bt]").forEach(b => b.onclick = () => { bTab = b.dataset.bt; bTheme = ""; $("socBody").querySelectorAll("[data-bt]").forEach(x => x.classList.toggle("active", x === b)); drawBank(); });
-  const morePrompt = () => fullPrompt(({ hooks: `Schreib mir 20 neue Instagram-Hooks${bTheme ? ` zum Thema „${bTheme}“` : ""}. Direkt und berührend aus dem Schmerzpunkt meiner Wunschkundin, ohne Angst oder Alarm. Höchstens 10 Wörter. Keine Wiederholung dieser Hooks: ${allHooks().slice(0, 25).map(x => x.text).join(" | ")}`,
+  const morePrompt = () => fullPrompt(({ hooks: `Schreib mir 20 neue Instagram-Hooks${bTheme ? ` zum Thema „${bTheme}“` : ""}. Direkt und berührend aus dem Schmerzpunkt der Frau, ohne Angst oder Alarm. Höchstens 10 Wörter. Keine Wiederholung dieser Hooks: ${allHooks().slice(0, 25).map(x => x.text).join(" | ")}`,
     captions: `Schreib mir 3 Instagram-Captions${bTheme ? ` zum Thema „${bTheme}“` : ""}. Hook in der ersten Zeile, kurze ruhige Sätze mit Weißraum, ein sanfter Aufruf, Abschluss mit meiner Grußformel, danach meine Keywords und 3 bis 5 Hashtags.`,
     ideen: `Gib mir 14 Content-Ideen für die nächsten zwei Wochen nach meinem Wochenrhythmus (${WEEK_IDEAS.map(x => x.label).join(", ")}). Pro Idee: Format, Hook, was man sieht, Aufruf.`,
     begleit: `Schreib mir für ${bTheme || "jede meiner Begleitungen (" + OFFERS.map(o => o.name).join(", ") + ")"} je 3 Hooks, eine Caption und eine Story-Idee. Ohne Preise, ohne Druck, ohne das Wort Angebot.`,
@@ -591,7 +597,7 @@ const TOUR = [
   ["4schnitt", "Video rein.", "Durchgestrichene Wörter fliegen raus.", "new"],
   ["5hook", "Einen Hook antippen.", "Er steht sofort im Video.", "hook:sec-hook"],
   ["6look", "Einen Look antippen.", "Schrift, Farbe und Licht passen zusammen.", "look:sec-mood"],
-  ["7caption", "Stil wählen, kopieren.", "Deine Hashtags sind schon dabei.", "hook:sec-caption"],
+  ["7caption", "Stil wählen, kopieren.", "Schlussblock und Keywords sind schon dabei.", "hook:sec-caption"],
   ["8planer", "Ab in den Planer.", "Von dort gibst du es an Instagram.", "plan"],
 ];
 export function openTour() {
@@ -631,11 +637,11 @@ const FLOW = [
   ["social:viral", "Idee prüfen", "Der Viral-Check sagt dir, ob sich das Filmen lohnt.", "2 Minuten"],
   ["social:reel", "Skript schreiben", "Thema antippen, Vorschlag erstellen. Fertig.", "5 Minuten"],
   ["new", "Reel filmen und schneiden", "„Neues Reel“ antippen. Dann oben die Schritte 1 bis 8 durchgehen.", "10 bis 20 Minuten"],
-  ["hook:sec-caption", "Caption fertig machen", "Stil wählen, kopieren. Hashtags sind dabei.", "2 Minuten"],
+  ["hook:sec-caption", "Caption fertig machen", "Stil wählen, kopieren. Schlussblock ist dabei.", "2 Minuten"],
   ["export:sec-publish", "Veröffentlichen", "Schritt 8: Plattform wählen, teilen, Caption einsetzen. Instagram, TikTok oder LinkedIn.", "2 Minuten"],
 ];
 const AREAS = [
-  ["Start, Meine Marke, Mein Planer", [["home", "Start", "Deine Reels und der schnelle Weg zu einem neuen Video."], ["brand", "Meine Marke", "Dein Markenprofil mit Tabuwörtern, Keywords und Hashtags. Alle Texte halten sich daran."], ["plan", "Mein Planer", "Dein Kalender. Hier landen Reels, Karussells und Pläne aus den Werkzeugen."]]],
+  ["Start, Meine Marke, Mein Planer", [["home", "Start", "Deine Reels und der schnelle Weg zu einem neuen Video."], ["brand", "Meine Marke", "Dein Markenprofil aus dem Master-Prompt, mit Verbotswörtern und Keywords. Alle Texte halten sich daran."], ["plan", "Mein Planer", "Dein Kalender. Hier landen Reels, Karussells und Pläne aus den Werkzeugen."]]],
   ["Das Fundament", [["social:stimme", "Marke & Stimme", "Wie du sprichst. Wird an jeden Text und jeden Auftrag für Claude angehängt."], ["social:profil", "Profil-Check", "Prüft Name und Bio und gibt dir einen Wert bis 100, mit Vorschlag für eine bessere Bio."], ["social:prompts", "Prompt-Bibliothek", "15 fertige Aufträge für Claude. Tippen, und Claude öffnet sich mit dem Auftrag."]]],
   ["Social-Media-Werkzeuge", [["studio", "Cutting Studio", "Dein Reel schneiden. Oben die Schritte 1 bis 8, von Import bis Veröffentlichen."], ["social:repurpose", "Content-Remixer", "Macht aus einem fertigen Reel ein Karussell und eine Story-Reihe."], ["carousel", "Karussell-Studio", "Folien gestalten und als Bilder speichern."], ["text", "Text-Reel-Studio", "Reels ohne Sprechen: nur Text auf einem Video oder Bild."], ["social:story", "Story-Ablauf", "6 bis 7 Stories mit Umfrage und Frage-Sticker."], ["social:angebot", "Deine Begleitung", "Deine Begleitung klar in Worte fassen, mit Post-Text und Highlight."]]],
   ["Instagram-Helfer", [["social:bank", "Inhalts-Bank", "Über 150 Hooks, Ideen für jeden Wochentag, fertige Captions und Stories. Tippen, kopieren, fertig."], ["social", "Alle Helfer", "Alle Werkzeuge auf einer Seite."], ["social:caption", "Caption, Hook-Check, Viral-Check", "Texte schreiben und prüfen, bevor du postest."], ["social:plan", "Content-Plan und Audit", "Plan für mehrere Wochen, und ein Blick, was bei dir gut lief."], ["social:comment", "Kommentare, Antworten, Nachrichten", "Texte für den Austausch, die nicht nach Bot klingen."], ["social:human", "KI-Sprache entschärfen", "Macht einen Text wieder menschlich."]]],
@@ -676,7 +682,7 @@ function renderPrompts() {
   window.scrollTo(0, 0);
   const fillP = (p) => p.replace(/\[wer\]/g, wunsch()).replace(/\[wie ich spreche\]|\[beschreiben\](?=\.\s*$)/g, voice.ansprache || "[wie ich spreche]").replace(/\[meine Farben und mein Stil\]/g, "Oséa-Farben #350e13 und #eeeae7, ruhig, warm, Montserrat").replace(/\[mein Business\]/g, "Oséa Studios, Maderotherapie in Mainz");
   $("socBody").innerHTML = `<button class="ghost small back" id="socBack">← Alle Werkzeuge</button>
-    <section class="hero"><div class="eyebrow">Bibliothek</div><h1>Aufträge für <em>Claude</em></h1><p class="sub">Tipp auf „Kopieren“ oder „In Claude öffnen“. Was in [Klammern] steht, ersetzt du durch deine Angaben. Deine Stimme hängt automatisch dran.</p></section>
+    <section class="hero"><div class="eyebrow">Bibliothek</div><h1>Aufträge für <em>Claude</em></h1><p class="sub">Tipp auf „Kopieren“ oder „In Claude öffnen“. Was in [Klammern] steht, ersetzt du durch deine Angaben. Dein Master-Prompt hängt automatisch komplett dran.</p></section>
     ${["Instagram", "Denken"].map(g => `<h3 class="soc-grp">${g === "Instagram" ? "Für Instagram" : "Zum Denken und Planen"}</h3><div class="prompts">${PROMPTS.filter(p => p[0] === g).map((p, i) => `<div class="pcard"><b>${esc(p[1])}</b><p>${esc(fillP(p[2]))}</p><div class="row"><button class="ghost small" data-c="${PROMPTS.indexOf(p)}">Kopieren</button><button class="small" data-o="${PROMPTS.indexOf(p)}">In Claude öffnen</button></div></div>`).join("")}</div>`).join("")}`;
   $("socBody").querySelectorAll("[data-c]").forEach(b => b.onclick = () => copyText(fullPrompt(fillP(PROMPTS[+b.dataset.c][2])), "Auftrag kopiert."));
   $("socBody").querySelectorAll("[data-o]").forEach(b => b.onclick = () => openInClaude(fullPrompt(fillP(PROMPTS[+b.dataset.o][2]))));
@@ -711,7 +717,7 @@ async function openTool(id) {
     <div class="soc-grid">
       <section class="card"><div class="stepl"><span>1</span>Deine Angaben</div>${fields}
         <div class="row wrap"><button id="socGo">✨ Vorschlag erstellen</button>${hasKey ? `<button class="ghost" id="socAI">Direkt mit Claude</button>` : ""}</div>
-        <div class="howto"><b>Mit Claude noch besser:</b> Tipp auf „Auftrag kopieren“ und füg ihn in der Claude-App ein. Deine Stimme hängt automatisch dran.
+        <div class="howto"><b>Mit Claude noch besser:</b> Tipp auf „Auftrag kopieren“ und füg ihn in der Claude-App ein. Dein Master-Prompt hängt automatisch komplett dran.
           <div class="row wrap"><button class="ghost small" id="socCopyP">Auftrag kopieren</button><button class="ghost small" id="socOpenP">In Claude öffnen</button></div></div>
       </section>
       <section class="card"><div class="stepl"><span>2</span>Ergebnis</div>
