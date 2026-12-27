@@ -680,7 +680,7 @@ function renderVoice() {
 }
 function renderPrompts() {
   window.scrollTo(0, 0);
-  const fillP = (p) => p.replace(/\[wer\]/g, wunsch()).replace(/\[wie ich spreche\]|\[beschreiben\](?=\.\s*$)/g, voice.ansprache || "[wie ich spreche]").replace(/\[meine Farben und mein Stil\]/g, "Oséa-Farben #350e13 und #eeeae7, ruhig, warm, Montserrat").replace(/\[mein Business\]/g, "Oséa Studios, Maderotherapie in Mainz");
+  const fillP = (p) => p.replace(/\[wer\]/g, wunsch()).replace(/\[wie ich spreche\]|\[beschreiben\](?=\.\s*$)/g, voice.ansprache || "[wie ich spreche]").replace(/\[meine Farben und mein Stil\]/g, "Oséa-Farben Nachtblau #091540, Creme #F0E7D8 und Himmelblau #BBDEF0, ruhig, warm, Montserrat").replace(/\[mein Business\]/g, "Oséa Studios, Maderotherapie in Mainz");
   $("socBody").innerHTML = `<button class="ghost small back" id="socBack">← Alle Werkzeuge</button>
     <section class="hero"><div class="eyebrow">Bibliothek</div><h1>Aufträge für <em>Claude</em></h1><p class="sub">Tipp auf „Kopieren“ oder „In Claude öffnen“. Was in [Klammern] steht, ersetzt du durch deine Angaben. Dein Master-Prompt hängt automatisch komplett dran.</p></section>
     ${["Instagram", "Denken"].map(g => `<h3 class="soc-grp">${g === "Instagram" ? "Für Instagram" : "Zum Denken und Planen"}</h3><div class="prompts">${PROMPTS.filter(p => p[0] === g).map((p, i) => `<div class="pcard"><b>${esc(p[1])}</b><p>${esc(fillP(p[2]))}</p><div class="row"><button class="ghost small" data-c="${PROMPTS.indexOf(p)}">Kopieren</button><button class="small" data-o="${PROMPTS.indexOf(p)}">In Claude öffnen</button></div></div>`).join("")}</div>`).join("")}`;
