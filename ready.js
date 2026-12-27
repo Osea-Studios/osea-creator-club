@@ -3,7 +3,7 @@ import { MASTER_POSTED } from "./master.js";
 // Alles nur Vorlagen. Sevda fügt ihr Video oder Bild hinzu, prüft kurz und teilt selbst.
 import { KEYWORDS_TEXT, CAPTION_END, suggestKeywords } from "./profil.js";
 import { CAPS, ONSCREEN, fullCaption } from "./captions.js";
-import { MP, MP_TITLES, MP_HOW } from "./captions-master.js";
+import { NP } from "./captions-master.js";
 
 // Folien kurz schreiben: erste = Titel, letzte = Abschluss (Titel | Pille), dazwischen Text. *kursiv* = betont.
 const S = (arr, ctaPill) => arr.map((t, i) => i === 0 ? { layout: "titel", title: t, body: "" }
@@ -122,7 +122,7 @@ export const CAROUSELS = [
     caption: ["Der Frühling kommt nicht über Nacht. Du auch nicht.", "Vier Wochen, jede Woche ein kleiner Schritt. Mehr nicht."],
     cta: "Speicher dir das und fang am Montag an 🤍",
     slides: S(["dein frühlings-ritual:\n*4 wochen, 4 kleine schritte*",
-      "woche 1\njeden morgen das fenster auf.\n*drei atemzüge* kalte luft.",
+      "woche 1\njeden morgen *fünf minuten* länger\nim bett liegen bleiben.",
       "woche 2\njeden tag *zehn minuten* draußen gehen.\nohne kopfhörer.",
       "woche 3\neine sache aussortieren,\ndie dich *jeden tag* nervt.",
       "woche 4\neine stunde in der woche,\ndie *nur dir* gehört.",
@@ -134,9 +134,9 @@ export const CAROUSELS = [
 // Abgeglichen mit ihrem Feed-Inventar (184 Beiträge): neue Wortwahl, Lücken genutzt, mehr Behandlungsvideos in Ich-Sicht und Sprechen,
 // wenige Textbilder. Ziel je Post: Reichweite, Vertrauen, Nähe, Einladung.
 export const PLAN_WEEKS = [
-  "Woche 1 · Einblicke und Rauhnächte-Abende", "Woche 2 · Feiertage ohne Hetze", "Woche 3 · Zwischen den Jahren", "Woche 4 · Sanft ins neue Jahr",
-  "Woche 5 · Dein Körper im Winter", "Woche 6 · Echte Einblicke", "Woche 7 · Frauenkörper in Zyklen", "Woche 8 · Kakao und Rituale",
-  "Woche 9 · Fastnacht und Valentinstag", "Woche 10 · Nein sagen dürfen", "Woche 11 · Vorfreude auf den Frühling",
+  "Woche 1 · Einblicke und Rauhnächte-Abende", "Woche 2 · Feiertage und Nachklang", "Woche 3 · Zwischen den Jahren", "Woche 4 · Ankommen bei mir",
+  "Woche 5 · Dein Körper im Winter", "Woche 6 · Vertrauen: so arbeite ich", "Woche 7 · Als Frau in deinem Rhythmus", "Woche 8 · Rituale und Ruhe",
+  "Woche 9 · Fastnacht, Fastenzeit und Valentinstag", "Woche 10 · Nein sagen dürfen", "Woche 11 · Langsam in den Frühling",
 ];
 const MIC = "Sprich in die Kamera, mit Mikro, ruhiges Licht. Sag es in deinen Worten, ungefähr so:";
 // t = Sprechen (Text wird zum Sprechtext), v = Video ohne Sprechen, c = fertiges Karussell
@@ -415,7 +415,22 @@ const WEEKS = [
 ];
 const START = new Date(2026, 11, 14);
 const isoD = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-export const PLAN = WEEKS.flatMap((w, wi) => w.map((x, di) => { const d = new Date(START); d.setDate(START.getDate() + wi * 7 + di); const date = isoD(d); const m = MP[date]; return { ...x, title: MP_TITLES[date] || x.title, hook: m && m.hook ? m.hook : x.hook, how: MP_HOW[date] || spokenHow(x, date), onscreen: ONSCREEN[date] || x.onscreen, date, week: wi }; }));
+const OLD_PLAN = WEEKS.flatMap((w, wi) => w.map((x, di) => { const d = new Date(START); d.setDate(START.getDate() + wi * 7 + di); const date = isoD(d); return { ...x, how: spokenHow(x, date), onscreen: ONSCREEN[date] || x.onscreen, date, week: wi }; }));
+// 27.12.2026: Neuer Plan ab heute (captions-master.js). Alte Einträge davor bleiben nur zum Nachschlagen.
+export const PLAN_FROM = "2026-12-27";
+const GOALS = ["Inspiration", "Nähe", "Vertrauen", "Nähe", "Speichern + Vertrauen", "Nähe", "Reichweite"]; // So..Sa
+const EGO = "Ich-Sicht ohne Sprechen: Kamera über deiner Schulter oder auf dem Stativ, nur Hände, Tools und Haut (eine Frau mit ihrer Erlaubnis, ohne Gesicht, mit Decke). Langsame Bahnen, ein langer Clip ohne viele Schnitte. Nur der Text im Bild.";
+const CLIP = "Ohne Sprechen. Ein ruhiger Clip, der zum Text im Bild passt (zum Beispiel Hände, Tasse, Fenster, Liege, Tools). Nur der Text im Bild.";
+function howFor(n) {
+  if (n.fmt === "car") return "Fertig gestaltet. Wenn du magst, im Karussell-Studio noch ein eigenes Foto einsetzen.";
+  if (n.fmt === "ego") return EGO;
+  if (n.fmt === "clip") return CLIP;
+  const paras = n.cap.split(/\n\s*\n/).filter(p => !/\?\s*(🤍)?$/.test(p.trim()) && !/^(Von Herzen|deine Sevda|Liebe du)/.test(p.trim()));
+  return `${MIC}\n„${paras.join(" ").replace(/\s*\n\s*/g, " ")}“`;
+}
+const weekOf = (date) => Math.floor((new Date(date + "T12:00") - new Date(2026, 11, 14, 12)) / (7 * 864e5));
+const NEW_PLAN = NP.map(n => ({ kind: n.kind, title: n.title, goal: GOALS[new Date(n.date + "T12:00").getDay()], hook: n.hook, onscreen: n.on, ...(n.car ? { car: n.car } : {}), how: howFor(n), date: n.date, week: weekOf(n.date), ...(n.date === "2026-12-29" ? { time: "19:00" } : {}) }));
+export const PLAN = [...OLD_PLAN.filter(p => p.date < PLAN_FROM && !(p.car && NP.some(n => n.car === p.car))), ...NEW_PLAN];
 // Sprech-Text für Talking-Head-Reels kommt aus der aktuellen Caption (Sevdas Ton-Regeln), ohne Aufruf am Ende
 function spokenHow(x, date) {
   if (!CAPS[date] || !String(x.how || "").startsWith(MIC)) return x.how;
@@ -431,6 +446,7 @@ export const DROPPED = new Set(["2026-12-15"]);
 export const FIXED_DATES = new Set(["2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26",
   "2026-12-28", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03", "2027-01-04", "2027-01-06", "2027-01-08", "2027-01-31", "2027-02-05", "2027-02-06", "2027-02-07",
   "2027-02-08", "2027-02-09", "2027-02-10", "2027-02-12", "2027-02-14", "2027-02-21", "2027-02-22", "2027-02-24", "2027-02-25", "2027-02-27", "2027-02-28"]);
+for (const n of NP) { if (n.fixed) FIXED_DATES.add(n.date); else FIXED_DATES.delete(n.date); }
 export function readyCaption(lines, cta, hook, end = CAPTION_END, kw = KEYWORDS_TEXT, tg = "") {
   const parts = [hook, ...(lines || [])].filter(Boolean);
   const uniq = parts.filter((x, i) => parts.indexOf(x) === i);

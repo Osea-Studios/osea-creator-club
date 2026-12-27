@@ -1,483 +1,837 @@
-// Captions nach dem Master-Prompt (26.12.2026), neu geschrieben am 27.12.2026 auf Sevdas Wunsch.
+// Neuer Plan 27.12.2026 bis 28.02.2027 nach dem Master-Prompt, jede Caption einzeln (27.12.2026, Sevdas Maßstab = ihre Caption vom 29.12.).
 // t: std = Schlussblock, event = ohne „Deinen ersten Schritt …“, gruss = endet mit „deine Sevda“, danach nur 📍 Mainz.
-export const MP = {
- "2026-12-17": {
-  "t": "std",
-  "kw": "MADEROTHERAPIE MAINZ · ERSTE BEHANDLUNG · VERTRAUEN · ANKOMMEN · NERVENSYSTEM",
-  "hook": "",
-  "on": "",
-  "cap": "Vor dem ersten Termin kreisen bei vielen Frauen die gleichen Fragen im Kopf.\nLeise, manchmal schon Tage vorher.\nWas ziehe ich an? Muss ich reden? Was, wenn es mir zu viel wird?\n\nIch verstehe das so gut.\nDu gehst zu jemandem, den du noch nicht kennst,\nund legst dich mit deinem ganzen Körper in ihre Hände.\n\nDarum nehme ich mir am Anfang Zeit für dich.\nErst wenn du liegst und dein Atem ruhiger wird, beginne ich mit meinen Tools aus Holz.\nIch spüre, wie dein Gewebe auf den Rhythmus antwortet,\nund ich passe mich an, Schritt um Schritt, so wie dein Nervensystem mitkommt.\nDie Behandlung ist spürbar. Und du kannst jederzeit sagen, wenn du etwas anders brauchst.\n\nViele Fragen lösen sich auf, sobald du einmal da warst.\nUnd für alle anderen sind die Antworten in diesem Karussell.\n\nWelche Frage hast du dich bisher nicht getraut zu stellen? 🤍"
- },
- "2026-12-27": {
-  "t": "std",
-  "kw": "MADEROTHERAPIE MAINZ · HOLZ TOOLS · SORGFALT · NERVENSYSTEM · ANKOMMEN",
-  "hook": "Du bist schon längst zuhause. Und ich bin noch bei dir.",
-  "on": "Jedes Tool bekommt nach dir seinen Moment.",
-  "cap": "Wenn du nach deiner Behandlung die Tür hinter dir schließt,\nist es bei mir noch ganz still.\n\nDann nehme ich jedes meiner Tools aus Holz in die Hand.\nIch reinige es, lege es zurück an seinen Platz\nund gehe in Gedanken noch einmal durch, was ich gespürt habe.\nWo dein Gewebe am Anfang festgehalten hat.\nWann die Lymphe wieder ins Fließen kam.\nUnd den Moment, in dem dein Nervensystem endlich heruntergefahren ist und dein Atem tiefer wurde.\n\nFür mich gehört das dazu.\nDenn die nächste Frau soll genauso ankommen dürfen wie du.\nMit Tools, die vorbereitet sind, und mit mir, die ganz bei ihr ist.\n\nUnd du?\nDu liegst vielleicht gerade auf deinem Sofa,\ndie Beine leichter, der Bauch still,\nund spürst noch ein bisschen nach.\n\nGenau dafür mache ich das.\nNicht für die eine Stunde. Sondern für das, was danach in dir bleibt."
- },
- "2026-12-28": {
-  "t": "gruss",
-  "kw": "RÜCKBLICK 2026 · OSÉA STUDIOS · MADEROTHERAPIE MAINZ · ANKOMMEN · LOSLASSEN",
-  "hook": "2026 in 30 Sekunden. So sah mein Jahr auf und neben der Liege aus.",
-  "on": "Ein Jahr voller kleiner, stiller Momente.",
-  "cap": "Ich habe mir in den letzten Tagen meine Videos von diesem Jahr angeschaut.\nUnd bin an so vielen kleinen Momenten hängen geblieben.\n\nMeine Tools aus Holz, sauber nebeneinander, bevor die erste Frau kommt.\nDie Liege mit der Decke, die schon auf dich wartet.\nDie Tassen mit zeremoniellem Kakao in vielen Händen.\nUnd die Stille nach einer Behandlung, wenn das Nervensystem heruntergefahren ist\nund niemand mehr etwas sagen muss.\n\nIn jedem dieser Bilder steckt eine Frau,\ndie sich getraut hat, zu kommen.\nMit schweren Beinen, mit festem Bauch, mit einem Kopf, der nie Pause macht.\nUnd die irgendwann gemerkt hat, wie ihr Gewebe loslässt und der Atem tiefer wird.\n\nIch nehme all das mit ins neue Jahr.\nNicht als Rückblick, der abgehakt ist,\nsondern als Grund, warum ich das hier jeden Tag so gern mache.\n\nKomm gut in die letzten Tage des Jahres.\nLangsam, und ganz bei dir.\n\ndeine Sevda 🤍"
- },
- "2026-12-29": {
-  "t": "std",
-  "kw": "MADEROTHERAPIE MAINZ · NACH DER BEHANDLUNG · LYMPHE · NERVENSYSTEM · SPÜREN",
-  "hook": "Du gehst nach Hause. Und dein Körper ist noch lange nicht fertig.",
-  "on": "Tag 1, Tag 2, Tag 3.\nDein Körper arbeitet weiter.",
-  "cap": "Viele Frauen sind überrascht, was nach ihrer Behandlung noch alles passiert.\n\nAuf meiner Liege arbeite ich mit meinen Tools aus Holz in einem ruhigen Rhythmus über deine Beine, deinen Bauch, deinen Rücken.\nIch spüre, wie dein Gewebe nach und nach nachgibt\nund die Lymphe wieder ins Fließen kommt.\nDein Nervensystem fährt herunter, dein Atem wird tiefer.\nUnd genau das nimmst du mit nach Hause.\n\nAm ersten Tag bist du vielleicht müde.\nRichtig müde. Das ist normal, dein Körper verarbeitet.\nIn der Nacht schläfst du oft tiefer als sonst.\nAm zweiten Tag fühlen sich viele Frauen leichter, die Beine freier, der Bauch ruhiger.\nUnd am dritten Tag merkst du manchmal erst,\ndass du gar nicht mehr so festhältst wie vorher.\n\nTrink in diesen Tagen viel Wasser.\nGönn dir Pausen, wann immer sie gehen.\nAlles darf, nichts muss.\n\nVielleicht ist das Schönste an einer Behandlung gar nicht die Stunde selbst.\nSondern die Tage danach, in denen du dich langsam wieder spürst."
- },
- "2026-12-30": {
-  "t": "std",
-  "kw": "MADEROTHERAPIE MAINZ · ZYKLUS · KÖRPERGEFÜHL · NERVENSYSTEM · LOSLASSEN",
-  "hook": "Letzte Woche ging alles leicht. Diese Woche fühlt sich dein Körper an wie Blei.",
-  "on": "Dein Körper hat seinen eigenen Rhythmus.\nDu darfst ihm folgen.",
-  "cap": "Eine Woche lang fühlst du dich klar, voller Lust auf Neues.\nUnd dann wachst du auf, dein Bauch ist gespannt, deine Beine sind schwer,\nund alles ist dir ein bisschen zu viel.\nUnd du fragst dich, was mit dir los ist.\n\nAls Frau lebst du in einem Rhythmus.\nDein Zyklus verändert, wie sich dein Körper anfühlt, wie viel du trägst, wie dünnhäutig du bist.\nDas ist kein Fehler. Das bist du.\n\nAuf meiner Liege merke ich das oft.\nAn manchen Tagen ist dein Gewebe offen und lässt schnell los,\nan anderen hält es mehr fest.\nDann werde ich mit meinen Tools aus Holz langsamer,\narbeite mich behutsam über deinen Bauch und deine Beine,\nbis die Lymphe wieder fließt und dein Nervensystem zur Ruhe kommt.\n\nDanach liegst du da, der Bauch freier, der Atem tiefer.\nUnd du spürst: Ich muss nicht jeden Tag gleich sein.\n\nVielleicht beginnt Selbstfürsorge genau dort.\nNicht in einem Plan, sondern darin, deinem eigenen Rhythmus zu vertrauen."
- },
- "2026-12-31": {
-  "t": "gruss",
-  "kw": "SILVESTER · NEIN SAGEN · LOSLASSEN · MADEROTHERAPIE MAINZ · NEUES JAHR",
-  "hook": "",
-  "on": "",
-  "cap": "Heute Nacht wird wieder angestoßen, gezählt und geplant.\nUnd bevor das alles losgeht, möchte ich dir etwas mitgeben.\n\nDein Körper hat dieses Jahr so oft Ja gesagt.\nZum nächsten Termin, zur nächsten Aufgabe, zum Weitermachen, obwohl er längst müde war.\nIch spüre das auf meiner Liege, wenn ich mit meinen Tools aus Holz über dein Gewebe gehe\nund merke, wie viel es festgehalten hat.\nWie lange dein Nervensystem durchgehalten hat, ohne Pause.\n\nDarum wünsche ich dir für das neue Jahr nicht mehr Disziplin.\nIch wünsche dir ein paar freundliche Neins.\nKleine, leise, die niemand bemerkt, außer dein Körper.\n\nSpeicher dir das Karussell und schau es dir an,\nwenn das neue Jahr wieder schneller wird.\n\nWelches Nein nimmst du mit ins neue Jahr?\n\nKomm gut rüber. Langsam, wenn du magst.\ndeine Sevda 🤍"
- },
- "2027-01-01": {
-  "t": "gruss",
-  "kw": "NEUES JAHR · ANKOMMEN · SPÜREN · MADEROTHERAPIE MAINZ · NERVENSYSTEM",
-  "hook": "Der erste Morgen im Jahr. Und niemand braucht gerade etwas von dir.",
-  "on": "Bleib noch einen Moment liegen.\nHeute muss nichts anfangen.",
-  "cap": "Vielleicht liegst du gerade noch im Bett.\nDraußen ist es still, die Nacht war lang, und für ein paar Minuten will niemand etwas von dir.\n\nIch wünsche dir, dass du diesen Moment nicht gleich füllst.\nNicht mit Plänen, nicht mit Listen, nicht mit dem, was du dieses Jahr alles anders machen willst.\n\nSpür einmal in deinen Bauch.\nIn deine Beine.\nIn deinen Rücken, der so viel trägt.\nWie fühlt es sich an, wenn du einfach nur da bist?\n\nGenau dieses Gefühl möchte ich dir auch dieses Jahr auf meiner Liege schenken.\nWenn meine Tools aus Holz langsam über dein Gewebe gehen,\ndie Lymphe wieder fließen darf\nund dein Nervensystem merkt: Jetzt ist Ruhe.\n\nIch freue mich auf jede Frau, die dieses Jahr zu mir findet.\nUnd auf jede, die einfach still mitliest.\n\nEin sanftes, gutes neues Jahr für dich,\ndeine Sevda 🤍"
- },
- "2027-01-02": {
-  "t": "std",
-  "kw": "MADEROTHERAPIE MAINZ · ERSCHÖPFUNG · NERVENSYSTEM · LYMPHE · LOSLASSEN",
-  "hook": "Kaum hast du frei, meldet sich dein ganzer Körper.",
-  "on": "Erst wenn du stehen bleibst,\nholt dich alles ein.",
-  "cap": "Wochenlang hast du funktioniert.\nGeschenke, Besuche, volle Tische, kaum Schlaf.\nUnd jetzt, wo endlich nichts mehr ansteht, kommt alles auf einmal.\nDer Kopf brummt, der Bauch ist aufgebläht, der Rücken zieht.\nUnd du fragst dich, warum ausgerechnet jetzt.\n\nDein Körper hat gewartet.\nSolange du gebraucht wurdest, hat dein Nervensystem durchgehalten.\nJetzt lässt es zum ersten Mal ein bisschen los, und du spürst, was liegen geblieben ist.\n\nAuf meiner Liege beginne ich genau da.\nMit meinen Tools aus Holz finde ich die Stellen, an denen dein Gewebe noch festhält,\nund gebe ihm Schritt um Schritt seinen Rhythmus zurück.\nDie Lymphe kommt ins Fließen, der Atem wird tiefer,\nund irgendwann sinkt dein ganzer Körper ein bisschen tiefer in die Liege.\n\nDanach bist du vielleicht müde, und das ist in Ordnung.\nAber es ist eine andere Müdigkeit. Eine, nach der du wieder bei dir ankommst.\n\nVielleicht ist das, was sich jetzt meldet, kein Problem.\nSondern dein Körper, der endlich sagen darf, wie es ihm geht."
- },
- "2027-01-03": {
-  "t": "std",
-  "kw": "SONNTAGSRITUAL · RITUALE FÜR DICH · ANKOMMEN · NERVENSYSTEM · MADEROTHERAPIE MAINZ",
-  "hook": "",
-  "on": "",
-  "cap": "Der erste Sonntag im neuen Jahr.\nUnd vielleicht spürst du schon, wie morgen alles wieder losgeht.\n\nBevor es so weit ist, schenk dir heute drei kleine Momente.\nMorgens noch unter der Decke, mittags mit einer Tasse, abends mit deinen Händen auf dem Bauch.\nKeiner davon dauert länger als ein paar Minuten.\n\nIch sehe auf meiner Liege, wie viel solche Momente ausmachen.\nWenn ich mit meinen Tools aus Holz über dein Gewebe gehe und dein Nervensystem merkt, dass es nichts mehr tun muss,\ndann wird der Atem tiefer, und der Körper lässt los.\nDiese Momente kannst du dir auch zuhause schenken. Klein, aber regelmäßig.\n\nWelches Ritual probierst du heute?\nSpeicher dir das Karussell für die nächsten Sonntage. 🤍"
- },
- "2027-01-04": {
-  "t": "std",
-  "kw": "MADEROTHERAPIE MAINZ · BAUCH ENTSPANNEN · NERVENSYSTEM · ALLTAG · ANKOMMEN",
-  "hook": "Erster Arbeitstag. Und dein Bauch weiß es schon vor dir.",
-  "on": "Noch bevor der Wecker klingelt,\nist dein Bauch schon wieder fest.",
-  "cap": "Du wachst auf, und noch bevor du richtig wach bist, ist es da.\nDieses Ziehen im Bauch.\nDie Gedanken an die Mails, an die Termine, an alles, was in den letzten Wochen liegen geblieben ist.\n\nDein Bauch reagiert oft schneller als dein Kopf.\nEr spannt sich an, wenn dein Nervensystem wieder auf Alltag umschaltet.\nUnd viele Frauen tragen diese Spannung den ganzen Tag mit sich, ohne es zu merken.\n\nWenn du auf meiner Liege liegst, beginne ich genau dort.\nMit meinen Tools aus Holz arbeite ich mich in einem ruhigen Rhythmus über deinen Bauch.\nIch spüre, wo dein Gewebe festhält, und warte, bis es nachgibt.\nDie Lymphe darf wieder fließen,\nund irgendwann merke ich, wie dein Atem bis tief in den Bauch hinuntergeht.\n\nDanach fühlt sich dein Bauch frei an.\nStill. Als würde er zum ersten Mal seit Tagen wieder dir gehören.\n\nVielleicht ist dein erster Termin im neuen Jahr nicht der im Büro.\nSondern der, den du dir selbst schenkst."
- },
- "2027-01-05": {
-  "t": "std",
-  "kw": "MADEROTHERAPIE MAINZ · HOLZ TOOLS · GEWEBE · NERVENSYSTEM · LOSLASSEN",
-  "hook": "Jedes Holz hat bei mir eine eigene Aufgabe.",
-  "on": "Welches Tool ich nehme,\nentscheidet dein Gewebe.",
-  "cap": "Wenn du das erste Mal zu mir kommst, siehst du sie nebeneinander liegen.\nRunde, lange, gewölbte Tools aus Holz.\nUnd vielleicht fragst du dich, wofür ich so viele brauche.\n\nJedes davon hat seine Aufgabe.\nMit dem einen gleite ich langsam über deine Beine, damit die Lymphe wieder fließen kann.\nMit einem anderen arbeite ich mich an deinem Rücken entlang, dort, wo sich Spannung über Jahre festgesetzt hat.\nUnd am Bauch werde ich besonders behutsam, weil dort so viel getragen wird.\n\nIch entscheide das nicht vorher.\nIch spüre während der Behandlung, wie dein Gewebe antwortet.\nWo es offen ist, wo es noch festhält, wann dein Nervensystem bereit ist, loszulassen.\nUnd danach wähle ich das nächste Holz.\n\nDie Behandlung ist spürbar, und das darf sie auch sein.\nAber du wirst merken, wie dein Atem irgendwann tiefer wird\nund du gar nicht mehr darauf achtest, welches Tool gerade bei dir ist.\n\nAm Ende bleibt nur das Gefühl.\nLeichter. Freier. Wieder bei dir."
- },
- "2027-01-06": {
-  "t": "std",
-  "kw": "RAUHNÄCHTE · 13 WÜNSCHE · NEUES JAHR · SPÜREN · MADEROTHERAPIE MAINZ",
-  "hook": "Zwölf Wünsche hast du verbrannt. Einer ist übrig.",
-  "on": "Den letzten Wunsch\nerfüllst du dir selbst.",
-  "cap": "Heute endet die letzte Rauhnacht.\nUnd wenn du das Ritual mit den dreizehn Wünschen gemacht hast,\nhältst du jetzt einen letzten Zettel in der Hand.\n\nDiesen einen Wunsch übergibst du nicht.\nUm ihn darfst du dich selbst kümmern.\n\nIch finde das so schön, weil es so ehrlich ist.\nManches können wir abgeben, und manches liegt bei uns.\n\nVielleicht hat dein Wunsch mit deinem Körper zu tun.\nMit dem Gefühl, dich wieder zu spüren.\nMit Abenden, an denen deine Beine nicht mehr so schwer sind und dein Kopf endlich still wird.\n\nGenau dabei begleite ich dich gern.\nAuf meiner Liege, mit meinen Tools aus Holz, wenn dein Gewebe wieder in seinen Rhythmus findet\nund dein Nervensystem merkt, dass es loslassen darf.\n\nAber der erste Schritt gehört dir.\nVielleicht ist er heute ganz klein. Und genau richtig so."
- },
- "2027-01-07": {
-  "t": "std",
-  "kw": "MADEROTHERAPIE MAINZ · ERSTE BEHANDLUNG · VERTRAUEN · NERVENSYSTEM · ANKOMMEN",
-  "hook": "",
-  "on": "",
-  "cap": "Beim ersten Mal ist dein Körper noch vorsichtig.\nEr kennt mich nicht, er kennt meine Tools nicht, er weiß nicht, was kommt.\nUnd das ist gut so.\n\nIch spüre das sofort in deinem Gewebe.\nEs hält fest, es beobachtet, es wartet ab.\nDarum gehe ich beim ersten Mal ganz langsam vor und lasse deinem Nervensystem Zeit, Vertrauen zu fassen.\n\nBeim zweiten Mal ist schon etwas anders.\nDein Körper erinnert sich. Das Ankommen geht schneller, der Atem wird früher tief.\n\nUnd irgendwann kenne ich deine Stellen.\nDu kennst meinen Rhythmus.\nDie Lymphe fließt leichter, und du lässt los, noch bevor ich richtig begonnen habe.\n\nDarum empfehle ich am Anfang ein paar Termine in ruhigem Abstand.\nNicht als Pflicht. Als Einladung an deinen Körper, sich sicher zu fühlen.\n\nWie viele Termine zu dir passen, schauen wir gemeinsam an. 🤍"
- },
- "2027-01-08": {
-  "t": "event",
-  "kw": "KAKAOZEREMONIE MAINZ · FRAUENKREIS MAINZ · ZEREMONIELLER KAKAO · ANKOMMEN · RITUALE FÜR DICH",
-  "hook": "Bevor wir die erste Tasse trinken, passiert etwas ganz Stilles.",
-  "on": "Ein Kreis, eine Tasse,\nund ganz viel Ankommen.",
-  "cap": "Viele Frauen fragen mich, wie so ein Kakao-Abend bei mir eigentlich ist.\nIch verrate nicht alles. Ein bisschen darfst du selbst erleben.\n\nAber so viel kann ich dir sagen:\nWir kommen an. Ganz langsam.\nDie Handys bleiben in der Tasche, die Kerzen brennen, und jede bekommt ihren Platz im Kreis.\n\nBevor wir trinken, halten wir die warme Tasse eine Weile in den Händen.\nUnd ich merke jedes Mal, wie sich die Schultern im Kreis senken\nund das Nervensystem langsam herunterfährt.\nFremde Frauen atmen plötzlich im gleichen Rhythmus.\n\nWas danach passiert, ist an jedem Abend anders.\nManchmal wird gelacht. Manchmal ist es still. Manchmal fließen Tränen.\nUnd alles davon darf sein.\n\nEs ist dieselbe Ruhe, die ich in der Maderotherapie auf meiner Liege spüre,\nwenn meine Tools aus Holz über das Gewebe gehen und es loslässt.\nNur dass wir sie hier gemeinsam teilen.\n\nDie nächsten Kakao-Abende plane ich gerade.\nFolg mir hier auf Instagram, dann verpasst du den nächsten Abend nicht. 🤍"
- },
- "2027-01-09": {
-  "t": "std",
-  "kw": "MADEROTHERAPIE MAINZ · LYMPHE · ERSCHÖPFUNG · SPÜREN · SELBSTFÜRSORGE",
-  "hook": "17 Uhr. Und du merkst erst jetzt, dass du heute noch nichts getrunken hast.",
-  "on": "Dein Körper hat den ganzen Tag gewartet.",
-  "cap": "Kaffee am Morgen, schnell zwischendurch.\nUnd dann vergeht der Tag, und irgendwann stehst du in der Küche\nund merkst, dass du außer dem Kaffee kaum etwas getrunken hast.\nDein Kopf ist schwer, die Beine sind dick, und du fühlst dich wie ausgetrocknet.\n\nSo geht es so vielen Frauen.\nDu denkst an alle anderen, an Termine, an Essen für die Familie.\nNur an dich selbst denkst du erst, wenn dein Körper schon längst Bescheid gibt.\n\nWenn du auf meiner Liege liegst, spüre ich das oft im Gewebe.\nEs fühlt sich fest an, ein bisschen stumpf, als würde nichts mehr richtig fließen.\nMit meinen Tools aus Holz gebe ich ihm langsam seinen Rhythmus zurück,\ndie Lymphe kommt wieder in Bewegung,\nund dein Nervensystem darf für eine Stunde einfach nur ruhen.\n\nDanach sage ich dir immer: Trink viel Wasser.\nNicht als Regel, sondern weil dein Körper es dir danken wird.\n\nVielleicht fängt Selbstfürsorge genau hier an.\nMit einem Glas Wasser, das du heute nur für dich trinkst."
- },
- "2027-01-10": {
-  "t": "gruss",
-  "kw": "MADEROTHERAPIE MAINZ · ERSTER SCHRITT · ANKOMMEN · NERVENSYSTEM · OSÉA STUDIOS",
-  "hook": "Ein Brief an die Frau, die mir schon lange still folgt.",
-  "on": "Ich sehe dich,\nauch wenn du nur still mitliest.",
-  "cap": "Liebe du,\n\nvielleicht folgst du mir schon eine ganze Weile.\nDu schaust dir meine Videos an, liest die Captions bis zum Ende,\nund manchmal denkst du: Das bin ja ich.\n\nUnd dann legst du das Handy weg und machst weiter.\nWeil gerade keine Zeit ist. Weil du dir nicht sicher bist. Weil es sich vielleicht komisch anfühlt, einfach zu schreiben.\n\nIch möchte dir sagen: Das ist völlig in Ordnung.\nDu musst nichts entscheiden.\n\nAber ich wünsche dir, dass du irgendwann den Moment erlebst,\nin dem du auf meiner Liege liegst,\nmeine Tools aus Holz langsam über dein Gewebe gehen\nund du merkst, wie dein Nervensystem zum ersten Mal seit Langem herunterfährt.\nWie dein Atem tiefer wird. Und du einfach nur da bist.\n\nBis dahin lese ich deine stillen Herzen mit.\nUnd freue mich über jede, die einmal Hallo sagt.\n\nVon Herzen,\ndeine Sevda 🤍"
- },
- "2027-01-11": {
-  "t": "std",
-  "kw": "LYMPHE · SCHWERE BEINE · MADEROTHERAPIE MAINZ · LEICHTIGKEIT · WINTER",
-  "hook": "Im Winter bewegst du dich weniger. Dein Gewebe merkt das zuerst.",
-  "on": "Draußen ist alles still.\nUnd in dir auch.",
-  "cap": "Es ist früh dunkel, draußen ist es nass und kalt,\nund eigentlich willst du abends nur noch aufs Sofa.\nDie Spaziergänge werden kürzer, die Tage am Schreibtisch länger.\nUnd irgendwann fühlen sich deine Beine an, als würden sie gar nicht mehr zu dir gehören.\n\nIm Winter wird vieles langsamer.\nAuch in deinem Körper.\nDie Lymphe fließt träger, das Gewebe hält mehr fest, und du fühlst dich schwer, obwohl du gar nicht viel gemacht hast.\n\nWenn du auf meiner Liege liegst, beginne ich an deinen Füßen.\nMit meinen Tools aus Holz arbeite ich mich langsam nach oben, in einem gleichmäßigen Rhythmus.\nIch spüre, wie dein Gewebe nachgibt und die Lymphe wieder in Bewegung kommt.\nUnd irgendwann merke ich, dass dein Nervensystem gar nicht mehr aufpasst, sondern einfach geschehen lässt.\n\nWenn du aufstehst, sind die Beine leichter.\nDu gehst anders zur Tür, als du gekommen bist.\n\nVielleicht braucht dein Körper im Winter gar nicht mehr Bewegung.\nSondern jemanden, der ihm hilft, wieder ins Fließen zu kommen."
- },
- "2027-01-12": {
-  "t": "std",
-  "kw": "MADEROTHERAPIE MAINZ · BAUCH ENTSPANNEN · GEWEBE · NERVENSYSTEM · LOSLASSEN",
-  "hook": "So beginne ich an deinem Bauch. Ganz ohne Eile.",
-  "on": "Dein Bauch bestimmt das Tempo.\nNicht ich.",
-  "cap": "Der Bauch ist für viele Frauen die Stelle, an der sie am meisten festhalten.\nSorgen, Termine, das Gefühl, alles im Griff haben zu müssen.\nDu ziehst ihn ein, du hältst ihn fest, und abends ist er hart oder aufgebläht.\n\nDarum beginne ich dort nie schnell.\nErst lege ich meine Hand auf deinen Bauch und warte, bis dein Atem ruhiger wird.\nDann nehme ich ein rundes Tool aus Holz und gleite langsam, in kleinen Kreisen, über deinen Bauch.\nIch spüre, wo dein Gewebe noch festhält, und bleibe da, bis es nachgibt.\n\nEs ist spürbar.\nUnd es ist der Moment, in dem viele Frauen auf meiner Liege tief ausatmen,\nweil ihr Nervensystem merkt, dass es nichts mehr festhalten muss.\nDie Lymphe darf fließen, und manchmal löst sich mit der Spannung auch etwas, das schon lange da war.\n\nDanach fühlt sich dein Bauch frei an.\nRuhig. Wie ein Ort, an dem du endlich wieder atmen kannst.\n\nDein Bauch trägt so viel für dich.\nVielleicht darf er heute auch einmal getragen werden."
- },
- "2027-01-13": {
-  "t": "std",
-  "kw": "MADEROTHERAPIE MAINZ · WINTER · NERVENSYSTEM · ERSCHÖPFUNG · ANKOMMEN",
-  "hook": "Es ist nicht nur der Januar. Es ist das fehlende Licht.",
-  "on": "Du bist nicht träge.\nDir fehlt die Sonne.",
-  "cap": "Du stehst im Dunkeln auf und kommst im Dunkeln nach Hause.\nDazwischen ein grauer Himmel und ein Tag, der sich anfühlt wie Watte.\nUnd du fragst dich, warum du so wenig Antrieb hast.\n\nDein Körper reagiert auf Licht.\nFehlt es über Wochen, wird alles ein bisschen langsamer, auch dein Nervensystem.\nDu bist schneller müde, schneller gereizt, und dein Körper fühlt sich schwerer an.\n\nAuf meiner Liege kann ich dir die Sonne nicht zurückgeben.\nAber ich kann dir eine Stunde schenken, in der dein Körper wieder in Fluss kommt.\nMit meinen Tools aus Holz arbeite ich mich über deine Beine, deinen Bauch, deinen Rücken,\ndas Gewebe wird durchlässiger, die Lymphe fließt,\nund dein Atem wird mit jeder Minute ein bisschen tiefer.\n\nViele Frauen sagen danach, dass sie sich wacher fühlen.\nNicht aufgekratzt, sondern klarer. Wieder bei sich.\n\nVielleicht musst du diesen Monat nicht mehr schaffen.\nVielleicht reicht es, gut mit dir zu sein, bis das Licht zurückkommt."
- },
- "2027-01-14": {
-  "t": "std",
-  "kw": "MADEROTHERAPIE MAINZ · ERSTE BEHANDLUNG · SICHERHEIT · ANKOMMEN · NERVENSYSTEM",
-  "hook": "Du traust dich nicht zu mir, weil du dich für deinen Körper schämst?",
-  "on": "Bei mir musst du nichts verstecken.",
-  "cap": "Du hast schon oft überlegt, einen Termin zu machen.\nUnd dann kommt dieser Gedanke.\nDass du dich hinlegen müsstest, so wie du bist.\nMit deinem Bauch, deinen Beinen, mit allem, was du sonst lieber versteckst.\n\nIch möchte dir etwas sagen, das ich jeden Tag erlebe:\nAuf meiner Liege schaue ich nicht auf deinen Körper, um ihn zu bewerten.\nIch spüre ihn, mit meinen Tools aus Holz.\nIch spüre, wo dein Gewebe festhält, wo die Lymphe stockt,\nund wann dein Nervensystem endlich bereit ist, herunterzufahren.\n\nDu bekommst eine Decke, du bestimmst, was sich gut anfühlt,\nund ich arbeite mit meinen Tools aus Holz in deinem Tempo.\nDie meisten Frauen merken schon nach wenigen Minuten,\ndass sie gar nicht mehr an ihren Körper denken, sondern ihn einfach fühlen.\n\nDanach stehst du auf und spürst dich auf eine Art, die du vielleicht lange nicht kanntest.\nNicht mit dem Blick von außen, sondern von innen.\n\nDein Körper muss nicht anders sein, um gut behandelt zu werden.\nEr darf genau so kommen, wie er heute ist."
- },
- "2027-01-15": {
-  "t": "std",
-  "kw": "OSÉA STUDIOS · MADEROTHERAPIE MAINZ · OSÉA WELT · ANKOMMEN · NERVENSYSTEM",
-  "hook": "Oséa habe ich zuerst im Traum gesehen.",
-  "on": "Es war zwei Uhr nachts,\nund ich wusste: Das ist es.",
-  "cap": "Ich werde oft gefragt, woher der Name Oséa kommt.\nUnd ehrlich gesagt ist die Geschichte ein bisschen verrückt.\n\nIch habe das Wort im Traum gesehen.\nEinfach so, ganz klar.\nUnd als ich aufgewacht bin, konnte ich es nicht mehr loslassen.\nUm zwei Uhr nachts saß ich mit dem Handy im Bett und habe die Domain gekauft.\n\nSpäter habe ich verstanden, warum es sich so richtig angefühlt hat.\nOséa ist aus meinem eigenen Namen entstanden.\nSevda bedeutet Liebe.\n\nUnd genau das soll hier spürbar sein.\nWenn du auf meiner Liege liegst und meine Tools aus Holz langsam über dein Gewebe gehen,\nwenn dein Atem tiefer wird und dein Nervensystem zur Ruhe kommt,\ndann möchte ich, dass du dich mit genau dieser Liebe behandelt fühlst.\nOhne Eile, ohne Bewertung, ganz bei dir.\n\nManchmal weiß man erst später, warum man etwas tut.\nBei Oséa war es von Anfang an mein Herz."
- },
- "2027-01-16": {
-  "t": "std",
-  "kw": "NERVENSYSTEM · ATMUNG · LOSLASSEN · MADEROTHERAPIE MAINZ · ANKOMMEN",
-  "hook": "Merkst du gerade, dass du die Luft anhältst?",
-  "on": "Atme einmal aus.\nLänger, als du einatmest.",
-  "cap": "Du liest eine Nachricht, du konzentrierst dich, du wartest auf etwas.\nUnd irgendwann merkst du, dass du die ganze Zeit kaum geatmet hast.\nGanz flach, nur oben in der Brust.\n\nDas passiert vielen Frauen, oft über den ganzen Tag.\nDein Nervensystem bleibt in Habachtstellung, und dein Atem passt sich an.\n\nAuf meiner Liege ist der Atem das Erste, auf das ich achte.\nWenn du dich hinlegst, ist er oft noch kurz.\nDann beginne ich mit meinen Tools aus Holz an deinem Rücken, in einem ruhigen, gleichmäßigen Rhythmus.\nIch spüre, wie dein Gewebe nachgibt.\nUnd irgendwann kommt dieser eine Atemzug, der bis tief in den Bauch geht.\n\nDanach liegst du einfach da.\nDer Brustkorb weit, der Bauch ruhig, der Kopf still.\nUnd du merkst, wie lange du das nicht mehr gespürt hast.\n\nVielleicht probierst du es jetzt gleich.\nEinmal lange ausatmen. Und schauen, was in dir passiert."
- },
- "2027-01-17": {
-  "t": "std",
-  "kw": "MADEROTHERAPIE MAINZ · NERVENSYSTEM · RHYTHMUS · ANKOMMEN · LOSLASSEN",
-  "hook": "Das läuft, während du auf meiner Liege liegst.",
-  "on": "Die Musik gibt meinen Händen den Rhythmus.",
-  "cap": "Wenn du zu mir kommst, läuft schon leise Musik.\nNicht, um dich zu unterhalten.\nSondern damit dein Körper sofort merkt: Hier geht es langsamer.\n\nIch arbeite mit meinen Tools aus Holz in einem Rhythmus.\nUnd die Musik hilft mir, ihn zu halten.\nGleichmäßig, ruhig, ohne Hast.\nIch spüre, wie dein Gewebe auf diesen Rhythmus antwortet, wie es nach und nach loslässt\nund die Lymphe wieder fließen darf.\n\nDein Nervensystem liebt Wiederholung.\nWenn alles gleichmäßig wird, die Bewegung, der Klang, der Atem,\ndann darf es endlich herunterfahren.\nViele Frauen merken irgendwann gar nicht mehr, was gerade läuft.\nSie sind einfach da.\n\nUnd wenn du danach aufstehst und es plötzlich wieder still ist,\ndann hörst du vielleicht zum ersten Mal an diesem Tag dich selbst."
- },
- "2027-01-18": {
-  "t": "std",
-  "kw": "MADEROTHERAPIE MAINZ · VERTRAUEN · SICHERHEIT · NERVENSYSTEM · ANKOMMEN",
-  "hook": "Drei Dinge, die ich in meiner Arbeit nie tun würde.",
-  "on": "Du bekommst nur das,\nwas dein Körper heute braucht.",
-  "cap": "Ich werde oft gefragt, wie meine Behandlung abläuft.\nHeute möchte ich dir einmal erzählen, was bei mir nie passiert.\n\nIch würde dich nie hetzen.\nWenn du ankommst, hast du Zeit. Zum Ausziehen, zum Hinlegen, zum Durchatmen.\nErst wenn dein Atem ruhiger wird, beginne ich mit meinen Tools aus Holz.\n\nIch würde nie über dein Stopp hinweggehen.\nDie Behandlung ist spürbar, und das gehört dazu.\nAber du bestimmst, wann es genug ist, und ein Wort reicht, damit ich anders arbeite.\n\nUnd ich würde dir nie versprechen, dass dein Körper danach anders aussieht.\nIch arbeite mit deinem Gewebe, damit die Lymphe wieder fließen kann\nund dein Nervensystem herunterfahren darf.\nWas du danach spürst, ist echt. Leichtigkeit, Ruhe, das Gefühl, wieder bei dir zu sein.\n\nDas alles ist für mich keine Regel.\nEs ist der Grund, warum du dich bei mir sicher fühlen darfst."
- },
- "2027-01-19": {
-  "t": "std",
-  "kw": "MADEROTHERAPIE MAINZ · LOSLASSEN · NERVENSYSTEM · ALLTAG · GEWEBE",
-  "hook": "Wie oft hattest du heute etwas in der Hand?",
-  "on": "Deine Hände dürfen endlich\noffen liegen.",
-  "cap": "Die Tasse, das Handy, die Tasche, die Hand deines Kindes, das Lenkrad.\nDen ganzen Tag hältst du etwas fest.\nUnd abends merkst du, wie müde deine Arme sind und wie fest dein Rücken.\n\nWenn du auf meiner Liege liegst, sehe ich oft zuerst deine Hände.\nSie sind noch zur Faust geschlossen, ganz leicht, ohne dass du es merkst.\nAls müsstest du gleich wieder etwas halten.\n\nDann beginne ich mit meinen Tools aus Holz an deinem Rücken und an deinen Beinen.\nIch spüre, wie dein Gewebe nach und nach nachgibt\nund dein Nervensystem langsam versteht, dass gerade nichts gehalten werden muss.\nDie Lymphe fließt, der Atem wird tiefer.\nUnd irgendwann öffnen sich deine Hände von ganz allein.\n\nDanach liegen sie einfach da.\nOffen. Ruhig. Und du mit ihnen.\n\nVielleicht ist das Loslassen manchmal ganz klein.\nSo klein wie eine Hand, die sich öffnet."
- },
- "2027-01-20": {
-  "t": "std",
-  "kw": "MADEROTHERAPIE MAINZ · OSÉA WELT · STUDIO MAINZ · ANKOMMEN · NERVENSYSTEM",
-  "hook": "Ein ganz normaler Studiotag. Ohne Filter.",
-  "on": "Zwischen zwei Terminen\nwerde ich selbst still.",
-  "cap": "Morgens lege ich meine Tools aus Holz bereit.\nDie Liege bekommt frische Tücher, die Decke liegt schon da, die Musik läuft leise.\nUnd dann warte ich auf dich.\n\nWenn du kommst, nehme ich mir zuerst Zeit für dich.\nWie geht es dir heute? Was trägt dein Körper gerade?\nDanach legst du dich hin, und ich beginne langsam.\nIch spüre, wo dein Gewebe festhält, und arbeite mich in einem ruhigen Rhythmus über Bauch, Beine und Rücken,\nbis die Lymphe fließt und dein Nervensystem herunterfährt.\n\nZwischen zwei Terminen bin ich dann selbst kurz still.\nIch reinige meine Tools, öffne das Fenster und atme einmal durch.\nDamit die nächste Frau genauso ankommen darf wie du.\n\nSo sieht mein Alltag aus.\nNicht laut, nicht inszeniert. Aber mit ganz viel Herz."
- },
- "2027-01-21": {
-  "t": "std",
-  "kw": "LYMPHAKTIVIERUNG MAINZ · MADEROTHERAPIE MAINZ · OSÉA FIRST TOUCH · NERVENSYSTEM · ANKOMMEN",
-  "hook": "",
-  "on": "",
-  "cap": "Viele Frauen schreiben mir und fragen: Was ist eigentlich der Unterschied?\nUnd was passt zu mir?\n\nBei der Maderotherapie arbeite ich mit meinen Tools aus Holz in einem kräftigen, rhythmischen Wechsel.\nMal tiefer, mal flächig, immer mit Blick auf dein Gewebe.\nSie ist spürbar, und sie bewegt viel.\n\nBei der Lymphaktivierung werde ich ganz langsam.\nDie Bewegungen sind leicht und gleichmäßig, damit die Lymphe wieder fließen darf.\nViele Frauen sinken dabei so tief ein, dass sie fast einschlafen.\n\nWas beide gemeinsam haben, spürst du in deinem Nervensystem.\nEs fährt herunter, dein Atem wird tiefer,\nund du kommst bei dir an.\n\nWenn du unsicher bist, schreib mir einfach.\nOder fang mit Oséa First Touch an und lern mich in Ruhe kennen. 🤍"
- },
- "2027-01-22": {
-  "t": "std",
-  "kw": "MADEROTHERAPIE MAINZ · ERFAHRUNGEN · TIEFER SCHLAF · DANKBARKEIT · NERVENSYSTEM",
-  "hook": "Was Frauen mir schreiben, wenn sie wieder zuhause sind.",
-  "on": "Diese Nachrichten\nlese ich immer wieder.",
-  "cap": "Manchmal bekomme ich abends eine Nachricht, wenn eine Frau wieder zuhause ist.\nUnd ich lese sie dann oft mehr als einmal.\n\n„Ich hab mich direkt sehr wohl bei dir gefühlt.“\n\n„Es war sehr wohltuend gestern und soweit ist alles gut bei mir, noch keine starke Müdigkeit, eher Lockerung.“\n\n„I didn't even know I needed that release.“\n\nHinter jedem dieser Sätze steht eine Stunde auf meiner Liege.\nEine Stunde, in der meine Tools aus Holz langsam über das Gewebe gegangen sind,\ndie Lymphe wieder fließen durfte\nund das Nervensystem endlich heruntergefahren ist.\n\nUnd dann der Moment, in dem eine Frau aufsteht und merkt, dass sie leichter ist.\nDass ihr Kopf still geworden ist. Dass sie wieder bei sich angekommen ist.\n\nDanke für euer Vertrauen.\nJede dieser Nachrichten trage ich ein Stück mit mir. 🤍"
- },
- "2027-01-23": {
-  "t": "std",
-  "kw": "MADEROTHERAPIE MAINZ · BAUCH ENTSPANNEN · GEWEBE · NERVENSYSTEM · LOSLASSEN",
-  "hook": "Du lachst laut. Und merkst dabei, wie fest dein Bauch eigentlich ist.",
-  "on": "Dein Bauch hält mehr fest,\nals du denkst.",
-  "cap": "Ein schöner Abend mit deinen Freundinnen.\nIhr lacht, bis euch die Tränen kommen.\nUnd plötzlich spürst du es: Dein Bauch ist ganz hart, als hätte er den ganzen Tag gehalten.\n\nSo vieles landet bei Frauen im Bauch.\nSorgen, Termine, der Zyklus, das Gefühl, immer alles zusammenhalten zu müssen.\nUnd irgendwann ist diese Spannung so normal, dass du sie nur noch in solchen Momenten bemerkst.\n\nWenn du auf meiner Liege liegst, beginne ich an deinem Bauch ganz langsam.\nMit meinen Tools aus Holz gleite ich in einem ruhigen Rhythmus über deinen Bauch.\nIch spüre, wo dein Gewebe festhält, und warte, bis es nachgibt.\nDie Lymphe darf fließen, und dein Nervensystem merkt nach und nach, dass es nichts mehr halten muss.\n\nDanach ist dein Bauch frei.\nDer Atem geht wieder tief hinein, und du spürst eine Leichtigkeit, die du vielleicht lange nicht kanntest.\n\nVielleicht musst du nicht erst lachen, um zu merken, was du festhältst.\nVielleicht darfst du es einfach loslassen."
- },
- "2027-01-24": {
-  "t": "std",
-  "kw": "SELBSTFÜRSORGE · ERSCHÖPFUNG · SPÜREN · NERVENSYSTEM · MADEROTHERAPIE MAINZ",
-  "hook": "",
-  "on": "",
-  "cap": "Das Verrückte ist, dass wir so vieles über uns wissen.\nUnd trotzdem jeden Tag weitermachen, als wäre nichts.\n\nDu sehnst dich nach Ruhe und füllst jede freie Minute.\nDu merkst sofort, wenn es anderen nicht gut geht, und bei dir dauert es Wochen.\nUnd irgendwann sagst du „alles gut“ so schnell, dass du es selbst glaubst.\n\nAuf meiner Liege merke ich oft, wie lange ein Körper das schon mitmacht.\nWenn ich mit meinen Tools aus Holz über das Gewebe gehe,\nspüre ich die Spannung, die sich über Monate gesammelt hat,\nund wie dankbar das Nervensystem ist, wenn es endlich herunterfahren darf.\n\nVielleicht erkennst du dich in einem der Sätze wieder.\nDann schreib mir die Zahl in die Kommentare.\nDu bist damit nicht allein. 🤍"
- },
- "2027-01-25": {
-  "t": "std",
-  "kw": "MADEROTHERAPIE MAINZ · RÜCKEN ENTSPANNEN · GEWEBE · NERVENSYSTEM · ANKOMMEN",
-  "hook": "Du stehst morgens auf und brauchst ein paar Schritte, bis dein Rücken mitkommt.",
-  "on": "Dein Rücken trägt dich jeden Tag.\nHeute darf er getragen werden.",
-  "cap": "Der Wecker klingelt, du setzt dich auf, und die ersten Schritte sind steif.\nDu gehst ein bisschen gebückt in die Küche,\nund erst nach dem Kaffee fühlt sich dein Rücken wieder halbwegs wie deiner an.\n\nDu hast dich daran gewöhnt.\nAber dein Körper erzählt dir damit, wie viel er die ganze Nacht noch festgehalten hat.\nDenn wenn dein Nervensystem nie ganz herunterfährt, kommt auch dein Rücken nicht zur Ruhe, selbst im Schlaf.\n\nWenn du auf meiner Liege liegst, arbeite ich mich mit meinen Tools aus Holz langsam an deinem Rücken entlang.\nIch spüre, wo sich dein Gewebe über die Jahre festgesetzt hat,\nund gebe ihm Stück für Stück seinen Rhythmus zurück.\nDie Lymphe fließt, dein Atem wird tiefer,\nund irgendwann sinkt dein ganzer Rücken in die Liege, als hätte er nur darauf gewartet.\n\nWenn du danach aufstehst, ist da eine Leichtigkeit.\nDu richtest dich auf, ohne darüber nachzudenken.\n\nVielleicht beginnt ein guter Morgen nicht mit dem Wecker.\nSondern mit einem Körper, der sich nachts endlich sicher fühlen darf."
- },
- "2027-01-26": {
-  "t": "std",
-  "kw": "MADEROTHERAPIE MAINZ · BEINE · LYMPHE · NERVENSYSTEM · ANKOMMEN",
-  "hook": "Deine Füße bekommen bei mir mehr Zeit, als du denkst.",
-  "on": "Ankommen beginnt\nganz unten.",
-  "cap": "Den ganzen Tag stehst du auf ihnen.\nDu läufst, du rennst hinterher, du stehst in der Küche und an der Kasse.\nUnd abends ziehst du die Schuhe aus und merkst erst dann, wie müde deine Füße sind.\n\nDarum beginne ich auf meiner Liege oft genau dort.\nIch nehme mir Zeit, bevor ich mit meinen Tools aus Holz an deinen Beinen nach oben arbeite.\nDenn wenn die Füße loslassen, folgt der Rest des Körpers oft ganz von allein.\n\nIch spüre, wie dein Gewebe langsam nachgibt,\nwie die Lymphe von unten wieder in Bewegung kommt\nund dein Nervensystem merkt, dass du jetzt nirgendwo mehr hinmusst.\nDein Atem wird tiefer, und du sinkst ein Stück mehr in die Liege.\n\nWenn du danach aufstehst, fühlst du den Boden anders.\nFester. Ruhiger. Als wärst du wieder in deinem Körper angekommen.\n\nVielleicht trägst du so viel, dass du vergessen hast, wer dich eigentlich trägt.\nDeine Füße wissen es."
- },
- "2027-01-27": {
-  "t": "std",
-  "kw": "MADEROTHERAPIE MAINZ · AUSZEIT FÜR FRAUEN · SICHERHEIT · NERVENSYSTEM · ANKOMMEN",
-  "hook": "Warum ich nur mit Frauen arbeite.",
-  "on": "Hier musst du nichts erklären.",
-  "cap": "Diese Frage bekomme ich öfter.\nUnd meine Antwort kommt aus meinem Herzen.\n\nIch weiß, wie es ist, als Frau so viel zu tragen.\nDen Bauch, der jeden Monat anders ist.\nDie Beine, die nach einem langen Tag schwer sind.\nDie Rollen, die du alle gleichzeitig ausfüllst, und das Gefühl, dich selbst dabei zu verlieren.\n\nBei mir darfst du ankommen, ohne das alles erklären zu müssen.\nWenn du auf meiner Liege liegst und meine Tools aus Holz langsam über dein Gewebe gehen,\nspüre ich, wo du festhältst.\nUnd dein Nervensystem darf merken, dass es hier sicher ist.\n\nViele Frauen lassen auf meiner Liege nicht nur körperlich los.\nManchmal kommen Tränen, und danach eine tiefe Erleichterung.\nDas braucht einen Ort, an dem du dich ganz sicher fühlst.\n\nGenau diesen Ort wollte ich für Frauen schaffen.\nUnd ich bin jeden Tag dankbar, dass ihr ihn mit mir füllt."
- },
- "2027-01-28": {
-  "t": "std",
-  "kw": "ZYKLUS · KÖRPERGEFÜHL · SPÜREN · NERVENSYSTEM · MADEROTHERAPIE MAINZ",
-  "hook": "",
-  "on": "",
-  "cap": "Dein Körper ist nicht jeden Tag gleich.\nUnd er muss es auch nicht sein.\n\nAls Frau lebst du in einem Rhythmus.\nIn manchen Wochen hast du ganz viel Antrieb, in anderen wünschst du dir nur Ruhe.\nManchmal bist du offen und gesellig, und kurz vor deinen Tagen wird alles dünnhäutiger.\n\nIch merke das auch auf meiner Liege.\nAn manchen Tagen lässt dein Gewebe schnell los, an anderen hält es mehr fest.\nDann arbeite ich mit meinen Tools aus Holz langsamer,\nlasse dem Nervensystem mehr Zeit und begleite deinen Körper genau da, wo er heute steht.\n\nVielleicht hilft dir dieses Karussell, deinen eigenen Rhythmus ein bisschen besser zu verstehen.\nSpeicher es dir und schau, was du in den nächsten Wochen bei dir bemerkst. 🤍"
- },
- "2027-01-29": {
-  "t": "std",
-  "kw": "SELBSTFÜRSORGE · ERSCHÖPFUNG · LOSLASSEN · NERVENSYSTEM · MADEROTHERAPIE MAINZ",
-  "hook": "Würdest du so mit deiner besten Freundin reden?",
-  "on": "Sprich mit dir\nwie mit deiner besten Freundin.",
-  "cap": "„Stell dich nicht so an.“\n„Das schaffst du doch.“\n„Andere haben viel mehr zu tun.“\nSo redest du mit dir, wenn du müde bist.\nAber würdest du das jemals zu deiner besten Freundin sagen?\n\nDein Körper hört jedes dieser Worte.\nDein Nervensystem bleibt angespannt, weil es nie die Erlaubnis bekommt, auszuruhen.\nUnd irgendwann sitzt diese Strenge im Rücken, im Bauch, in den Beinen.\n\nAuf meiner Liege spüre ich das oft.\nWenn ich mit meinen Tools aus Holz über dein Gewebe gehe, ist da diese Festigkeit,\nals würde dein Körper sich immer noch zusammenreißen.\nUnd dann, ganz langsam, gibt es nach.\nDie Lymphe darf fließen, der Atem wird tiefer, und manchmal kommen auch Tränen.\n\nDanach bist du ein bisschen freundlicher mit dir.\nNicht, weil ich es dir sage, sondern weil dein Körper es gespürt hat.\n\nVielleicht darfst du heute einmal mit dir reden wie mit ihr.\nLiebevoll. Und ohne Bedingung."
- },
- "2027-01-30": {
-  "t": "std",
-  "kw": "ZYKLUS · NERVENSYSTEM · STILLE · MADEROTHERAPIE MAINZ · LOSLASSEN",
-  "hook": "Ein paar Tage im Monat ist dir einfach alles zu laut?",
-  "on": "Du bist nicht schwierig.\nDu bist feiner eingestellt.",
-  "cap": "Das Klappern in der Küche, die Fragen, die Musik im Auto.\nAn manchen Tagen ist dir alles zu viel.\nUnd du ziehst dich zurück und denkst, mit dir stimmt etwas nicht.\n\nDoch dein Körper verändert sich im Laufe deines Zyklus.\nAn manchen Tagen ist dein Nervensystem empfindlicher, nimmt mehr wahr und braucht mehr Ruhe.\nDas ist kein Fehler. Das ist ein Zeichen, auf dich zu hören.\n\nAuf meiner Liege ist es an solchen Tagen besonders still.\nIch arbeite mit meinen Tools aus Holz ganz langsam über deinen Bauch und deine Beine,\nspüre, wo dein Gewebe festhält, und lasse der Lymphe Zeit, wieder zu fließen.\nDein Atem wird tiefer, und der Lärm in dir wird leiser.\n\nDanach fühlst du dich klarer.\nNicht abgeschirmt, sondern wieder bei dir.\n\nVielleicht brauchst du an diesen Tagen nicht mehr Kraft.\nSondern einen Ort, an dem es endlich still sein darf."
- },
- "2027-01-31": {
-  "t": "std",
-  "kw": "NERVENSYSTEM · ATMUNG · LOSLASSEN · MADEROTHERAPIE MAINZ · ANKOMMEN",
-  "hook": "Januar war lang. Lass ihn heute mit einem Atemzug gehen.",
-  "on": "Einatmen.\nUnd ganz lange aus.",
-  "cap": "Der letzte Tag im Januar.\nEin Monat, der sich oft doppelt so lang anfühlt.\nDunkle Morgen, volle Tage, und dein Körper, der irgendwie immer hinterherkommt.\n\nBevor morgen der Februar beginnt, mach mit mir eine Sache.\nSetz dich hin. Leg eine Hand auf deinen Bauch.\nAtme ein, und dann atme ganz lange aus. Länger, als du eingeatmet hast.\n\nGenau das passiert auch auf meiner Liege.\nWenn ich mit meinen Tools aus Holz in einem ruhigen Rhythmus über dein Gewebe gehe,\nwird dein Ausatmen irgendwann von ganz allein länger.\nDein Nervensystem fährt herunter, die Lymphe fließt,\nund du merkst, wie viel du den ganzen Monat gehalten hast.\n\nVielleicht ist das alles, was du heute brauchst.\nEin langer Atemzug, und das Gefühl, dass der Januar gehen darf."
- },
- "2027-02-01": {
-  "t": "std",
-  "kw": "RITUALE FÜR DICH · SELBSTFÜRSORGE · ANKOMMEN · NERVENSYSTEM · MADEROTHERAPIE MAINZ",
-  "hook": "Warum ich Rituale lieber mag als Routinen.",
-  "on": "Eine Routine erledigst du.\nEin Ritual erlebst du.",
-  "cap": "Eine Routine machst du, damit etwas erledigt ist.\nZähne, Kaffee, Mails, los.\nDu funktionierst, und am Ende des Tages weißt du kaum, wie er war.\n\nEin Ritual ist anders.\nEs fragt nicht, ob du produktiv warst, sondern ob du da warst.\nEine Tasse, die du mit beiden Händen hältst. Eine Kerze am Abend. Ein Atemzug am offenen Fenster.\n\nAuch meine Behandlung ist für mich ein Ritual.\nIch lege meine Tools aus Holz in Ruhe bereit, bevor du kommst.\nWenn du liegst, beginne ich langsam, in einem Rhythmus, der sich immer wiederholt.\nIch spüre, wie dein Gewebe darauf antwortet, wie die Lymphe fließt\nund dein Nervensystem merkt: Jetzt passiert nichts Neues mehr. Jetzt darf ich ruhen.\n\nDanach bist du nicht einfach fertig.\nDu bist angekommen. Bei dir.\n\nVielleicht brauchst du gar keine neue Routine dieses Jahr.\nSondern ein kleines Ritual, das nur dir gehört."
- },
- "2027-02-02": {
-  "t": "std",
-  "kw": "MADEROTHERAPIE MAINZ · RÜCKEN ENTSPANNEN · HOLZ TOOLS · NERVENSYSTEM · LOSLASSEN",
-  "hook": "Eine Minute. Kein Schnitt. Nur Holz und Rücken.",
-  "on": "Schau einfach zu\nund atme mit.",
-  "cap": "Ich zeige dir heute eine Minute aus einer Behandlung.\nOhne Schnitt, ohne Musik, ohne Erklärung.\n\nDu siehst, wie ich mit meinem Tool aus Holz langsam am Rücken entlanggleite.\nImmer im gleichen Rhythmus, immer in die gleiche Richtung.\nIch spüre dabei, wo sich das Gewebe festhält, und bleibe dort, bis es nachgibt.\nDie Behandlung ist spürbar, und gleichzeitig merkst du, wie der ganze Körper ruhiger wird.\n\nDas ist der Moment, in dem das Nervensystem umschaltet.\nDer Atem wird tiefer, die Schultern sinken, die Lymphe kommt ins Fließen.\nUnd auf meiner Liege wird es ganz still.\n\nVielleicht hast du beim Zuschauen selbst ein bisschen ausgeatmet.\nDann weißt du schon, wie es sich anfühlen kann.\n\nStell dir vor, wie es ist, wenn es dein Rücken ist."
- },
- "2027-02-03": {
-  "t": "std",
-  "kw": "ABENDRITUAL · SELBSTFÜRSORGE · NERVENSYSTEM · LOSLASSEN · MADEROTHERAPIE MAINZ",
-  "hook": "Drei Fragen, die ich mir jeden Abend stelle.",
-  "on": "Drei Fragen,\nund der Tag darf gehen.",
-  "cap": "Wenn es abends still wird, liege ich im Bett und gehe mit mir durch den Tag.\nNicht mit einer Liste, sondern mit drei Fragen.\n\nWie geht es meinem Körper gerade?\nWas darf ich heute loslassen?\nUnd was hat mir heute gutgetan, auch wenn es nur ganz klein war?\n\nDiese Fragen helfen mir, abzuschalten.\nMein Nervensystem bekommt das Signal, dass der Tag vorbei ist.\n\nIch sehe auf meiner Liege, wie wichtig das ist.\nViele Frauen kommen mit einem Körper, der noch mitten im Tag steckt.\nWenn ich mit meinen Tools aus Holz über ihr Gewebe gehe und die Lymphe wieder fließen darf,\nmerke ich, wie der Atem tiefer wird und der Tag endlich gehen darf.\n\nVielleicht probierst du es heute Abend.\nDrei Fragen, eine Hand auf dem Bauch, und dann darf der Tag gehen.\n\nWelche Frage tut dir am meisten gut?"
- },
- "2027-02-04": {
-  "t": "event",
-  "kw": "KAKAOZEREMONIE MAINZ · ZEREMONIELLER KAKAO · RITUALE FÜR DICH · ANKOMMEN · FRAUENKREIS MAINZ",
-  "hook": "",
-  "on": "",
-  "cap": "Zeremonieller Kakao ist kein heißer Kakao.\nUnd das merkst du schon beim ersten Schluck.\n\nEr schmeckt herb, ein bisschen bitter, ganz ehrlich.\nMan trinkt ihn langsam, mit beiden Händen um die Tasse,\nund nimmt sich vorher einen Moment: Wofür trinke ich heute?\n\nIch habe in meiner Ausbildung gespürt, wie sehr dieser Moment das Nervensystem beruhigen kann.\nEs ist dieselbe Ruhe, die ich in der Maderotherapie auf meiner Liege suche,\nwenn meine Tools aus Holz über das Gewebe gehen und der Atem tiefer wird.\nNur dass wir sie im Kreis gemeinsam erleben.\n\nMehr verrate ich nicht.\nEin bisschen darfst du selbst entdecken.\n\nFolg mir hier auf Instagram, dann verpasst du den nächsten Kakao-Abend nicht.\nUnd wenn du Fragen hast, schreib mir KAKAO. 🤍"
- },
- "2027-02-05": {
-  "t": "event",
-  "kw": "KAKAOZEREMONIE MAINZ · FRAUENKREIS MAINZ · OSÉA WELT · ANKOMMEN · ZEREMONIELLER KAKAO",
-  "hook": "Ich plane gerade meine Kakao-Abende für dieses Jahr. Was wünschst du dir?",
-  "on": "Ich frag dich lieber,\nstatt zu raten.",
-  "cap": "Gerade sitze ich mit meinem Kalender da und plane die Kakao-Abende für dieses Jahr.\nUnd bevor ich alles festlege, möchte ich dich fragen.\n\nWas wünschst du dir von so einem Abend?\nLieber unter der Woche oder am Wochenende?\nEher still und bei dir, oder mit Austausch im Kreis?\n\nFür mich ist jeder dieser Abende etwas ganz Besonderes.\nWenn Frauen zusammensitzen, die warme Tasse in den Händen,\nund ich merke, wie sich das Nervensystem im ganzen Kreis beruhigt.\nWie der Atem tiefer wird, wie Schultern sinken, wie Fremde plötzlich vertraut werden.\n\nEs ist dieselbe Ruhe, die ich in der Maderotherapie auf meiner Liege spüre,\nwenn meine Tools aus Holz über das Gewebe gehen und es loslässt.\nUnd ich möchte, dass die Abende genau zu euch passen.\n\nSchreib mir deine Wünsche in die Kommentare.\nUnd folg mir hier auf Instagram, dann verpasst du den nächsten Abend nicht. 🤍"
- },
- "2027-02-06": {
-  "t": "std",
-  "kw": "ERSCHÖPFUNG · MADEROTHERAPIE MAINZ · NERVENSYSTEM · LYMPHE · LOSLASSEN",
-  "hook": "Du freust dich die ganze Woche aufs Wochenende. Und dann verschläfst du es.",
-  "on": "Du bist nicht faul.\nDu bist erschöpft.",
-  "cap": "Die ganze Woche hast du dich auf den Samstag gefreut.\nAusschlafen, rausgehen, endlich mal etwas für dich tun.\nUnd dann wachst du mittags auf, liegst auf dem Sofa und schaffst es kaum hoch.\nUnd am Sonntagabend ärgerst du dich, dass das Wochenende einfach weg ist.\n\nDein Körper holt sich, was er die ganze Woche nicht bekommen hat.\nSolange du funktionieren musstest, hat dein Nervensystem durchgehalten.\nAm Wochenende bricht diese Spannung weg, und übrig bleibt eine tiefe Müdigkeit.\n\nAuf meiner Liege spüre ich diese Müdigkeit oft im Gewebe.\nEs fühlt sich schwer an, fest, als hätte es keine Kraft mehr loszulassen.\nMit meinen Tools aus Holz gebe ich ihm langsam seinen Rhythmus zurück,\ndie Lymphe kommt ins Fließen, und dein Nervensystem darf richtig herunterfahren.\nNicht erschöpft zusammenbrechen, sondern wirklich zur Ruhe kommen.\n\nDanach bist du vielleicht müde, aber es ist eine gute Müdigkeit.\nEine, nach der du wieder aufwachst und dich spürst.\n\nVielleicht brauchst du nicht mehr Wochenende.\nSondern einen Körper, der unter der Woche schon loslassen darf."
- },
- "2027-02-07": {
-  "t": "std",
-  "kw": "FUSSBAD RITUAL · SONNTAGSRITUAL · SCHWERE BEINE · LYMPHE · MADEROTHERAPIE MAINZ",
-  "hook": "Eine Schüssel, warmes Wasser, zehn Minuten. Und dein Sonntag wird ein anderer.",
-  "on": "Zehn Minuten\nnur für deine Füße.",
-  "cap": "Heute ist Sonntag, und ich möchte dir ein kleines Ritual mitgeben.\nNimm dir eine große Schüssel, warmes Wasser, vielleicht ein paar Tropfen Öl.\nSetz dich hin, stell deine Füße hinein, und tu zehn Minuten lang einfach nichts.\n\nDeine Füße tragen dich die ganze Woche.\nSie stehen, laufen, rennen hinterher, und abends sind deine Beine schwer.\nWärme hilft deinem Körper, loszulassen, und dein Nervensystem merkt: Jetzt ist Pause.\n\nAuf meiner Liege beginne ich oft genau dort.\nMit meinen Tools aus Holz arbeite ich mich von den Füßen langsam an den Beinen nach oben,\ndas Gewebe gibt nach, die Lymphe darf wieder fließen,\nund am Ende fühlen sich die Beine leicht an, als würden sie schweben.\n\nDas Fußbad ersetzt keine Behandlung.\nAber es ist ein Moment, in dem du dir selbst sagst: Ich bin mir wichtig.\n\nProbierst du es heute aus? 🤍"
- },
- "2027-02-08": {
-  "t": "std",
-  "kw": "MAINZ · ROSENMONTAG · STILLE · NERVENSYSTEM · MADEROTHERAPIE MAINZ",
-  "hook": "Helau aus Mainz. Und an alle, denen heute alles zu laut ist.",
-  "on": "Du darfst heute\nauch die Stille feiern.",
-  "cap": "Heute ist Rosenmontag in Mainz.\nDie Straßen sind voll, die Musik ist laut, und überall wird gefeiert.\n\nUnd vielleicht sitzt du gerade irgendwo und merkst:\nMir ist das alles gerade zu viel.\n\nDas ist völlig in Ordnung.\nNicht jede Frau fühlt sich im Trubel wohl.\nManchmal braucht dein Nervensystem genau das Gegenteil: Ruhe, Stille, einen Moment für dich.\n\nAuf meiner Liege ist es immer leise.\nWenn ich mit meinen Tools aus Holz über dein Gewebe gehe und die Lymphe wieder fließt,\ndann wird es auch in dir still.\nDein Atem wird tiefer, und der Lärm von draußen ist ganz weit weg.\n\nEgal, ob du heute feierst oder dich zuhause einkuschelst:\nDu darfst genau das tun, was sich für dich richtig anfühlt.\n\nHelau an alle Lauten. Und ganz viel Ruhe an alle Leisen. 🤍"
- },
- "2027-02-09": {
-  "t": "std",
-  "kw": "GUTSCHEIN MAINZ · VALENTINSTAG · MADEROTHERAPIE MAINZ · AUSZEIT VERSCHENKEN · ANKOMMEN",
-  "hook": "Valentinstag ist nicht nur für Paare.",
-  "on": "Schenk einer Frau eine Stunde,\nin der sie einfach sein darf.",
-  "cap": "Denk einmal an die Frau, die immer für alle da ist.\nDeine Mama. Deine Schwester. Deine beste Freundin.\nDie, die nie etwas für sich selbst bucht, weil immer etwas anderes wichtiger ist.\n\nZum Valentinstag kannst du ihr etwas schenken, das man nicht auspacken kann.\nEine Stunde auf meiner Liege.\n\nIch weiß, wie sie kommen wird.\nMit vollem Kopf, schweren Beinen, vielleicht ein bisschen unsicher.\nUnd dann beginne ich mit meinen Tools aus Holz ganz langsam,\nspüre, wo ihr Gewebe festhält, und gebe ihm seinen Rhythmus zurück.\nDie Lymphe darf fließen, ihr Nervensystem fährt herunter, und ihr Atem wird tiefer.\n\nWenn sie danach aufsteht, wird sie sich wieder spüren.\nUnd sie wird wissen, dass jemand an sie gedacht hat.\n\nGutscheine bekommst du ganz einfach per Nachricht bei mir. 🤍"
- },
- "2027-02-10": {
-  "t": "std",
-  "kw": "FASTENZEIT · SELBSTFÜRSORGE · NERVENSYSTEM · LOSLASSEN · MADEROTHERAPIE MAINZ",
-  "hook": "Was, wenn du in der Fastenzeit nicht beim Essen verzichtest?",
-  "on": "Lass weg,\nwas dich jeden Tag Kraft kostet.",
-  "cap": "Heute beginnt die Fastenzeit.\nViele verzichten jetzt auf Süßes, auf Alkohol, auf Kaffee.\nUnd das ist schön, wenn es sich für dich gut anfühlt.\n\nAber was wäre, wenn du dieses Jahr auf etwas anderes verzichtest?\nAuf das Handy im Bett. Auf das ständige Ja. Auf den Satz „Ich schaff das schon“, wenn du längst müde bist.\n\nDein Körper spürt all das.\nDein Nervensystem kommt kaum zur Ruhe, und das Gewebe hält fest, was du jeden Tag mitträgst.\n\nAuf meiner Liege merke ich, wie viel sich lösen kann, wenn du einmal weglässt.\nWenn meine Tools aus Holz langsam über deinen Bauch und deine Beine gehen,\ndie Lymphe wieder fließt und dein Atem tiefer wird,\ndann merkst du, wie leicht es sich anfühlt, nichts mehr festzuhalten.\n\nVielleicht ist das die schönste Art zu fasten.\nNicht weniger essen, sondern weniger tragen.\n\nWorauf verzichtest du in diesen Wochen?"
- },
- "2027-02-11": {
-  "t": "std",
-  "kw": "NERVENSYSTEM · ATMUNG · LOSLASSEN · MADEROTHERAPIE MAINZ · GEWEBE",
-  "hook": "Warum ich dich auf meiner Liege so oft ausatmen lasse.",
-  "on": "Mit jedem Ausatmen\nlässt du ein Stück mehr los.",
-  "cap": "Wenn du auf meiner Liege liegst, sage ich manchmal ganz leise: Atme einmal aus.\nUnd viele Frauen merken erst in diesem Moment, wie flach sie bis dahin geatmet haben.\n\nDas Ausatmen ist für dein Nervensystem ein Zeichen.\nEs sagt: Du bist sicher. Du darfst herunterfahren.\nUnd dein Körper hört darauf, oft schneller, als du denkst.\n\nIch spüre das direkt in deinem Gewebe.\nWährend ich mit meinen Tools aus Holz in einem ruhigen Rhythmus über deinen Bauch oder Rücken gehe,\ngibt es mit jedem langen Ausatmen ein bisschen mehr nach.\nDie Lymphe kommt ins Fließen, und manchmal löst sich mit dem Atem auch etwas, das du lange gehalten hast.\nEin Seufzen, ein Lachen, manchmal Tränen.\n\nDanach liegst du einfach da.\nDer Atem geht von ganz allein tief, und du merkst, wie ruhig es in dir geworden ist.\n\nVielleicht ist Loslassen gar nicht so schwer.\nVielleicht beginnt es mit einem einzigen Ausatmen."
- },
- "2027-02-12": {
-  "t": "std",
-  "kw": "SELBSTLIEBE · KÖRPERGEFÜHL · VALENTINSTAG · SPÜREN · MADEROTHERAPIE MAINZ",
-  "hook": "Schreib deinem Körper zum Valentinstag drei Sätze.",
-  "on": "Danke, dass du mich trägst.",
-  "cap": "Am Sonntag ist Valentinstag.\nUnd bevor alle Blumen und Herzen verschenkt werden, habe ich eine kleine Einladung für dich.\n\nNimm dir einen Zettel und schreib deinem Körper drei Sätze.\nVielleicht ein Danke für die Beine, die dich jeden Tag tragen.\nVielleicht eine Entschuldigung an deinen Bauch, den du so oft festhältst.\nVielleicht ein Versprechen, öfter hinzuhören.\n\nIch weiß, das fühlt sich erst komisch an.\nAber dein Körper hat das ganze Jahr so viel für dich getan.\n\nAuf meiner Liege spüre ich jeden Tag, wie viel ein Körper getragen hat.\nWenn meine Tools aus Holz über das Gewebe gehen, die Lymphe wieder fließt\nund das Nervensystem endlich herunterfährt,\ndann kommt oft dieses tiefe Ausatmen, als hätte der Körper nur darauf gewartet, gesehen zu werden.\n\nVielleicht ist das die schönste Liebeserklärung in diesem Jahr.\nDie an dich selbst."
- },
- "2027-02-13": {
-  "t": "std",
-  "kw": "ERSCHÖPFUNG · ABSCHALTEN · NERVENSYSTEM · MADEROTHERAPIE MAINZ · LOSLASSEN",
-  "hook": "Du bist so müde und scrollst trotzdem noch eine Stunde.",
-  "on": "Diese Stunde\nwollte eigentlich dir gehören.",
-  "cap": "Endlich ist der Tag vorbei, alle schlafen, es ist still.\nDu bist todmüde.\nUnd trotzdem liegst du im Bett und scrollst, eine Stunde, manchmal mehr.\n\nIch verstehe das so gut.\nEs ist der erste Moment am Tag, der nur dir gehört.\nUnd du willst ihn nicht hergeben, auch wenn dein Körper längst schlafen möchte.\n\nDein Nervensystem bleibt dabei wach.\nDas Licht, die Bilder, die Nachrichten, alles hält dich in Bewegung, während dein Gewebe eigentlich loslassen will.\n\nAuf meiner Liege bekommst du genau diese Stunde zurück.\nNur ohne Bildschirm.\nMeine Tools aus Holz gehen langsam über deinen Rücken und deine Beine,\ndie Lymphe kommt ins Fließen, und dein Atem wird mit jeder Minute ruhiger.\nUnd du merkst, wie schön es ist, einfach nur bei dir zu sein.\n\nVielleicht brauchst du gar nicht mehr Zeit am Abend.\nSondern eine Zeit, in der du dich wirklich erholen darfst."
- },
- "2027-02-14": {
-  "t": "gruss",
-  "kw": "VALENTINSTAG · SELBSTLIEBE · ANKOMMEN · MADEROTHERAPIE MAINZ · OSÉA STUDIOS",
-  "hook": "Ein Brief zum Valentinstag. An dich.",
-  "on": "Heute darf ein bisschen Liebe\nbei dir bleiben.",
-  "cap": "Liebe du,\n\nheute ist Valentinstag.\nUnd vielleicht verschenkst du heute Liebe an alle um dich herum.\nAn deinen Partner, deine Kinder, deine Freundinnen.\n\nIch möchte dich heute an jemanden erinnern, der oft zu kurz kommt.\nAn dich.\n\nAn deinen Bauch, der so viel trägt.\nAn deine Beine, die dich jeden Tag durchs Leben bringen.\nAn deinen Rücken, der alles zusammenhält.\n\nAuf meiner Liege sehe ich jeden Tag, wie dankbar ein Körper ist,\nwenn er endlich gesehen wird.\nWenn meine Tools aus Holz langsam über sein Gewebe gehen,\ndas Nervensystem herunterfährt und eine Frau zum ersten Mal seit Langem einfach nur bei sich ist.\n\nIch wünsche dir, dass heute ein bisschen dieser Liebe bei dir bleibt.\nNicht als Geschenk von jemand anderem.\nSondern als etwas, das du dir selbst schenkst.\n\nVon Herzen,\ndeine Sevda 🤍"
- },
- "2027-02-15": {
-  "t": "std",
-  "kw": "NEIN SAGEN · GRENZEN · NERVENSYSTEM · LOSLASSEN · MADEROTHERAPIE MAINZ",
-  "hook": "Ein Nein zu anderen ist oft ein Ja zu deinem Körper.",
-  "on": "Dein Nein\nschützt deinen Körper.",
-  "cap": "Du sagst Ja zum Kaffee mit der Kollegin, obwohl du eigentlich nach Hause willst.\nJa zum Gefallen, obwohl dein Kalender schon voll ist.\nJa zum Weitermachen, obwohl dein Körper längst Pause braucht.\n\nUnd jedes dieser Jas spürt dein Körper.\nDein Nervensystem bleibt in Bereitschaft,\nund die Spannung setzt sich in den Rücken, in den Bauch, in die Beine.\n\nAuf meiner Liege merke ich oft, wie lange eine Frau nicht Nein gesagt hat.\nIhr Gewebe ist fest, als müsste es immer noch etwas halten.\nMit meinen Tools aus Holz gebe ich ihm langsam seinen Rhythmus zurück,\ndie Lymphe fließt, und irgendwann kommt dieser tiefe Atemzug, mit dem der Körper sagt: Endlich.\n\nDanach fühlst du dich leichter.\nUnd vielleicht auch ein bisschen mutiger.\n\nEin Nein muss nicht laut sein.\nManchmal ist es das Freundlichste, was du heute für dich tun kannst."
- },
- "2027-02-16": {
-  "t": "std",
-  "kw": "MADEROTHERAPIE MAINZ · SICHERHEIT · VERTRAUEN · NERVENSYSTEM · LOSLASSEN",
-  "hook": "Bei mir bestimmst du, wann es genug ist.",
-  "on": "Ein Wort reicht,\nund ich arbeite anders.",
-  "cap": "Viele Frauen sagen mir am Anfang, dass sie sich nicht trauen, etwas zu sagen.\nDass sie lieber aushalten, als zu stören.\n\nIch möchte, dass du weißt: Bei mir musst du nichts aushalten.\nDie Behandlung ist spürbar, und das gehört dazu.\nAber wenn dir etwas zu viel ist, reicht ein Wort.\nDann werde ich langsamer, wechsle das Tool oder halte einen Moment inne.\n\nDenn dein Nervensystem kann nur loslassen, wenn es sich sicher fühlt.\nUnd das tut es nur, wenn du weißt, dass du jederzeit mitbestimmen darfst.\n\nIch spüre das in deinem Gewebe.\nSobald du dich sicher fühlst, gibt es nach.\nDie Lymphe fließt freier, dein Atem wird tiefer, und du sinkst mehr in die Liege.\n\nDanach fühlst du dich nicht nur leichter.\nDu fühlst dich gehört.\n\nVielleicht ist das etwas, das du im Alltag viel zu selten erlebst.\nBei mir darf es ganz normal sein."
- },
- "2027-02-17": {
-  "t": "std",
-  "kw": "NEIN SAGEN · GRENZEN · NERVENSYSTEM · SPÜREN · MADEROTHERAPIE MAINZ",
-  "hook": "Warum sich ein Nein für dich wie Herzklopfen anfühlt.",
-  "on": "Dein Nein ist neu.\nNicht falsch.",
-  "cap": "Du willst Nein sagen.\nUnd dann klopft dein Herz, deine Hände werden kalt, dein Bauch zieht sich zusammen.\nUnd am Ende sagst du doch wieder Ja.\n\nDas ist kein Zeichen von Schwäche.\nDein Nervensystem hat über Jahre gelernt, dass ein Ja sicherer ist.\nEin Nein fühlt sich für deinen Körper deshalb erst einmal fremd an, fast wie Gefahr.\n\nAuf meiner Liege merke ich, wie viel Anspannung in solchen Momenten im Körper bleibt.\nWenn ich mit meinen Tools aus Holz über dein Gewebe gehe,\nspüre ich, wo es noch auf Abwehr steht.\nUnd mit jedem ruhigen Rhythmus, mit jedem tiefen Atemzug darf es ein bisschen mehr nachgeben.\n\nDein Körper kann wieder lernen, sich sicher zu fühlen.\nAuch dann, wenn du für dich einstehst.\n\nDein Nein ist nicht falsch.\nEs ist nur noch neu. Und es darf wachsen."
- },
- "2027-02-18": {
-  "t": "std",
-  "kw": "NEIN SAGEN · GRENZEN · SELBSTFÜRSORGE · NERVENSYSTEM · MADEROTHERAPIE MAINZ",
-  "hook": "",
-  "on": "",
-  "cap": "Ein Nein muss nicht hart sein.\nEs darf freundlich sein und trotzdem klar.\n\nIn diesem Karussell findest du Sätze, die dir helfen können.\nFür Termine, für Menschen, die du magst, und für dich selbst.\n\nIch merke auf meiner Liege oft, wie sehr der Körper aufatmet, wenn eine Frau anfängt, auf sich zu hören.\nWenn meine Tools aus Holz dann über ihr Gewebe gehen, hält es weniger fest, das Nervensystem kommt schneller zur Ruhe,\nund die Lymphe darf wieder fließen.\n\nSpeicher dir die Sätze und nimm dir einen davon für diese Woche vor.\nWelcher fällt dir am schwersten? 🤍"
- },
- "2027-02-19": {
-  "t": "std",
-  "kw": "NERVENSYSTEM · LOSLASSEN · KÖRPERGEFÜHL · MADEROTHERAPIE MAINZ · SPÜREN",
-  "hook": "Du hörst dich selbst seufzen. Und merkst es erst danach.",
-  "on": "Dein Körper sagt dir längst,\nwas er braucht.",
-  "cap": "Du stehst in der Küche oder sitzt am Schreibtisch.\nUnd plötzlich hörst du es: ein tiefes Seufzen.\nGanz von allein. Von dir.\n\nDieses Seufzen ist kein Zufall.\nEs ist dein Nervensystem, das kurz Luft holt, weil es so lange angespannt war.\nEin kleiner Versuch deines Körpers, loszulassen, mitten im Alltag.\n\nAuf meiner Liege höre ich dieses Seufzen oft.\nMeistens nach ein paar Minuten, wenn meine Tools aus Holz in einem ruhigen Rhythmus über deinen Rücken gehen\nund ich spüre, wie dein Gewebe zum ersten Mal nachgibt.\nDie Lymphe kommt ins Fließen, und der Atem wird tiefer und tiefer.\n\nDanach ist es in dir ganz ruhig.\nKein Seufzen mehr, nur ein langes, freies Atmen.\n\nVielleicht hörst du heute einmal hin, wenn du seufzt.\nDein Körper sagt dir damit nicht, dass etwas falsch ist.\nSondern dass er gern loslassen würde."
- },
- "2027-02-20": {
-  "t": "std",
-  "kw": "BAUCH ENTSPANNEN · NERVENSYSTEM · ABSCHALTEN · MADEROTHERAPIE MAINZ · LOSLASSEN",
-  "hook": "Dein Handy vibriert, und dein Bauch zieht sich zusammen.",
-  "on": "Dein Bauch reagiert,\nnoch bevor du schaust.",
-  "cap": "Es vibriert, und noch bevor du auf das Display schaust, ist es da.\nEin Ziehen im Bauch.\nWer ist das? Was ist jetzt schon wieder?\n\nDein Bauch ist eng mit deinem Nervensystem verbunden.\nEr reagiert auf jede Anspannung, oft schneller als dein Kopf.\nUnd wenn du den ganzen Tag erreichbar bist, kommt er kaum noch zur Ruhe.\n\nWenn du auf meiner Liege liegst, liegt dein Handy draußen.\nNiemand kann dich erreichen.\nMit meinen Tools aus Holz gleite ich langsam über deinen Bauch,\nspüre, wo sich dein Gewebe zusammengezogen hat, und warte, bis es nachgibt.\nDie Lymphe darf fließen, und dein Atem geht wieder tief in den Bauch hinein.\n\nDanach fühlt sich dein Bauch frei an.\nUnd du merkst, wie lange du ihn schon festgehalten hast.\n\nVielleicht darf dein Handy heute einmal eine Stunde still sein.\nDamit dein Bauch es auch sein kann."
- },
- "2027-02-21": {
-  "t": "std",
-  "kw": "SONNTAGSRITUAL · ATMUNG · ANKOMMEN · NERVENSYSTEM · MADEROTHERAPIE MAINZ",
-  "hook": "Fenster auf. Kalte Luft. Drei Atemzüge.",
-  "on": "Drei Atemzüge,\nund die Woche darf kommen.",
-  "cap": "Sonntagmorgen.\nBevor der Tag losgeht, stell dich ans Fenster und öffne es weit.\nSpür die kalte Luft auf deinem Gesicht.\nUnd dann atme dreimal tief ein und ganz lange aus.\n\nMehr braucht es nicht.\nDrei Atemzüge, und dein Nervensystem bekommt ein kleines Zeichen: Du bist hier. Du bist wach. Und du hast Zeit.\n\nAuf meiner Liege beginnt alles mit dem Atem.\nWenn meine Tools aus Holz langsam über dein Gewebe gehen und die Lymphe wieder fließen darf,\nwird der Atem tiefer, und der Körper kommt an.\nDiese drei Atemzüge am Fenster sind ein kleines Stück davon, für zuhause.\n\nVielleicht wird dein Sonntag heute nicht anders.\nAber du beginnst ihn bei dir."
- },
- "2027-02-22": {
-  "t": "std",
-  "kw": "MADEROTHERAPIE MAINZ · LYMPHE · ERSCHÖPFUNG · LEICHTIGKEIT · NERVENSYSTEM",
-  "hook": "Die Tage werden länger, und du wirst trotzdem nicht wacher?",
-  "on": "Dein Körper braucht\nnoch ein paar Wochen.",
-  "cap": "Morgens ist es schon hell, wenn du aufstehst.\nDie Vögel sind wieder da, und eigentlich müsstest du dich jetzt besser fühlen.\nAber dein Körper ist noch schwer, deine Beine träge, und du fühlst dich wie im Winterschlaf.\n\nDein Körper braucht länger als der Kalender.\nMonatelang war er auf Ruhe eingestellt, die Lymphe floss langsamer, das Gewebe hielt mehr fest.\nJetzt muss er erst wieder in seinen Rhythmus finden.\n\nAuf meiner Liege helfe ich ihm dabei.\nMit meinen Tools aus Holz arbeite ich mich von den Füßen nach oben, über deine Beine, deinen Bauch, deinen Rücken.\nIch spüre, wie dein Gewebe nachgibt und die Lymphe wieder in Bewegung kommt.\nUnd dein Nervensystem darf dabei herunterfahren, damit dein Körper überhaupt Kraft sammeln kann.\n\nDanach fühlst du dich leichter.\nWacher, aber nicht aufgekratzt. Als würde der Frühling auch in dir langsam ankommen.\n\nVielleicht musst du dich nicht beeilen, nur weil die Tage länger werden.\nDein Körper kommt nach. In seinem Tempo."
- },
- "2027-02-23": {
-  "t": "std",
-  "kw": "MADEROTHERAPIE MAINZ · HOLZ TOOLS · GEWEBE · NERVENSYSTEM · LOSLASSEN",
-  "hook": "Dieses Holz nehme ich fast bei jeder Frau.",
-  "on": "Mit diesem Tool spüre ich\ndein Gewebe am genauesten.",
-  "cap": "Von all meinen Tools aus Holz liegt dieses eine fast immer ganz vorn.\nUnd wenn du schon einmal bei mir warst, kennst du es wahrscheinlich.\n\nEs liegt so gut in meiner Hand, dass ich damit jede Stelle in deinem Gewebe ganz genau spüre.\nWo es festhält, wo es nachgibt, wo die Lymphe stockt und wo sie wieder fließen darf.\n\nIch nehme es oft am Anfang.\nWenn du noch nicht ganz angekommen bist und dein Nervensystem noch wach ist.\nMit langsamen, gleichmäßigen Bewegungen über deine Beine oder deinen Rücken\nspürst du, wie dein Körper langsam mitgeht.\nDie Behandlung ist spürbar, und genau dadurch merkst du, wie viel sich bewegt.\n\nIrgendwann wird dein Atem tiefer.\nUnd das ist für mich der Moment, in dem ich weiß: Jetzt bist du da.\n\nManche Dinge braucht man nicht neu zu erfinden.\nSie müssen einfach gut in der Hand liegen."
- },
- "2027-02-24": {
-  "t": "std",
-  "kw": "NERVENSYSTEM · FRÜHLING · LOSLASSEN · SELBSTFÜRSORGE · MADEROTHERAPIE MAINZ",
-  "hook": "Frühjahrsputz für dein Nervensystem: Was darf diesen Frühling gehen?",
-  "on": "Nicht nur die Schränke.\nAuch du darfst ausmisten.",
-  "cap": "Bald fangen alle mit dem Frühjahrsputz an.\nSchränke ausmisten, Fenster putzen, endlich Platz schaffen.\n\nUnd vielleicht ist das auch für dein Nervensystem eine gute Idee.\nWas trägst du seit Monaten mit dir herum?\nDie Benachrichtigung, die dich jeden Morgen stresst.\nDer Termin, den du nur aus Pflicht wahrnimmst.\nDer Gedanke, dass du immer erreichbar sein musst.\n\nAll das hält dein Körper fest.\nIm Bauch, im Rücken, in den Beinen.\n\nAuf meiner Liege merke ich, wie viel sich lösen kann, wenn jemand einmal hinschaut.\nMit meinen Tools aus Holz gehe ich langsam über dein Gewebe,\ndie Lymphe darf fließen, und dein Atem wird mit jeder Minute ruhiger.\nUnd plötzlich ist da Platz. In dir.\n\nVielleicht fängst du diesen Frühling nicht bei den Schränken an.\nSondern bei dir.\n\nWas darf bei dir als Erstes gehen?"
- },
- "2027-02-25": {
-  "t": "std",
-  "kw": "FRÜHLINGSRITUAL · SELBSTFÜRSORGE · RITUALE FÜR DICH · ANKOMMEN · MADEROTHERAPIE MAINZ",
-  "hook": "",
-  "on": "",
-  "cap": "Der Frühling kommt nicht auf einmal.\nUnd du musst es auch nicht.\n\nDarum habe ich dir ein kleines Frühlings-Ritual zusammengestellt.\nVier Wochen, vier kleine Schritte, die dein Nervensystem langsam aus dem Winter holen.\nNicht schneller, nur ein bisschen leichter.\n\nIch sehe auf meiner Liege jeden Tag, wie viel kleine Veränderungen bewirken können.\nWenn meine Tools aus Holz langsam über das Gewebe gehen, die Lymphe wieder fließt\nund der Atem tiefer wird, dann merkt der Körper: Es darf leichter werden.\n\nSpeicher dir das Karussell und fang diese Woche mit dem ersten Schritt an.\nWelcher fühlt sich für dich am schönsten an? 🤍"
- },
- "2027-02-26": {
-  "t": "std",
-  "kw": "MADEROTHERAPIE MAINZ · ERSTER SCHRITT · OSÉA FIRST TOUCH · ANKOMMEN · NERVENSYSTEM",
-  "hook": "Du überlegst seit Wochen, ob du kommst? Das passiert, wenn du mir schreibst.",
-  "on": "Das Überlegen dauert länger\nals das Ankommen.",
-  "cap": "Du schaust dir meine Videos an, liest meine Captions und denkst: Eigentlich möchte ich das.\nUnd dann wartest du. Noch eine Woche. Noch einen Monat.\n\nVielleicht weißt du einfach nicht, was passiert, wenn du schreibst.\nDarum erzähle ich es dir.\n\nDu schreibst mir, und ich antworte dir persönlich.\nDu bekommst meinen Fragebogen „Bevor wir uns begegnen“, damit ich weiß, wie es dir geht.\nUnd wenn du magst, beginnen wir ganz sanft mit Oséa First Touch.\n\nWenn du dann zum ersten Mal auf meiner Liege liegst, nehme ich mir Zeit für dich.\nIch beginne langsam, mit meinen Tools aus Holz, in einem ruhigen Rhythmus.\nIch spüre, wo dein Gewebe festhält, und dein Nervensystem darf in deinem Tempo herunterfahren.\n\nUnd irgendwann merkst du, dass das Ankommen viel leichter war als das Überlegen.\n\nVielleicht ist heute ein guter Tag, um einfach Hallo zu sagen. 🤍"
- },
- "2027-02-27": {
-  "t": "std",
-  "kw": "SCHWERE BEINE · LYMPHE · MADEROTHERAPIE MAINZ · LEICHTIGKEIT · FRÜHLING",
-  "hook": "Die ersten warmen Tage, und dein Körper fühlt sich noch wie Winter an.",
-  "on": "Du darfst langsam\nin den Frühling kommen.",
-  "cap": "Draußen scheint die Sonne, die ersten Frauen sitzen schon in den Cafés,\nund du würdest am liebsten mitmachen.\nAber dein Körper fühlt sich noch schwer an, als hätte er den Winter gar nicht abgeschüttelt.\n\nDas ist ganz normal.\nNach Monaten mit wenig Licht und wenig Bewegung braucht dein Körper Zeit.\nDas Gewebe hält noch fest, die Lymphe fließt langsamer, und dein Nervensystem ist noch im Winterschlaf.\n\nWenn du auf meiner Liege liegst, helfe ich ihm, aufzuwachen.\nMit meinen Tools aus Holz arbeite ich mich langsam über deine Beine nach oben,\ngebe deinem Gewebe seinen Rhythmus zurück und lasse die Lymphe wieder fließen.\nDein Atem wird tiefer, und du spürst, wie die Schwere langsam geht.\n\nDanach fühlst du dich leichter.\nAls wäre auch in dir ein Fenster aufgegangen.\n\nVielleicht musst du nicht gleich in den Frühling springen.\nDu darfst ihn Schritt für Schritt in dich hineinlassen."
- },
- "2027-02-28": {
-  "t": "gruss",
-  "kw": "MADEROTHERAPIE MAINZ · FRÜHLING · ANKOMMEN · LOSLASSEN · OSÉA STUDIOS",
-  "hook": "Ein Brief an dich, bevor der Frühling beginnt.",
-  "on": "Ich bin da,\nwenn du in den Frühling startest.",
-  "cap": "Liebe du,\n\nmorgen beginnt der März.\nUnd ich möchte mir heute einen Moment nehmen, um zurückzuschauen.\n\nDiese Wintermonate waren lang.\nViele von euch sind mit müden Beinen, mit festem Bauch, mit einem Kopf voller Gedanken zu mir gekommen.\nUnd ich durfte miterleben, wie ihr auf meiner Liege losgelassen habt.\nWie meine Tools aus Holz über euer Gewebe gegangen sind, die Lymphe wieder fließen durfte\nund euer Nervensystem endlich zur Ruhe gekommen ist.\n\nJetzt kommt der Frühling.\nUnd mit ihm vielleicht die Lust, wieder mehr zu tun, mehr zu planen, mehr zu sein.\n\nIch wünsche dir, dass du dabei nicht vergisst, wie gut es sich angefühlt hat, langsam zu sein.\nDass du dir auch im Frühling Momente schenkst, in denen du einfach bei dir bist.\n\nIch bin da, wenn du mich brauchst.\nFür dich, für deinen Körper, für dein Ankommen.\n\nVon Herzen,\ndeine Sevda 🤍"
- }
-};
-// Neue Titel, wo sich das Thema geändert hat (Nacken/Wechseljahre/belegte Themen ersetzt)
-export const MP_TITLES = {
-  "2026-12-27": "Was ich mache, wenn du gegangen bist",
-  "2026-12-29": "Die drei Tage nach deiner Behandlung",
-  "2026-12-30": "Dein Körper hat seinen eigenen Rhythmus",
-  "2027-01-01": "Der erste Morgen im Jahr",
-  "2027-01-04": "Erster Arbeitstag, fester Bauch",
-  "2027-01-06": "Der dreizehnte Wunsch",
-  "2027-01-08": "Was in einem Kakao-Kreis passiert",
-  "2027-01-12": "So beginne ich an deinem Bauch",
-  "2027-01-23": "Du lachst, und dein Bauch ist fest",
-  "2027-01-25": "Morgens kommt dein Rücken nicht mit",
-  "2027-01-31": "Januar darf gehen",
-  "2027-02-16": "Du bestimmst, wann es genug ist",
-  "2027-02-19": "Du seufzt und merkst es erst danach",
-};
-// Neue Dreh-Hinweise, wo das Thema gewechselt hat
-const EGO = "Ich-Sicht ohne Sprechen: Kamera über deiner Schulter oder auf dem Stativ, nur Hände, Tools und Haut (eine Frau mit ihrer Erlaubnis, ohne Gesicht, mit Decke). ";
-export const MP_HOW = {
-  "2026-12-28": "Ruhige Clips aus deiner Galerie: Studio, Tools, Liege, Kakao-Tassen (niemanden ohne Erlaubnis zeigen). Kein Sprechen nötig, nur der Text im Bild.",
-  "2027-01-12": EGO + "Rundes Tool, langsame kleine Kreise am Bauch, ein langer Clip ohne viele Schnitte.",
-  "2027-01-23": "Ohne Sprechen. Clip: Du sitzt, lachst kurz, legst dann ruhig eine Hand auf deinen Bauch und atmest aus. Nur der Text im Bild.",
-  "2027-02-16": EGO + "Tool hält mitten in der Bewegung an, Hand bleibt ruhig liegen, dann geht es langsamer weiter.",
-};
+// fmt: th = in die Kamera sprechen, ego = Ich-Sicht Behandlung, clip = Video ohne Sprechen, car = fertiges Karussell. fixed = bleibt an seinem Tag.
+export const NP = [
+{
+"date": "2026-12-27",
+"t": "std",
+"kw": "MADEROTHERAPIE MAINZ · NACH DEN FEIERTAGEN · LYMPHE · NERVENSYSTEM · ANKOMMEN",
+"hook": "Weihnachten ist vorbei. Und dein Körper hat alles mitgefeiert.",
+"on": "Langes Sitzen, schweres Essen, volle Tage.\nAuf meiner Liege darf dein Körper das alles wieder loslassen.",
+"cap": "Die Feiertage waren schön. Und gleichzeitig spürst du sie jetzt noch in dir.\n\nStundenlang am Tisch gesessen.\nGegessen, obwohl du längst satt warst.\nGekocht, organisiert, für alle da gewesen.\nUnd abends lagst du im Bett, müde und trotzdem nicht ganz bei dir.\nDer Bauch voll und gespannt, die Beine schwer.\n\nGenau so kommen gerade viele Frauen zu mir.\n\nWenn du auf meiner Liege liegst, beginne ich ganz langsam.\nMit meinen Tools aus Holz arbeite ich mich über deinen Bauch, deine Beine, deinen Rücken.\nIch spüre, wo sich etwas festhält, und gebe deinem Gewebe den Rhythmus zurück.\nDie Lymphe darf wieder fließen.\nUnd irgendwann merke ich, wie dein Atem tiefer wird\nund dein Nervensystem aus dem Feiertagsmodus herunterfährt.\n\nDanach bleibst du noch einen Moment liegen.\nDein Bauch fühlt sich wieder frei an, deine Beine leichter.\nUnd du spürst: Ich bin wieder bei mir angekommen.\n\nVielleicht ist genau das dein schönstes Geschenk an dich.\nNicht unterm Baum, sondern danach.\n\nMeine Januar-Termine sind online. 🤍",
+"kind": "Reel",
+"fmt": "ego",
+"fixed": true,
+"car": "",
+"title": "Weihnachten ist vorbei"
+},
+{
+"t": "std",
+"kw": "MADEROTHERAPIE MAINZ · ERSCHÖPFUNG · NERVENSYSTEM · LYMPHE · LOSLASSEN",
+"hook": "Kaum hast du frei, meldet sich dein ganzer Körper.",
+"on": "Erst wenn du stehen bleibst,\nholt dich alles ein.",
+"cap": "Seit Wochen hast du auf diese freien Tage hingefiebert.\nUnd jetzt sind sie da, und du liegst mit Kopfschmerzen auf dem Sofa.\nDein Bauch ist aufgebläht vom vielen Essen, dein Rücken zieht,\nund du fühlst dich, als hättest du dir etwas eingefangen.\nAusgerechnet jetzt, wo du endlich Zeit hättest.\n\nDein Körper hat nicht auf die Feiertage gewartet, um dich zu ärgern.\nEr hat gewartet, bis er sich traut.\nSolange du gebraucht wurdest, hat dein Nervensystem alles zusammengehalten.\nJetzt lässt es zum ersten Mal ein Stück los, und alles, was liegen geblieben ist, kommt auf einmal hoch.\n\nWenn du in diesen Tagen auf meiner Liege liegst, beginne ich am Rücken.\nGanz flächig, mit dem breiten Holz, damit dein Körper erst einmal ankommen kann.\nDu spürst, wie es über die Muskeln neben der Wirbelsäule gleitet, und an manchen Stellen ziehst du kurz die Luft ein.\nGenau dort bleibe ich, bis dein Gewebe nachgibt.\nDann wandere ich zum Bauch, ganz langsam, in kleinen Kreisen,\nund irgendwann gluckert es leise, weil dein Körper wieder in Bewegung kommt.\nDie Lymphe fließt, dein Atem wird lang, und dein Kopf wird still.\n\nDanach bist du vielleicht müde.\nAber es ist nicht mehr diese bleierne Müdigkeit von vorhin.\nEs ist die Müdigkeit eines Körpers, der endlich ausruhen darf.\n\nVielleicht bist du gar nicht krank geworden.\nVielleicht hat dein Körper nur zum ersten Mal seit Wochen gesagt, wie es ihm wirklich geht.",
+"date": "2026-12-28",
+"kind": "Reel",
+"fmt": "th",
+"fixed": true,
+"car": "",
+"title": "Kaum hast du frei, meldet sich alles"
+},
+{
+"t": "std",
+"kw": "MADEROTHERAPIE MAINZ · LEICHTE BEINE · LYMPHE · NERVENSYSTEM · BEI DIR ANKOMMEN",
+"hook": "Neues Jahr, neues Ich? Dabei vermisst du eigentlich die Frau, die du mal warst.",
+"on": "Ich beginne bei deinen Beinen.\nUnd langsam kommst du wieder bei dir an.",
+"cap": "In ein paar Tagen beginnt ein neues Jahr, und überall liest du, was du jetzt alles anders machen sollst.\n\nDu sitzt abends auf dem Sofa und merkst, wie schwer deine Beine sind.\nSie ziehen und spannen, und du legst sie hoch, wie an so vielen Abenden in diesem Jahr.\nUnd irgendwo zwischen Familie, Arbeit und allem, woran du gedacht hast,\nist die Frau leiser geworden, die früher einfach losgetanzt hat, wenn ihr Lied lief.\n\nWenn du auf meiner Liege liegst, fange ich nicht beim neuen Jahr an.\nIch fange bei deinen Beinen an.\nLangsam führe ich meine Tools aus Holz von unten nach oben, immer im gleichen Rhythmus.\nDu spürst das, an manchen Stellen sogar ganz deutlich.\nIch spüre über das Holz, wo dein Gewebe noch festhält, und genau dort nehme ich mir Zeit.\nDie Lymphe darf wieder fließen, dein Nervensystem fährt herunter,\nund irgendwann höre ich, wie dein Atem tiefer wird.\nManchmal kommt in diesem Moment auch eine Träne,\nweil dein Körper loslässt, was er das ganze Jahr mitgetragen hat.\n\nDanach setzt du dich auf und stellst deine Füße auf den Boden.\nDeine Beine fühlen sich leichter an, vielleicht bist du auch angenehm müde, und in dir ist es still.\nUnd da ist sie wieder, die Frau, die du vermisst hast.\nSie war die ganze Zeit da.\n\nVielleicht brauchst du für dieses neue Jahr gar keinen Vorsatz.\nVielleicht brauchst du nur dein Lied und Beine, die wieder tanzen möchten. 🤍",
+"date": "2026-12-29",
+"kind": "Reel",
+"fmt": "ego",
+"fixed": true,
+"car": "",
+"title": "Neues Jahr, neues Ich?"
+},
+{
+"t": "std",
+"kw": "MADEROTHERAPIE MAINZ · ZYKLUS · KÖRPERGEFÜHL · BAUCH ENTSPANNEN · NERVENSYSTEM",
+"hook": "Letzte Woche hast du Bäume ausgerissen. Diese Woche schaffst du kaum die Treppe.",
+"on": "Dein Körper ist nicht jede Woche derselbe.\nUnd das darf so sein.",
+"cap": "Letzte Woche warst du voller Pläne.\nDu hast aufgeräumt, telefoniert, Geschenke besorgt und dich dabei sogar ein bisschen leicht gefühlt.\nUnd jetzt sitzt du da, dein Bauch ist gespannt, dein Kopf schwer,\nund schon das Klingeln des Handys ist dir zu viel.\nUnd dieser leise Gedanke kommt: Was ist nur los mit mir?\n\nGar nichts ist los mit dir.\nDu lebst als Frau in einem Rhythmus, und dein Körper geht diesen Rhythmus jeden Monat mit.\nIn manchen Wochen trägt er dich wie von selbst,\nin anderen braucht er mehr Ruhe, mehr Wärme, mehr Langsamkeit.\n\nIch merke das auf meiner Liege oft schon in den ersten Minuten.\nAn manchen Tagen gibt dein Gewebe unter meinen Tools aus Holz fast sofort nach.\nAn anderen hält es fest, besonders am Bauch,\nund dann werde ich langsamer, ziehe kleinere Kreise und lasse mir Zeit.\nDie Behandlung bleibt spürbar, aber sie passt sich dir an.\nBis die Lymphe wieder fließt und dein Nervensystem merkt, dass es heute nicht stark sein muss.\n\nDanach liegst du da, die Hand auf deinem Bauch, und er ist ruhig.\nKein Ziehen mehr, kein Festhalten.\nNur dieses Gefühl, dass du dich heute einmal nicht übergehen musstest.\n\nVielleicht ist das die ehrlichste Form, gut mit dir zu sein.\nNicht jeden Tag gleich viel zu wollen, sondern deinem Rhythmus zu glauben.",
+"date": "2026-12-30",
+"kind": "Reel",
+"fmt": "th",
+"fixed": true,
+"car": "",
+"title": "Dein Körper hat seinen eigenen Rhythmus"
+},
+{
+"t": "gruss",
+"kw": "SILVESTER · NEIN SAGEN · LOSLASSEN · MADEROTHERAPIE MAINZ · NEUES JAHR",
+"hook": "",
+"on": "",
+"cap": "Heute Abend wird angestoßen, gelacht, um Mitternacht in den Himmel geschaut.\nUnd bevor du dich fertig machst, möchte ich dir noch etwas mitgeben.\n\nDenk einmal an all die Male in diesem Jahr, in denen du Ja gesagt hast, obwohl dein Körper Nein gemeint hat.\nDer dritte Termin an einem Tag.\nDie Kleidung, die dich den ganzen Abend eingeschnürt hat.\nDie Nachricht spät in der Nacht, auf die du noch geantwortet hast.\n\nDein Körper hat jedes dieser Jas mitgetragen.\nIch spüre das auf meiner Liege, wenn ich mit meinen Tools aus Holz über dein Gewebe gehe\nund merke, wie viel sich dort gesammelt hat.\nWie lange dein Nervensystem durchgehalten hat, ohne dass jemand gefragt hat, ob es noch kann.\n\nDarum wünsche ich dir für das neue Jahr nicht mehr Disziplin und keine langen Listen.\nIch wünsche dir ein paar leise Neins.\nSolche, die niemand bemerkt, außer dein Körper, der endlich aufatmen darf.\n\nIn diesem Karussell findest du sechs davon.\nSpeicher es dir für die Tage im Januar, an denen alles wieder schneller wird.\n\nWelches Nein nimmst du mit ins neue Jahr?\n\nKomm gut rüber. Langsam, wenn du magst.\ndeine Sevda 🤍",
+"date": "2026-12-31",
+"kind": "Karussell",
+"fmt": "car",
+"fixed": true,
+"car": "r2-nein",
+"title": "6 Dinge, zu denen dein Körper Nein sagen darf"
+},
+{
+"t": "gruss",
+"kw": "NEUES JAHR · ANKOMMEN · SPÜREN · MADEROTHERAPIE MAINZ · NERVENSYSTEM",
+"hook": "Die Wohnung ist still, alle schlafen noch. Und dieser Moment gehört ganz dir.",
+"on": "Bleib noch einen Moment liegen.\nHeute muss nichts anfangen.",
+"cap": "Der erste Morgen im Jahr.\nDraußen riecht es noch ein bisschen nach Feuerwerk,\nin der Küche stehen die Gläser von gestern, und alle anderen schlafen noch.\n\nVielleicht liegst du gerade im Bett und hörst einfach nur zu.\nWie still es ist.\nWie selten es still ist.\n\nIch wünsche dir, dass du diesen Moment heute nicht wegschiebst.\nDass du nicht gleich aufstehst, um aufzuräumen, Frühstück zu machen, an alle anderen zu denken.\nSondern dass du noch einmal die Augen schließt\nund spürst, wie dein Rücken in der Matratze liegt und dein Bauch sich mit jedem Atemzug hebt.\n\nGenau so fühlt es sich bei mir auf der Liege an, wenn eine Behandlung zu Ende geht.\nWenn meine Tools aus Holz zur Ruhe gekommen sind, dein Gewebe losgelassen hat\nund dein Nervensystem endlich nicht mehr auf den nächsten Moment wartet.\nViele Frauen sagen dann gar nichts mehr.\nSie liegen einfach da, und ich lasse sie.\n\nIch wünsche dir für dieses Jahr mehr von diesen stillen Morgen.\nUnd wenn du magst, ein paar davon bei mir.\n\nEin sanftes neues Jahr für dich,\ndeine Sevda 🤍",
+"date": "2027-01-01",
+"kind": "Reel",
+"fmt": "clip",
+"fixed": true,
+"car": "",
+"title": "Der erste Morgen im Jahr"
+},
+{
+"date": "2027-01-02",
+"t": "std",
+"kw": "MADEROTHERAPIE MAINZ · NERVENSYSTEM · LOSLASSEN · ALLTAG · ANKOMMEN",
+"kind": "Reel",
+"fmt": "th",
+"fixed": true,
+"car": "",
+"title": "Dein Kopf ist schon im Januar",
+"hook": "Du hast noch frei. Aber dein Kopf sitzt schon am Montag im Büro.",
+"on": "Dein Körper ist noch hier.\nDein Kopf schon längst weiter.",
+"cap": "Eigentlich sind noch Ferien.\nDu sitzt mit einer Tasse Tee am Fenster, draußen ist es grau und ruhig.\nUnd trotzdem gehst du schon im Kopf die nächste Woche durch.\nWer wann wohin muss, was noch eingekauft werden will, welche Mail du am Montag als Erstes beantworten musst.\nDie Tasse wird kalt, und du hast den Tee kaum geschmeckt.\n\nSo viele Frauen sind nie ganz da, wo ihr Körper gerade ist.\nDer Körper sitzt am Fenster, und der Kopf ist schon drei Tage weiter.\nUnd dein Nervensystem kann so nie richtig ankommen, weil es immer schon auf das Nächste wartet.\n\nWenn du auf meiner Liege liegst, merke ich das in den ersten Minuten.\nDeine Augen sind zu, aber dein Atem ist noch kurz und schnell, als würdest du gleich wieder aufstehen.\nDarum beginne ich nicht sofort.\nIch lege meine Hände auf deine Füße und warte, bis du sie wirklich spürst.\nErst dann gleite ich mit dem ersten Holz an deinen Beinen nach oben, ganz gleichmäßig, Bahn für Bahn.\nIch spüre, wo dein Gewebe noch festhält, und mit jeder Bahn ein bisschen weniger.\nIrgendwann seufzt du, und dann weiß ich: Jetzt bist du nicht mehr im Montag. Jetzt bist du hier.\n\nDanach liegst du einfach da und schaust an die Decke.\nKein Plan im Kopf, nur dieses warme, schwere Gefühl in den Beinen.\n\nVielleicht ist das größte Geschenk dieser freien Tage nicht die Zeit selbst.\nSondern der Moment, in dem du sie wirklich spürst."
+},
+{
+"t": "std",
+"kw": "SONNTAGSRITUAL · RITUALE FÜR DICH · ANKOMMEN · NERVENSYSTEM · MADEROTHERAPIE MAINZ",
+"hook": "",
+"on": "",
+"cap": "Der erste Sonntag im neuen Jahr.\nMorgen klingelt der Wecker wieder, und vielleicht merkst du schon heute, wie dein Bauch ein bisschen fester wird, wenn du daran denkst.\n\nBevor der Alltag zurückkommt, schenk dir heute drei kleine Momente.\nEinen am Morgen, noch unter der warmen Decke.\nEinen am Mittag, mit einer Tasse in beiden Händen und ohne Handy daneben.\nUnd einen am Abend, wenn das Licht aus ist und deine Hände auf deinem Bauch liegen.\n\nKeiner davon dauert länger als ein paar Minuten.\nAber jeder sagt deinem Nervensystem: Du musst gerade nirgendwo hin.\n\nIch sehe auf meiner Liege, was solche Momente bewirken.\nWenn meine Tools aus Holz in einem ruhigen Rhythmus über das Gewebe gehen, wird der Atem irgendwann lang,\nund der ganze Körper sinkt ein Stück tiefer in die Liege.\nDas kannst du dir nicht jeden Tag bei mir holen.\nAber ein kleines Stück davon kannst du zuhause üben.\n\nSpeicher dir das Karussell für die nächsten Sonntage.\nWelches Ritual probierst du heute als Erstes? 🤍",
+"date": "2027-01-03",
+"kind": "Karussell",
+"fmt": "car",
+"fixed": true,
+"car": "r2-sonntag",
+"title": "3 kleine Rituale für deinen ersten Sonntag im Jahr"
+},
+{
+"t": "std",
+"kw": "MADEROTHERAPIE MAINZ · BAUCH ENTSPANNEN · NERVENSYSTEM · ALLTAG · ANKOMMEN",
+"hook": "Erster Arbeitstag. Und dein Bauch weiß es schon, bevor du die Augen aufmachst.",
+"on": "Noch bevor der Wecker klingelt,\nist dein Bauch schon wieder fest.",
+"cap": "Es ist noch dunkel, der Wecker hat noch nicht einmal geklingelt.\nAber du bist schon wach.\nDu liegst da und gehst im Kopf die Mails durch, die auf dich warten,\ndie Termine, die Brotdosen, das Gespräch, vor dem du dich seit Tagen drückst.\nUnd ganz unten, unter der Decke, zieht sich dein Bauch zusammen.\n\nDein Bauch ist oft schneller als dein Kopf.\nEr spürt den Alltag, noch bevor du aufgestanden bist,\nund er hält diese Spannung dann den ganzen Tag, ohne dass du es merkst.\nBis du abends die Hose aufmachst und spürst, wie hart er eigentlich war.\n\nWenn du auf meiner Liege liegst, lege ich zuerst nur meine Hand auf deinen Bauch.\nIch warte, bis er sich unter meiner Hand ein kleines bisschen hebt und senkt.\nErst dann nehme ich das runde Holz und ziehe ganz langsame Kreise, im Uhrzeigersinn, immer wieder.\nDu spürst das, und an manchen Stellen willst du dich vielleicht kurz wegdrehen.\nGenau dort warte ich, bis dein Gewebe von selbst nachgibt.\nUnd irgendwann merke ich, wie dein Atem nicht mehr oben in der Brust hängt,\nsondern bis ganz tief in deinen Bauch hinuntergeht, weil dein Nervensystem nicht mehr aufpassen muss.\n\nDanach bleibt deine Hand von allein auf deinem Bauch liegen.\nEr ist ruhig. Weit. Als hätte er die letzten Wochen endlich abgegeben.\n\nVielleicht beginnt dein neues Jahr nicht mit dem ersten Arbeitstag.\nSondern mit dem Moment, in dem dein Bauch zum ersten Mal wieder loslassen darf.",
+"date": "2027-01-04",
+"kind": "Reel",
+"fmt": "th",
+"fixed": true,
+"car": "",
+"title": "Erster Arbeitstag, fester Bauch"
+},
+{
+"t": "std",
+"kw": "MADEROTHERAPIE MAINZ · HOLZ TOOLS · GEWEBE · NERVENSYSTEM · LOSLASSEN",
+"hook": "Jedes Holz hat bei mir eine eigene Aufgabe. Und welches ich nehme, sagt mir dein Körper.",
+"on": "Welches Tool ich nehme,\nentscheidet dein Gewebe.",
+"cap": "Wenn du das erste Mal zu mir kommst, liegen sie schon nebeneinander auf dem Tuch.\nEin rundes, ein langes, eines, das aussieht wie eine kleine Welle, eines mit Noppen.\nUnd viele Frauen schauen sie an und fragen leise: Und das alles bei mir?\n\nIch plane das vorher nicht.\nIch beginne meistens mit dem breiten, flachen Holz an deinen Beinen, damit dein Körper mich kennenlernt.\nUnd dann höre ich hin.\nFühlt sich dein Gewebe zäh an, als würde es kleben, nehme ich das Holz mit den Noppen.\nIst es geschwollen und schwer, wird es das gewölbte, mit dem ich die Lymphe sanft in Bewegung bringe.\nUnd am Bauch nehme ich fast immer das runde, weil es dort besonders behutsam sein muss.\n\nDie Behandlung ist spürbar.\nManchmal ist da ein kurzer Moment, in dem du die Luft anhältst.\nIch merke das, und ich werde langsamer, bis dein Nervensystem wieder mitkommt.\nIrgendwann hörst du auf, darauf zu achten, welches Holz gerade bei dir ist.\nDein Atem wird tief, deine Hände öffnen sich, und du bist einfach nur noch da.\n\nWenn du aufstehst, weißt du nicht mehr, wie viele Tools es waren.\nDu weißt nur, dass sich dein Körper anfühlt, als hätte ihm endlich jemand zugehört.\n\nVielleicht ist das der Unterschied.\nNicht das Holz selbst, sondern dass jedes davon für dich ausgesucht wurde.",
+"date": "2027-01-05",
+"kind": "Reel",
+"fmt": "ego",
+"fixed": false,
+"car": "",
+"title": "Meine Tools und ihre Aufgaben"
+},
+{
+"date": "2027-01-06",
+"t": "std",
+"kw": "MADEROTHERAPIE MAINZ · ERSTE BEHANDLUNG · SICHERHEIT · NERVENSYSTEM · ANKOMMEN",
+"kind": "Reel",
+"fmt": "th",
+"fixed": false,
+"car": "",
+"title": "Du schämst dich für deinen Körper?",
+"hook": "Du traust dich nicht zu mir, weil du dich für deinen Körper schämst?",
+"on": "Bei mir musst du nichts verstecken.\nDu darfst so kommen, wie du bist.",
+"cap": "Du hast schon so oft überlegt, mir zu schreiben.\nUnd jedes Mal kommt dieser eine Gedanke dazwischen.\nDass du dich hinlegen müsstest, so wie du bist.\nMit dem Bauch, den du sonst unter weiten Pullovern versteckst.\nMit den Oberschenkeln, die du im Sommer lieber nicht zeigst.\nUnd mit diesem Gefühl, dass alle anderen Frauen irgendwie anders aussehen als du.\n\nIch möchte dir etwas erzählen, das ich jeden Tag erlebe.\nFast jede Frau, die zu mir kommt, hat eine Stelle an sich, die sie nicht mag.\nUnd fast jede vergisst sie, sobald sie liegt.\n\nDu bekommst bei mir eine Decke, und ich lege immer nur die Stelle frei, an der ich gerade arbeite.\nDann beginne ich mit meinen Tools aus Holz, ganz langsam.\nIch schaue dabei nicht auf deinen Körper, um ihn zu bewerten.\nIch spüre über das Holz dein Gewebe: wo es festhält, wo die Lymphe stockt, wo es endlich nachgibt.\nUnd irgendwann merke ich, wie dein Nervensystem aufhört aufzupassen.\nDein Bauch wird ruhig, dein Atem wird lang, und du denkst nicht mehr darüber nach, wie du aussiehst.\nDu fühlst nur noch.\n\nWenn du danach aufstehst, ist da etwas anders.\nDu ziehst deinen Pullover über und merkst, dass du deinen Bauch gar nicht mehr einziehst.\n\nDein Körper muss nicht anders werden, um gut behandelt zu werden.\nEr darf genau so zu mir kommen, wie er heute ist. Und das ist genug."
+},
+{
+"t": "std",
+"kw": "MADEROTHERAPIE MAINZ · ERSTE BEHANDLUNG · VERTRAUEN · NERVENSYSTEM · ANKOMMEN",
+"hook": "",
+"on": "",
+"cap": "Beim ersten Mal liegst du ganz still und hältst dich an der Decke fest.\nDu weißt nicht, was kommt, und dein Körper weiß es auch nicht.\nUnd das ist völlig in Ordnung.\n\nIch spüre diese Vorsicht sofort, wenn mein erstes Holz über dein Gewebe gleitet.\nEs wartet ab, es hält fest, als würde es erst einmal schauen wollen, ob es hier sicher ist.\nDarum gehe ich beim ersten Mal langsamer, als du denkst, und lasse deinem Nervensystem Zeit.\n\nBeim zweiten Mal kommst du schon anders durch die Tür.\nDu weißt, wo du deine Tasche hinlegst, wie sich die Liege anfühlt, wie meine Hände sind.\nUnd dein Körper erinnert sich. Dein Atem wird viel früher tief.\n\nUnd irgendwann kenne ich deine Stellen.\nDie Stelle am Oberschenkel, die immer zuerst festhält.\nDen Bauch, der an manchen Tagen sofort loslässt und an anderen Zeit braucht.\nDu lässt los, noch bevor ich richtig begonnen habe.\n\nDarum empfehle ich am Anfang ein paar Termine in ruhigem Abstand.\nNicht als Pflicht.\nSondern damit dein Körper lernen darf, dass er hier nichts festhalten muss.\n\nWie viele Termine zu dir passen, schauen wir gemeinsam an. 🤍",
+"date": "2027-01-07",
+"kind": "Karussell",
+"fmt": "car",
+"fixed": false,
+"car": "r2-dritte",
+"title": "Erstes, zweites, drittes Mal auf meiner Liege"
+},
+{
+"date": "2027-01-08",
+"t": "std",
+"kw": "OSÉA STUDIOS · MADEROTHERAPIE MAINZ · OSÉA WELT · ANKOMMEN · NERVENSYSTEM",
+"kind": "Reel",
+"fmt": "th",
+"fixed": false,
+"car": "",
+"title": "Wie Oséa entstanden ist",
+"hook": "Den Namen Oséa habe ich zuerst im Traum gesehen.",
+"on": "Es war zwei Uhr nachts,\nund ich wusste: Das ist es.",
+"cap": "Ich werde so oft gefragt, woher der Name Oséa kommt.\nUnd jedes Mal muss ich ein bisschen lächeln, weil die Geschichte so verrückt ist.\n\nIch habe das Wort geträumt.\nNicht als Idee, nicht als Plan, sondern ganz klar, als würde es vor mir stehen.\nUnd als ich aufgewacht bin, war es immer noch da.\nIch lag im Dunkeln, habe nach meinem Handy gegriffen, und um zwei Uhr nachts habe ich die Domain gekauft.\nEinfach so, mit klopfendem Herzen und ohne zu wissen, was daraus werden soll.\n\nErst später habe ich verstanden, warum es sich so richtig angefühlt hat.\nOséa ist aus meinem eigenen Namen entstanden.\nUnd Sevda bedeutet Liebe.\n\nGenau das ist es, was ich jeden Tag auf meiner Liege weitergeben möchte.\nWenn du dich hinlegst und meine Tools aus Holz langsam über dein Gewebe gleiten,\nwenn ich spüre, wie es Stück für Stück nachgibt und die Lymphe wieder fließen darf,\nund wenn dein Nervensystem irgendwann so tief herunterfährt, dass du fast einschläfst.\nDann möchte ich, dass du dich genau so behandelt fühlst: mit Liebe.\nOhne Eile, ohne Bewertung, ganz bei dir.\n\nManche Dinge plant man nicht.\nSie finden einen, mitten in der Nacht.\nUnd manchmal weiß man erst viel später, dass es das eigene Herz war."
+},
+{
+"date": "2027-01-09",
+"t": "std",
+"kw": "SELBSTFÜRSORGE · LYMPHE · ERSCHÖPFUNG · SPÜREN · MADEROTHERAPIE MAINZ",
+"kind": "Reel",
+"fmt": "clip",
+"fixed": false,
+"car": "",
+"title": "17 Uhr, erstes Glas Wasser",
+"hook": "17 Uhr. Und du merkst erst jetzt, dass du heute außer Kaffee nichts getrunken hast.",
+"on": "Dein Körper hat den ganzen Tag gewartet.\nGanz still.",
+"cap": "Der Kaffee am Morgen, im Stehen.\nEin zweiter irgendwann am Vormittag, halb kalt.\nUnd dann vergeht der Tag zwischen Terminen, Einkauf und Abholen,\nbis du um fünf in der Küche stehst und plötzlich merkst, wie trocken dein Mund ist.\nDein Kopf brummt, deine Finger sind dick, und deine Beine fühlen sich an, als würden sie nicht zu dir gehören.\n\nDu hast an alle gedacht.\nAn die Trinkflasche deines Kindes, an das Essen für heute Abend, an den Geburtstag deiner Freundin.\nNur an dich nicht.\n\nWenn du so auf meiner Liege liegst, spüre ich das sofort im Gewebe.\nEs fühlt sich zäh an, ein bisschen stumpf, als würde dort nichts mehr fließen.\nDann nehme ich das gewölbte Holz und gleite ganz langsam von den Knöcheln aufwärts.\nDie Behandlung ist spürbar, besonders an den Waden, und genau dort lasse ich mir Zeit.\nIch spüre, wie die Lymphe wieder in Bewegung kommt und dein Gewebe unter dem Holz nachgibt.\nUnd dein Nervensystem, das den ganzen Tag funktioniert hat, darf für eine Stunde einfach nichts tun.\n\nDanach stelle ich dir ein großes Glas Wasser hin.\nUnd oft merkst du erst dann, wie durstig du eigentlich warst.\n\nVielleicht beginnt gut zu dir sein nicht mit etwas Großem.\nSondern mit einem Glas Wasser, das du heute ganz bewusst nur für dich trinkst."
+},
+{
+"date": "2027-01-10",
+"t": "gruss",
+"kw": "MADEROTHERAPIE MAINZ · ERSTER SCHRITT · ANKOMMEN · NERVENSYSTEM · OSÉA STUDIOS",
+"kind": "Reel",
+"fmt": "th",
+"fixed": false,
+"car": "",
+"title": "Sevda schreibt dir · an die stille Mitleserin",
+"hook": "Ein Brief an die Frau, die mir schon lange folgt und noch nie etwas geschrieben hat.",
+"on": "Ich sehe dich,\nauch wenn du nur still mitliest.",
+"cap": "Liebe du,\n\nvielleicht liest du gerade abends im Bett, das Handy ganz nah am Gesicht, damit niemand neben dir wach wird.\nDu folgst mir schon eine Weile.\nDu schaust dir meine Videos an, liest die Captions bis zum letzten Satz,\nund manchmal denkst du ganz leise: Das bin ja ich.\n\nUnd dann legst du das Handy weg.\nWeil gerade kein guter Zeitpunkt ist.\nWeil du nicht weißt, was du schreiben sollst.\nWeil es sich komisch anfühlt, einer fremden Frau zu sagen, dass du dich selbst kaum noch spürst.\n\nIch möchte dir sagen: Ich verstehe das.\nUnd du musst heute nichts entscheiden.\n\nAber ich wünsche dir, dass du irgendwann diesen einen Moment erlebst.\nDu liegst auf meiner Liege, die Decke über dir, und meine Tools aus Holz gleiten langsam über deine Beine.\nIch spüre, wie dein Gewebe am Anfang noch festhält und dann ganz allmählich nachgibt.\nUnd irgendwann merkst du, wie dein Nervensystem zum ersten Mal seit Langem einfach loslässt.\nWie dein Atem tiefer wird, ohne dass du etwas dafür tun musst.\nWie du nicht mehr funktionierst, sondern einfach da bist.\n\nBis dahin freue ich mich über jedes stille Herz, das du mir hier lässt.\nIch sehe sie alle.\n\nVon Herzen,\ndeine Sevda 🤍"
+},
+{
+"date": "2027-01-11",
+"t": "std",
+"kw": "LYMPHE · SCHWERE BEINE · MADEROTHERAPIE MAINZ · LEICHTIGKEIT · WINTER",
+"kind": "Reel",
+"fmt": "th",
+"fixed": false,
+"car": "",
+"title": "Im Winter merkt dein Gewebe das zuerst",
+"hook": "Im Winter bewegst du dich weniger. Und deine Beine sagen es dir jeden Abend.",
+"on": "Draußen wird alles langsamer.\nIn dir auch.",
+"cap": "Um halb fünf ist es dunkel.\nDer Spaziergang fällt aus, weil es regnet, und die Mittagspause verbringst du am Schreibtisch.\nAbends ziehst du die Stiefel aus, und deine Beine fühlen sich an wie zwei Säulen.\nSchwer, warm, ein bisschen dick um die Knöchel.\nUnd du legst sie aufs Sofakissen und hoffst, dass es morgen besser ist.\n\nIm Winter wird auch in deinem Körper vieles langsamer.\nDeine Lymphe braucht Bewegung, um zu fließen, und wenn du viel sitzt, staut sich das.\nDein Gewebe hält mehr Wasser, und das Gefühl von Schwere wird jeden Tag ein bisschen normaler.\n\nWenn du auf meiner Liege liegst, beginne ich ganz unten an deinen Füßen.\nMit dem gewölbten Holz arbeite ich mich in langen, gleichmäßigen Bahnen nach oben,\nimmer in Richtung deines Herzens, immer im gleichen ruhigen Takt.\nDu spürst das, vor allem an den Waden, die den ganzen Tag gehalten haben.\nUnd ich spüre, wie dein Gewebe unter dem Holz langsam nachgibt und die Lymphe wieder fließen darf.\nIrgendwann werden deine Füße ganz warm, und dein Nervensystem fährt so weit herunter, dass dein Atem fast wie im Schlaf klingt.\n\nWenn du danach aufstehst, gehst du anders.\nDie Schritte sind leichter, und auf der Treppe nach unten merkst du, dass deine Beine wieder deine sind.\n\nVielleicht braucht dein Körper im Winter nicht mehr Disziplin.\nSondern jemanden, der ihm hilft, wieder ins Fließen zu kommen."
+},
+{
+"date": "2027-01-12",
+"t": "std",
+"kw": "MADEROTHERAPIE MAINZ · BEINE · LYMPHE · NERVENSYSTEM · ANKOMMEN",
+"kind": "Reel",
+"fmt": "ego",
+"fixed": false,
+"car": "",
+"title": "Deine Füße bekommen bei mir Zeit",
+"hook": "Deine Füße bekommen bei mir mehr Zeit, als du denkst.",
+"on": "Ankommen beginnt\nganz unten.",
+"cap": "Den ganzen Tag stehst du auf ihnen.\nIn der Küche, an der Kasse, am Spielplatz, im Flur, wenn du noch schnell die Jacken aufhängst.\nUnd erst abends, wenn du die Schuhe ausziehst und auf dem kalten Boden stehst, merkst du, wie müde sie sind.\n\nViele Frauen wundern sich, dass ich bei ihnen zuerst an den Füßen beginne.\nSie liegen da und warten darauf, dass ich zum Rücken komme oder zum Bauch.\nAber ich bleibe erst einmal unten.\n\nIch lege meine Hände um deine Fersen und warte.\nDann gleite ich mit einem kleinen Holz über deine Fußsohle, ganz langsam, vom Ballen bis zur Ferse.\nAm Anfang zuckst du vielleicht, weil es so ungewohnt ist.\nUnd dann merke ich, wie sich deine Zehen langsam entspannen.\nErst wenn deine Füße losgelassen haben, arbeite ich mich an deinen Beinen nach oben.\nIch spüre, wie dein Gewebe von unten her weiter wird und die Lymphe wieder in Bewegung kommt.\nUnd dein Nervensystem merkt: Du musst jetzt nirgendwo mehr hingehen.\n\nWenn du danach aufstehst und deine Füße auf den Boden stellst, fühlt sich der Boden anders an.\nFester. Wärmer. Als würdest du zum ersten Mal an diesem Tag wirklich stehen.\n\nVielleicht trägst du so viele Menschen durch deinen Tag, dass du vergessen hast, was dich eigentlich trägt.\nDeine Füße wissen es."
+},
+{
+"date": "2027-01-13",
+"t": "std",
+"kw": "MADEROTHERAPIE MAINZ · WINTER · NERVENSYSTEM · ERSCHÖPFUNG · ANKOMMEN",
+"kind": "Reel",
+"fmt": "th",
+"fixed": false,
+"car": "",
+"title": "Es ist das fehlende Licht",
+"hook": "Es ist nicht nur der Januar. Es ist das fehlende Licht.",
+"on": "Du bist nicht träge.\nDir fehlt die Sonne.",
+"cap": "Du stehst im Dunkeln auf und fährst im Dunkeln nach Hause.\nDazwischen ein Himmel, der den ganzen Tag gleich grau bleibt.\nUnd irgendwann fragst du dich, warum du so wenig Lust hast, warum alles so mühsam ist,\nund warum du um acht schon auf dem Sofa einschläfst.\n\nDein Körper ist kein Uhrwerk.\nEr reagiert auf Licht, und wenn es über Wochen fehlt, wird alles ein bisschen langsamer.\nAuch dein Nervensystem. Du bist schneller müde, schneller gereizt, und du hast das Gefühl, dich durch Watte zu bewegen.\n\nDie Sonne kann ich dir auf meiner Liege nicht zurückgeben.\nAber ich kann dir eine Stunde schenken, in der dein Körper wieder in Bewegung kommt, ohne dass du dich bewegen musst.\nIch beginne am Rücken, mit dem breiten Holz, in langen Bahnen links und rechts der Wirbelsäule.\nDu spürst, wie es zieht und dann warm wird.\nUnd ich spüre, wie dein Gewebe unter dem Holz von Bahn zu Bahn ein bisschen mehr nachgibt.\nSpäter an den Beinen kommt die Lymphe ins Fließen,\nund irgendwann ist dein Atem so ruhig, dass ich weiß: Jetzt hat dein Nervensystem aufgehört, gegen den grauen Tag anzukämpfen.\n\nViele Frauen sitzen danach noch eine Weile auf der Liege und blinzeln.\nNicht aufgekratzt, sondern klar. Wie nach einem langen, guten Schlaf.\n\nVielleicht musst du in diesen Wochen nicht mehr schaffen als sonst.\nVielleicht darfst du einfach gut mit dir sein, bis das Licht zurückkommt."
+},
+{
+"date": "2027-01-14",
+"t": "std",
+"kw": "LYMPHAKTIVIERUNG MAINZ · MADEROTHERAPIE MAINZ · OSÉA FIRST TOUCH · NERVENSYSTEM · ANKOMMEN",
+"kind": "Karussell",
+"fmt": "car",
+"fixed": false,
+"car": "r2-lymph",
+"title": "Maderotherapie oder Lymphaktivierung?",
+"hook": "",
+"on": "",
+"cap": "Diese Frage höre ich so oft:\n„Ich weiß gar nicht, was ich bei dir buchen soll.“\nUnd ich verstehe das so gut. Von außen sieht beides gleich aus. Holz, Liege, Ruhe.\n\nAber wenn du einmal bei mir lagst, spürst du den Unterschied sofort.\n\nBei der Maderotherapie arbeite ich mit meinen Tools aus Holz in einem kräftigen Rhythmus.\nMal tief, mal flächig, mal in kleinen Kreisen, immer da, wo dein Gewebe festhält.\nDu spürst das deutlich, an manchen Stellen mehr, an anderen weniger,\nund genau dort nehme ich mir Zeit, bis es nachgibt.\n\nBei der Lymphaktivierung werde ich ganz langsam.\nDie Bewegungen sind leicht und gleichmäßig, fast wie Wellen,\ndamit die Lymphe wieder fließen darf und die Schwere aus deinen Beinen geht.\nViele Frauen sinken dabei so tief ein, dass sie kurz wegnicken.\n\nWas beide verbindet, passiert in deinem Nervensystem.\nEs fährt herunter, dein Atem wird lang, und du kommst bei dir an.\n\nWenn du nicht weißt, wo du anfangen sollst, schreib mir einfach.\nOder lern mich mit Oséa First Touch erst einmal in Ruhe kennen. 🤍"
+},
+{
+"date": "2027-01-15",
+"t": "std",
+"kw": "MADEROTHERAPIE MAINZ · HOLZ TOOLS · NACHKLANG · NERVENSYSTEM · ANKOMMEN",
+"kind": "Reel",
+"fmt": "clip",
+"fixed": false,
+"car": "",
+"title": "Was ich mache, wenn du gegangen bist",
+"hook": "Du bist längst wieder zuhause. Und ich halte noch das Holz in der Hand, das eben bei dir war.",
+"on": "Jedes Tool bekommt nach dir seinen Moment.",
+"cap": "Wenn eine Frau gegangen ist, wird es im Studio ganz still.\nDie Decke liegt noch so da, wie du sie zurückgeschlagen hast.\nUnd auf dem Tuch neben der Liege liegen meine Tools aus Holz, noch warm von deiner Haut.\n\nIch nehme jedes einzelne in die Hand, reinige es und lege es zurück an seinen Platz.\nUnd während ich das mache, bin ich in Gedanken noch einmal bei dir.\nBei dem Moment, als du dich hingelegt hast und deine Hände noch zu Fäusten geballt waren.\nBei der Stelle an deinem Oberschenkel, an der dein Gewebe so lange festgehalten hat,\nbis es unter dem Holz endlich nachgegeben hat.\nUnd bei dem einen Atemzug, mit dem dein Nervensystem heruntergefahren ist,\nso tief, dass sich dein ganzer Brustkorb gehoben hat.\n\nDu weißt davon nichts mehr.\nDu sitzt vielleicht schon im Auto oder auf deinem Sofa,\ndie Beine leichter, der Bauch ruhig, und spürst einfach nach.\n\nFür mich gehört dieser stille Moment danach genauso zur Behandlung wie die Stunde selbst.\nDenn die nächste Frau soll Tools vorfinden, die für sie bereit sind,\nund mich, ganz bei ihr.\n\nVielleicht ist das das Schönste an meiner Arbeit.\nDass ein Stück von dir noch eine Weile bei mir bleibt, wenn du schon längst wieder bei dir bist."
+},
+{
+"date": "2027-01-16",
+"t": "std",
+"kw": "MADEROTHERAPIE MAINZ · LOSLASSEN · NERVENSYSTEM · ALLTAG · GEWEBE",
+"kind": "Reel",
+"fmt": "clip",
+"fixed": false,
+"car": "",
+"title": "Hände, die den ganzen Tag halten",
+"hook": "Wie oft hattest du heute etwas in der Hand, ohne es zu merken?",
+"on": "Deine Hände dürfen endlich\noffen liegen.",
+"cap": "Die Tasse am Morgen.\nDas Handy, die Autoschlüssel, die Tasche, die kleine Hand an der Ampel.\nDer Kochlöffel, der Wäschekorb, das Lenkrad.\nDen ganzen Tag hältst du etwas fest.\nUnd abends sitzt du auf dem Sofa, die Fernbedienung in der Hand, und merkst gar nicht, dass du sie umklammerst.\n\nAuf meiner Liege sehe ich oft zuerst die Hände.\nDu liegst schon, die Augen sind zu, aber deine Finger sind noch leicht gekrümmt.\nAls müsstest du gleich wieder etwas tragen.\n\nIch sage dazu nichts.\nIch beginne an deinem Rücken, mit dem breiten Holz, in langen, ruhigen Bahnen.\nIch spüre, wie dein Gewebe zwischen den Schulterblättern festhält, und bleibe dort, bis es warm wird und nachgibt.\nDann gehe ich zu den Beinen, und die Lymphe kommt langsam ins Fließen.\nUnd irgendwann, ganz nebenbei, sehe ich, wie sich deine Hände öffnen.\nDie Finger strecken sich, die Handflächen liegen flach auf der Liege.\nDein Nervensystem hat verstanden, dass gerade niemand etwas von dir braucht.\n\nDanach liegen deine Hände einfach da.\nOffen. Ruhig. Und du mit ihnen.\n\nVielleicht ist Loslassen manchmal gar nicht groß.\nVielleicht ist es so klein wie eine Hand, die sich öffnet, ohne dass du es merkst."
+},
+{
+"date": "2027-01-17",
+"t": "std",
+"kw": "RITUALE FÜR DICH · SELBSTFÜRSORGE · ANKOMMEN · NERVENSYSTEM · MADEROTHERAPIE MAINZ",
+"kind": "Reel",
+"fmt": "th",
+"fixed": false,
+"car": "",
+"title": "Rituale statt Routinen",
+"hook": "Eine Routine erledigst du. Ein Ritual erlebst du.",
+"on": "Nicht schneller werden.\nSondern da sein.",
+"cap": "Zähneputzen, Kaffee, Mails, los.\nWäsche, Essen, Abwasch, Kinder ins Bett.\nDu hast so viele Routinen, und sie halten deinen Tag zusammen.\nAber wenn du abends im Bett liegst, weißt du kaum noch, wie er sich angefühlt hat.\n\nEin Ritual ist etwas anderes.\nEs fragt nicht, ob du etwas geschafft hast, sondern ob du dabei warst.\nDie Tasse, die du am Morgen mit beiden Händen hältst, bis sie nicht mehr dampft.\nDie Kerze, die du am Abend anzündest, nur weil das Licht so schön ist.\nDer eine tiefe Atemzug am offenen Fenster, bevor du die Tür hinter dir zumachst.\n\nAuch meine Behandlung ist für mich ein Ritual.\nJede Behandlung beginnt bei mir auf dieselbe Weise.\nWenn du liegst, lege ich zuerst meine Hände auf deine Füße und warte einen Moment.\nUnd dann arbeite ich mit meinen Tools aus Holz in einem Rhythmus, der sich immer wiederholt, Bahn um Bahn.\nIch spüre, wie dein Gewebe darauf antwortet, wie die Lymphe fließt\nund wie dein Nervensystem nach ein paar Minuten merkt: Hier passiert nichts Unerwartetes. Hier darf ich ruhen.\n\nDanach bist du nicht einfach fertig.\nDu bist angekommen. Bei dir, in deinem Körper, an diesem Tag.\n\nVielleicht brauchst du in diesem Jahr keine neue Routine.\nSondern ein einziges kleines Ritual, das nur dir gehört."
+},
+{
+"date": "2027-01-18",
+"t": "std",
+"kw": "MADEROTHERAPIE MAINZ · VERTRAUEN · SICHERHEIT · NERVENSYSTEM · ANKOMMEN",
+"kind": "Reel",
+"fmt": "th",
+"fixed": false,
+"car": "",
+"title": "Was bei mir nie passiert",
+"hook": "Drei Dinge, die bei mir auf der Liege nie passieren werden.",
+"on": "Du bekommst nur das,\nwas dein Körper heute braucht.",
+"cap": "Viele Frauen erzählen mir beim ersten Termin, dass sie lange gezögert haben.\nWeil sie schon einmal irgendwo lagen und sich nicht wohlgefühlt haben.\nWeil sie gehetzt wurden. Oder weil ihnen etwas versprochen wurde, das sich nie erfüllt hat.\n\nDarum möchte ich dir heute erzählen, was bei mir nie passiert.\n\nIch werde dich nie hetzen.\nDu kommst an, ziehst in Ruhe deine Jacke aus, trinkst einen Schluck Wasser, und wir reden erst einmal.\nIch beginne erst, wenn du liegst und dein Atem ein bisschen ruhiger geworden ist.\n\nIch werde dich nie zu einem nächsten Termin überreden.\nWenn du aufstehst, darfst du erst einmal nachspüren, ganz in Ruhe und ohne Frage nach dem nächsten Mal.\nOb und wann du wiederkommst, entscheidest du.\nDein Nervensystem kann nur loslassen, wenn danach nichts von dir erwartet wird.\n\nUnd ich werde dir nie versprechen, dass dein Körper danach anders aussieht.\nIch arbeite mit meinen Tools aus Holz an deinem Gewebe, damit es wieder in seinen Rhythmus findet und die Lymphe fließen kann.\nWas du danach spürst, ist echt: Leichtigkeit in den Beinen, Ruhe im Bauch, ein Kopf, der endlich still ist.\n\nDas alles sind für mich keine Regeln.\nEs ist der Grund, warum du dich bei mir sicher fühlen darfst.\nUnd warum dein Atem bei mir oft schon nach wenigen Minuten tiefer wird, als du es von dir kennst."
+},
+{
+"date": "2027-01-19",
+"t": "std",
+"kw": "MADEROTHERAPIE MAINZ · RÜCKEN ENTSPANNEN · HOLZ TOOLS · NERVENSYSTEM · LOSLASSEN",
+"kind": "Reel",
+"fmt": "ego",
+"fixed": false,
+"car": "",
+"title": "Eine Minute, kein Schnitt",
+"hook": "Eine Minute. Kein Schnitt. Nur Holz und Rücken.",
+"on": "Schau einfach zu\nund atme mit.",
+"cap": "Heute zeige ich dir eine Minute aus einer Behandlung.\nOhne Schnitt, ohne Erklärung, so wie sie wirklich ist.\n\nWas du siehst, ist ein Rücken, der lange getragen hat.\nTaschen, Kinder, Wäschekörbe, Stunden am Schreibtisch.\nAm Anfang liegt er noch ein bisschen fest auf der Liege, als würde er gleich wieder aufstehen wollen.\n\nDann setze ich das breite Holz neben der Wirbelsäule an und gleite langsam nach oben.\nImmer in die gleiche Richtung, immer im gleichen Tempo.\nAn einer Stelle unterhalb der Schulterblätter spüre ich, wie das Gewebe sich wehrt, fest und ein bisschen zäh.\nDort werde ich nicht schneller, sondern bleibe, bis es unter dem Holz nachgibt.\nDie Behandlung ist spürbar, und genau deshalb merkt dein Körper, wie viel sich bewegt.\n\nWenn du genau hinschaust, siehst du den Moment.\nDer Atem wird länger, der Kopf dreht sich ein kleines Stück zur Seite, und der ganze Rücken liegt plötzlich schwerer auf der Liege.\nDas ist dein Nervensystem, das umschaltet.\nAb da ist es ganz still im Studio.\n\nVielleicht hast du beim Zuschauen selbst einmal tief ausgeatmet.\nDann weißt du schon, wie sich das anfühlen kann.\n\nUnd jetzt stell dir vor, es wäre dein Rücken."
+},
+{
+"date": "2027-01-20",
+"t": "std",
+"kw": "MADEROTHERAPIE MAINZ · AUSZEIT FÜR FRAUEN · SICHERHEIT · NERVENSYSTEM · ANKOMMEN",
+"kind": "Reel",
+"fmt": "th",
+"fixed": false,
+"car": "",
+"title": "Warum ich nur mit Frauen arbeite",
+"hook": "Warum ich nur mit Frauen arbeite. Und was das mit dir zu tun hat.",
+"on": "Hier musst du nichts erklären.\nIch weiß es.",
+"cap": "Diese Frage bekomme ich öfter.\nUnd meine Antwort kommt ganz aus meinem eigenen Erleben.\n\nIch weiß, wie es ist, als Frau so viel zu tragen.\nDen Bauch, der sich jeden Monat anders anfühlt.\nDie Beine, die nach einem langen Tag schwer sind und spannen.\nUnd dieses Gefühl, dass du allen gerecht wirst, nur dir selbst nicht.\n\nWenn du zu mir kommst, musst du mir das alles nicht erklären.\nDu legst dich hin, ich lege die Decke über dich, und für eine Stunde musst du niemandem etwas beweisen.\nIch beginne mit meinen Tools aus Holz an deinen Beinen, langsam und gleichmäßig,\nund spüre, wo dein Gewebe festhält und wo die Lymphe gestaut ist.\nAm Bauch werde ich besonders behutsam, weil dort so viel liegt, was Frauen still mit sich tragen.\n\nUnd dann passiert oft etwas, das ich nur in einem geschützten Rahmen erlebe.\nDein Nervensystem fährt so weit herunter, dass sich nicht nur der Körper löst.\nManchmal kommen Tränen, ganz ohne Grund, den man benennen könnte.\nUnd danach eine Erleichterung, die man kaum beschreiben kann.\n\nGenau das braucht einen Ort, an dem du dich ganz sicher fühlst.\nUnter Frauen, ohne Blicke, ohne Erklärungen.\n\nDiesen Ort wollte ich schaffen.\nUnd jedes Mal, wenn eine Frau danach mit leuchtenden Augen aufsteht, weiß ich wieder, warum."
+},
+{
+"date": "2027-01-21",
+"t": "std",
+"kw": "MADEROTHERAPIE MAINZ · ERSTE BEHANDLUNG · VERTRAUEN · ANKOMMEN · NERVENSYSTEM",
+"kind": "Karussell",
+"fmt": "car",
+"fixed": false,
+"car": "r2-faq",
+"title": "Was ziehe ich an? Und 5 andere Fragen",
+"hook": "",
+"on": "",
+"cap": "Vor dem ersten Termin kreisen bei vielen Frauen die gleichen Fragen im Kopf.\nOft schon Tage vorher, abends im Bett, wenn es ruhig wird.\nWas ziehe ich an? Muss ich reden? Und was, wenn es mir zu viel wird?\n\nIch verstehe das so gut.\nDu gehst zu einer Frau, die du noch nicht kennst,\nund legst dich mit deinem ganzen Körper in ihre Hände.\n\nDarum nehme ich mir am Anfang Zeit für dich.\nWir reden in Ruhe, du machst es dir so bequem, wie es sich für dich gut anfühlt, und bekommst eine Decke.\nErst wenn du liegst und dein Atem ruhiger wird, beginne ich mit meinen Tools aus Holz.\nIch spüre, wie dein Gewebe auf den Rhythmus antwortet, und passe mich an, so wie dein Nervensystem mitkommt.\nDie Behandlung ist spürbar, und du kannst jederzeit sagen, wenn du etwas anders brauchst.\n\nDie meisten Fragen lösen sich auf, sobald du einmal da warst.\nFür alle anderen habe ich dir hier meine ehrlichen Antworten aufgeschrieben.\n\nWelche Frage hast du dich bisher nicht getraut zu stellen? 🤍"
+},
+{
+"date": "2027-01-22",
+"t": "std",
+"kw": "MADEROTHERAPIE MAINZ · ERFAHRUNGEN · TIEFER SCHLAF · DANKBARKEIT · NERVENSYSTEM",
+"kind": "Reel",
+"fmt": "clip",
+"fixed": false,
+"car": "",
+"title": "Was Frauen mir danach schreiben",
+"hook": "Was Frauen mir schreiben, wenn sie abends wieder zuhause sind.",
+"on": "Diese Nachrichten\nlese ich immer wieder.",
+"cap": "Manchmal vibriert abends mein Handy, wenn ich gerade die Tools sauber gemacht habe.\nUnd dann ist da eine Nachricht von einer Frau, die vor ein paar Stunden noch auf meiner Liege lag.\n\n„Ich hab mich direkt sehr wohl bei dir gefühlt.“\n\n„Es war sehr wohltuend gestern und soweit ist alles gut bei mir, noch keine starke Müdigkeit, eher Lockerung.“\n\n„… habe sehr gut geschlafen.“\n\n„… ich schlafe super und die Beine sind federleicht.“\n\n„I didn't even know I needed that release.“\n\nIch lese diese Sätze oft mehr als einmal.\nWeil ich weiß, wie diese Frauen gekommen sind.\nMit schweren Beinen, mit festem Bauch, mit einem Kopf, der nicht aufhören wollte.\nUnd weil ich mich an den Moment erinnere, in dem ihr Gewebe unter meinen Tools aus Holz nachgegeben hat,\nin dem die Lymphe wieder fließen durfte und das Nervensystem endlich heruntergefahren ist.\n\nDiesen Moment sieht man nicht von außen.\nAber man liest ihn in solchen Nachrichten.\nIn einem „Lockerung“, in einem „federleicht“, in einem Satz, der einfach sagt: Ich habe mich wohlgefühlt.\n\nDanke für euer Vertrauen.\nJede dieser Nachrichten trage ich ein Stück mit mir. 🤍"
+},
+{
+"date": "2027-01-23",
+"t": "std",
+"kw": "NERVENSYSTEM · LOSLASSEN · KÖRPERGEFÜHL · MADEROTHERAPIE MAINZ · SPÜREN",
+"kind": "Reel",
+"fmt": "clip",
+"fixed": false,
+"car": "",
+"title": "Du seufzt und merkst es erst danach",
+"hook": "Du hörst dich selbst seufzen. Und merkst es erst, als es schon vorbei ist.",
+"on": "Dein Körper sagt dir längst,\nwas er braucht.",
+"cap": "Du stehst an der Spüle, die Hände im warmen Wasser.\nOder du sitzt im Auto an der roten Ampel.\nUnd plötzlich hörst du es: ein tiefes, langes Seufzen.\nVon dir. Ganz von allein.\nUnd manchmal fragt dein Kind vom Rücksitz: Mama, was ist?\n\nDieses Seufzen ist kein Zufall.\nEs ist dein Nervensystem, das kurz die Notbremse zieht.\nEin kleiner Versuch deines Körpers, mitten im vollen Tag ein bisschen Spannung abzugeben.\n\nAuf meiner Liege höre ich dieses Seufzen fast immer.\nMeistens nach ein paar Minuten, wenn ich mit dem breiten Holz an deinem Rücken entlanggleite\nund spüre, wie das Gewebe zwischen deinen Schulterblättern zum ersten Mal nachgibt.\nErst ist es ein kurzes, fast verschämtes Seufzen.\nDann ein zweites, länger.\nUnd dann wird der Atem ruhig und gleichmäßig, und die Lymphe kommt in Bewegung, während du ganz still daliegst.\n\nDanach seufzt du nicht mehr.\nDu atmest einfach. Lang und frei, als hättest du das nie verlernt.\n\nVielleicht hörst du heute einmal hin, wenn es dir passiert.\nDein Körper sagt dir damit nicht, dass etwas falsch ist.\nEr sagt dir, dass er gern loslassen würde. Und dass er nur einen Ort dafür braucht."
+},
+{
+"date": "2027-01-24",
+"t": "std",
+"kw": "SELBSTFÜRSORGE · ERSCHÖPFUNG · SPÜREN · NERVENSYSTEM · MADEROTHERAPIE MAINZ",
+"kind": "Karussell",
+"fmt": "car",
+"fixed": false,
+"car": "r2-verrueckt",
+"title": "Das Verrückte ist",
+"hook": "",
+"on": "",
+"cap": "Das Verrückte ist, dass wir so vieles über uns wissen.\nUnd trotzdem jeden Morgen aufstehen und weitermachen, als wäre nichts.\n\nDu sehnst dich nach Ruhe und füllst trotzdem jede freie Minute mit noch einer Sache.\nDu merkst sofort, wenn es deiner Freundin nicht gut geht, und bei dir selbst dauert es Wochen.\nUnd du sagst „alles gut“ so schnell, dass du es irgendwann selbst glaubst.\n\nIch sehe auf meiner Liege, wie lange ein Körper das mitmacht.\nWenn ich mit meinen Tools aus Holz über das Gewebe gehe, spüre ich die Spannung, die sich über Monate gesammelt hat.\nUnd ich spüre, wie dankbar das Nervensystem ist, wenn es endlich herunterfahren darf.\nManchmal reicht dafür schon eine Stunde, in der niemand „alles gut“ sagen muss.\n\nVielleicht erkennst du dich in einem dieser Sätze wieder.\nDann schreib mir die Zahl in die Kommentare.\nDu bist damit nicht allein. 🤍"
+},
+{
+"date": "2027-01-25",
+"t": "std",
+"kw": "MADEROTHERAPIE MAINZ · RÜCKEN ENTSPANNEN · GEWEBE · NERVENSYSTEM · ANKOMMEN",
+"kind": "Reel",
+"fmt": "th",
+"fixed": false,
+"car": "",
+"title": "Morgens kommt dein Rücken nicht mit",
+"hook": "Du stehst morgens auf und brauchst ein paar Schritte, bis dein Rücken mitkommt.",
+"on": "Dein Rücken trägt dich jeden Tag.\nHeute darf er getragen werden.",
+"cap": "Der Wecker klingelt, du setzt dich auf die Bettkante und bleibst einen Moment sitzen.\nDie ersten Schritte ins Bad sind steif und ein bisschen gebückt.\nDu hältst dich am Waschbecken fest, während du dir die Zähne putzt,\nund erst nach dem Kaffee fühlt sich dein Rücken wieder halbwegs an wie deiner.\n\nDu hast dich so daran gewöhnt, dass du es gar nicht mehr erwähnst.\nAber dein Körper erzählt dir damit jeden Morgen, wie wenig er sich nachts erholt hat.\nWenn dein Nervensystem nie ganz zur Ruhe kommt, hält dein Rücken auch im Schlaf weiter fest.\n\nWenn du auf meiner Liege liegst, beginne ich an deinem unteren Rücken.\nMit dem breiten Holz, ganz flächig, damit dein Körper sich erst einmal an mich gewöhnen kann.\nDann werde ich genauer und gleite in kleinen Bahnen an den Muskeln neben der Wirbelsäule entlang.\nAn manchen Stellen spürst du das sehr deutlich, und an genau diesen Stellen bleibe ich.\nIch spüre, wie dein Gewebe unter dem Holz warm wird und nachgibt.\nUnd irgendwann sinkt dein ganzer Rücken in die Liege, als hätte er nur darauf gewartet, endlich abgeben zu dürfen.\n\nWenn du danach aufstehst, richtest du dich auf, ohne darüber nachzudenken.\nUnd am nächsten Morgen merkst du vielleicht, dass die ersten Schritte ein kleines bisschen leichter sind.\n\nVielleicht beginnt ein guter Morgen gar nicht mit dem Wecker.\nSondern mit einem Körper, der sich nachts endlich sicher fühlen darf."
+},
+{
+"date": "2027-01-26",
+"t": "std",
+"kw": "MADEROTHERAPIE MAINZ · BAUCH ENTSPANNEN · GEWEBE · NERVENSYSTEM · LOSLASSEN",
+"kind": "Reel",
+"fmt": "ego",
+"fixed": false,
+"car": "",
+"title": "So beginne ich an deinem Bauch",
+"hook": "So beginne ich an deinem Bauch. Ganz ohne Eile.",
+"on": "Dein Bauch bestimmt das Tempo.\nNicht ich.",
+"cap": "Der Bauch ist für so viele Frauen die Stelle, an die sie am liebsten gar nicht denken.\nDu ziehst ihn ein, wenn du in den Spiegel schaust.\nDu hältst ihn fest, wenn du dich sorgst.\nUnd abends, wenn du endlich liegst, ist er hart oder aufgebläht, und du weißt gar nicht genau, warum.\n\nDarum beginne ich dort nie schnell.\nErst lege ich meine flache Hand auf deinen Bauch, über die Decke, und warte.\nIch warte, bis er sich unter meiner Hand ein kleines bisschen hebt.\nDann nehme ich das runde Holz und ziehe langsame Kreise, im Uhrzeigersinn, immer wieder.\nDu spürst das, und an manchen Stellen hältst du vielleicht kurz die Luft an.\nGenau dort werde ich noch langsamer und bleibe, bis dein Gewebe von selbst nachgibt.\n\nUnd dann kommt dieser Moment, den ich so liebe.\nDein Bauch gluckert leise, die Lymphe kommt in Bewegung,\nund dein Atem rutscht von der Brust ganz nach unten, bis tief in den Bauch.\nDein Nervensystem hat verstanden, dass es hier nichts mehr festhalten muss.\nManchmal löst sich mit der Spannung auch etwas, das schon sehr lange da war, und eine Träne läuft zur Seite.\n\nDanach liegt deine Hand von allein auf deinem Bauch.\nEr ist ruhig, weit und warm, wie ein Ort, an dem du wieder atmen kannst.\n\nDein Bauch trägt so viel für dich.\nVielleicht darf er heute einmal getragen werden."
+},
+{
+"date": "2027-01-27",
+"t": "std",
+"kw": "SELBSTFÜRSORGE · ERSCHÖPFUNG · LOSLASSEN · NERVENSYSTEM · MADEROTHERAPIE MAINZ",
+"kind": "Reel",
+"fmt": "th",
+"fixed": false,
+"car": "",
+"title": "Würdest du so mit deiner Freundin reden?",
+"hook": "Würdest du so mit deiner besten Freundin reden?",
+"on": "Sprich mit dir\nwie mit ihr.",
+"cap": "„Stell dich nicht so an.“\n„Andere schaffen das doch auch.“\n„Jetzt reiß dich mal zusammen.“\nDas sagst du zu dir, wenn du morgens müde in den Spiegel schaust.\nUnd dann stell dir vor, deine beste Freundin säße dir gegenüber, mit genau diesen müden Augen.\nWürdest du ihr das sagen?\n\nWahrscheinlich würdest du sie in den Arm nehmen.\nIhr einen Tee machen, ihr die Decke geben und sagen: Ruh dich aus.\n\nDein Körper hört jedes Wort, das du zu dir sagst.\nDein Nervensystem bleibt angespannt, weil es nie die Erlaubnis bekommt, schwach sein zu dürfen.\nUnd irgendwann sitzt diese Strenge im Rücken, im festen Bauch, in Beinen, die nie zur Ruhe kommen.\n\nAuf meiner Liege spüre ich das manchmal ganz deutlich.\nWenn ich mit meinen Tools aus Holz über dein Gewebe gehe, ist da diese Festigkeit, als würde dein Körper sich immer noch zusammenreißen.\nIch werde dann nicht kräftiger, sondern langsamer.\nIch bleibe, warte und gleite immer wieder über dieselbe Stelle, bis sie nachgibt.\nUnd dann, oft ganz plötzlich, lässt dein Körper los.\nDie Lymphe fließt, der Atem wird tief, und manchmal kommen Tränen, die du gar nicht erwartet hast.\n\nDanach bist du ein kleines bisschen freundlicher mit dir.\nNicht, weil ich es dir gesagt habe, sondern weil dein Körper gespürt hat, wie sich Freundlichkeit anfühlt.\n\nVielleicht darfst du heute einmal so mit dir sprechen wie mit ihr.\nLeise. Liebevoll. Ohne Bedingung."
+},
+{
+"date": "2027-01-28",
+"t": "std",
+"kw": "ZYKLUS · KÖRPERGEFÜHL · SPÜREN · NERVENSYSTEM · MADEROTHERAPIE MAINZ",
+"kind": "Karussell",
+"fmt": "car",
+"fixed": false,
+"car": "r2-zyklus",
+"title": "Dein Zyklus und dein Körpergefühl",
+"hook": "",
+"on": "",
+"cap": "In der einen Woche bist du voller Pläne.\nIn der nächsten willst du nur unter die Decke.\nUnd oft denkst du, mit dir stimmt etwas nicht.\n\nDoch dein Körper lebt in einem Rhythmus, den du als Frau jeden Monat mitgehst.\nMal mit mehr Antrieb, mal mit mehr Ruhebedürfnis, mal ganz offen, mal dünnhäutig.\nDas ist kein Fehler. Das bist du.\n\nIch spüre diesen Rhythmus auch in deinem Gewebe, wenn du auf meiner Liege liegst.\nAn manchen Tagen lässt es unter meinen Tools aus Holz schon nach wenigen Bahnen los.\nAn anderen hält es fester, besonders am Bauch, und dann lasse ich deinem Nervensystem mehr Zeit.\nDie Behandlung passt sich dir an, nicht umgekehrt.\n\nVielleicht hilft dir dieses Karussell, deinen eigenen Rhythmus ein bisschen liebevoller anzuschauen.\nSpeicher es dir und schau, was du in den nächsten Wochen an dir bemerkst. 🤍"
+},
+{
+"date": "2027-01-29",
+"t": "std",
+"kw": "MADEROTHERAPIE MAINZ · NERVENSYSTEM · RHYTHMUS · ANKOMMEN · LOSLASSEN",
+"kind": "Reel",
+"fmt": "clip",
+"fixed": false,
+"car": "",
+"title": "Die Musik auf meiner Liege",
+"hook": "Das hörst du, während du auf meiner Liege liegst.",
+"on": "Die Musik gibt meinen Händen\nden Rhythmus.",
+"cap": "Wenn du die Tür zu meinem Studio aufmachst, läuft schon leise Musik.\nNicht laut, nicht zum Mitsingen.\nEher so, dass du sie erst nach ein paar Minuten bemerkst.\n\nIch wähle sie nicht, um dich zu unterhalten.\nIch wähle sie, damit dein Körper vom ersten Moment an spürt: Hier wird es langsamer.\n\nMeine Tools aus Holz bewegen sich in einem Rhythmus.\nGleichmäßig, wiederkehrend, wie Wellen, die immer wieder an denselben Strand kommen.\nUnd die Musik hilft mir, diesen Rhythmus zu halten, auch an Stellen, an denen dein Gewebe festhält und ich am liebsten länger bleiben möchte.\n\nDein Nervensystem liebt Wiederholung.\nWenn alles gleichmäßig wird, die Bewegung des Holzes, der Klang, dein Atem,\ndann muss es nicht mehr aufpassen, was als Nächstes kommt.\nDie Lymphe fließt, dein Bauch wird ruhig, und irgendwann hörst du die Musik gar nicht mehr.\nDu bist einfach da.\n\nUnd wenn die Behandlung vorbei ist und es plötzlich ganz still wird,\nhörst du vielleicht zum ersten Mal an diesem Tag dich selbst.\nDeinen Atem. Dein Herz. Und diese Ruhe, die du so lange vermisst hast."
+},
+{
+"date": "2027-01-30",
+"t": "std",
+"kw": "ZYKLUS · NERVENSYSTEM · STILLE · MADEROTHERAPIE MAINZ · LOSLASSEN",
+"kind": "Reel",
+"fmt": "th",
+"fixed": false,
+"car": "",
+"title": "Ein paar Tage ist dir alles zu laut",
+"hook": "Ein paar Tage im Monat ist dir einfach alles zu laut?",
+"on": "Du bist nicht schwierig.\nDu bist feiner eingestellt.",
+"cap": "Das Klappern der Teller in der Küche.\nDie Frage, die zum dritten Mal gestellt wird.\nDas Radio im Auto, das Licht im Supermarkt, die Nachricht in der Familiengruppe.\nAn manchen Tagen ist dir einfach alles zu viel.\nUnd du ziehst dich zurück, reagierst gereizt und denkst hinterher: Was ist nur mit mir los?\n\nGar nichts ist mit dir los.\nAn bestimmten Tagen deines Zyklus nimmt dein Nervensystem mehr wahr.\nEs ist empfindlicher, offener, und es braucht mehr Ruhe als sonst.\nDas ist keine Schwäche. Es ist ein Zeichen, auf dich zu hören.\n\nAn solchen Tagen ist es auf meiner Liege besonders still.\nIch arbeite mit meinen Tools aus Holz nur ganz langsam über deine Beine und deinen Bauch,\nin großen, ruhigen Bahnen, ohne Wechsel und ohne Eile.\nIch spüre, wo dein Gewebe festhält, und lasse der Lymphe Zeit, wieder zu fließen.\nUnd irgendwann wird der Lärm in dir leiser, und dein Atem findet seinen eigenen langsamen Takt.\n\nDanach fühlst du dich nicht abgeschirmt, sondern klarer.\nWieder bei dir, mit genau dieser feinen Wahrnehmung, die dich ausmacht.\n\nVielleicht brauchst du an diesen Tagen nicht mehr Kraft.\nSondern einen Ort, an dem es endlich still sein darf."
+},
+{
+"date": "2027-01-31",
+"t": "std",
+"kw": "NERVENSYSTEM · ATMUNG · LOSLASSEN · MADEROTHERAPIE MAINZ · ANKOMMEN",
+"kind": "Reel",
+"fmt": "clip",
+"fixed": true,
+"car": "",
+"title": "Januar darf gehen",
+"hook": "Januar war lang. Lass ihn heute mit einem einzigen Atemzug gehen.",
+"on": "Einatmen.\nUnd ganz lange aus.",
+"cap": "Der letzte Tag im Januar.\nEin Monat, der sich angefühlt hat wie zwei.\nDunkle Morgen, nasse Schuhe, volle Tage und ein Körper, der irgendwie immer hinterhergekommen ist.\n\nBevor morgen der Februar beginnt, mach eine Sache mit mir.\nSetz dich hin, wo du gerade bist.\nLeg eine Hand auf deinen Bauch und die andere auf deine Brust.\nAtme durch die Nase ein, und dann ganz langsam durch den Mund aus.\nLänger, als du eingeatmet hast. Noch ein bisschen länger.\nUnd dann bleib einen Moment so sitzen und spür, wie dein Bauch unter deiner Hand ruhiger wird.\n\nGenau das passiert auch auf meiner Liege, ohne dass ich es dir sagen muss.\nWenn ich mit meinen Tools aus Holz in einem ruhigen Rhythmus über deinen Rücken gehe,\nwird dein Ausatmen irgendwann von ganz allein länger.\nIch spüre, wie dein Gewebe nachgibt, die Lymphe in Bewegung kommt und dein Nervensystem endlich den Januar loslässt.\n\nVielleicht ist das alles, was du heute brauchst.\nEin einziger langer Atemzug.\nUnd das Gefühl, dass dieser Monat jetzt gehen darf. 🤍"
+},
+{
+"date": "2027-02-01",
+"t": "std",
+"kw": "ABENDRITUAL · SELBSTFÜRSORGE · NERVENSYSTEM · LOSLASSEN · MADEROTHERAPIE MAINZ",
+"kind": "Reel",
+"fmt": "th",
+"fixed": false,
+"car": "",
+"title": "Drei Fragen am Abend",
+"hook": "Drei Fragen, die ich mir jeden Abend im Bett stelle.",
+"on": "Drei Fragen im Dunkeln,\nund der Tag darf gehen.",
+"cap": "Wenn abends endlich das Licht aus ist, liege ich oft noch eine Weile wach.\nFrüher habe ich in diesen Minuten alles durchgeplant, was am nächsten Tag ansteht.\nHeute stelle ich mir stattdessen drei Fragen.\n\nWie fühlt sich mein Körper gerade an?\nNicht, wie er sich anfühlen sollte, sondern wie er wirklich ist. Schwer, warm, verspannt, müde.\n\nWas darf ich heute loslassen?\nEin Gespräch, das mich beschäftigt. Einen Fehler. Einen Gedanken, der sich festgebissen hat.\n\nUnd was hat mir heute gutgetan?\nManchmal ist es nur der erste Schluck Kaffee oder ein Lachen an der Kasse. Das reicht.\n\nDiese drei Fragen sind wie ein Schalter für mein Nervensystem.\nSie sagen ihm: Der Tag ist vorbei. Du darfst jetzt herunterfahren.\n\nAuf meiner Liege sehe ich jeden Tag, wie sehr Frauen genau das fehlt.\nViele kommen mit einem Körper, der noch mitten im Tag steckt, der Kiefer fest, der Atem flach.\nWenn ich dann mit meinen Tools aus Holz über ihr Gewebe gleite und spüre, wie es Bahn für Bahn nachgibt,\nwird der Atem lang, und der Tag rutscht langsam von ihnen ab.\n\nVielleicht probierst du es heute Abend.\nDrei Fragen, eine Hand auf dem Bauch, und dann lass ihn los.\n\nWelche der drei Fragen fällt dir am schwersten?"
+},
+{
+"date": "2027-02-02",
+"t": "std",
+"kw": "MADEROTHERAPIE MAINZ · ANKOMMEN · ZEIT FÜR DICH · NERVENSYSTEM · GEWEBE",
+"kind": "Reel",
+"fmt": "clip",
+"fixed": false,
+"car": "",
+"title": "Studio-Vorbereitung",
+"hook": "Was ich mache, während du noch auf dem Weg zu mir bist.",
+"on": "Wenn du reinkommst,\nist alles schon für dich bereit.",
+"cap": "Kurz bevor du durch die Tür reinkommst, wird es in meinem Studio ganz still.\n\nIch lege meine Tools bereit, mache die Liege für dich fertig\nund denke einen Moment an dich.\nAn das, was du mir beim letzten Mal erzählt hast.\nOder, wenn du zum ersten Mal kommst,\nan das, was du mir vorher geschrieben hast.\n\nDu bist zu dieser Zeit meistens noch unterwegs.\nDu suchst einen Parkplatz, tippst schnell die letzte Nachricht,\nund dein Kopf ist noch mitten in deinem Tag.\n\nDas ist in Ordnung.\nDu musst nicht entspannt bei mir ankommen.\nDafür bin ich da.\n\nAuf meiner Liege beginne ich erst, wenn du wirklich da bist.\nMit meinen Tools aus Holz arbeite ich langsam, im Rhythmus deines Atems.\nIch spüre, wo dein Gewebe noch festhält, und warte, bis es nachgibt,\nbis die Lymphe wieder fließen darf und dein Nervensystem nach und nach herunterfährt.\n\nUnd am Ende sehe ich es oft in deinen Augen.\nDu bereitest jeden Tag alles für alle anderen vor.\nHier war einmal alles nur für dich bereit."
+},
+{
+"date": "2027-02-03",
+"t": "std",
+"kw": "ERSCHÖPFUNG · ABSCHALTEN · NERVENSYSTEM · MADEROTHERAPIE MAINZ · LOSLASSEN",
+"kind": "Reel",
+"fmt": "th",
+"fixed": false,
+"car": "",
+"title": "Müde und scrollst trotzdem",
+"hook": "Du bist so müde. Und scrollst trotzdem noch eine Stunde.",
+"on": "Diese Stunde\nwollte eigentlich dir gehören.",
+"cap": "Endlich ist es still im Haus.\nDie Spülmaschine läuft, alle anderen schlafen, und du liegst im Bett.\nDeine Augen brennen, du bist so müde, dass du kaum noch lesen kannst.\nUnd trotzdem wischst du weiter, Video um Video, bis es plötzlich nach Mitternacht ist.\n\nIch verstehe das so gut.\nEs ist der erste Moment am ganzen Tag, in dem niemand etwas von dir will.\nUnd du willst ihn nicht hergeben, auch wenn dein Körper längst schlafen möchte.\n\nNur kommt dein Nervensystem dabei nicht zur Ruhe.\nDas helle Licht, die schnellen Bilder, die Nachrichten von anderen, das alles hält es wach.\nDein Kopf ist beschäftigt, aber du selbst bist gar nicht da.\n\nAuf meiner Liege bekommst du genau diese Stunde zurück. Nur ohne Bildschirm.\nDein Handy liegt in deiner Tasche, und du liegst unter einer warmen Decke.\nIch gleite mit dem breiten Holz langsam über deinen Rücken, dann über deine Beine,\nund spüre, wie dein Gewebe von Bahn zu Bahn mehr loslässt und die Lymphe wieder fließt.\nIrgendwann merkst du, dass du an nichts mehr denkst.\nNicht an morgen, nicht an das nächste Video. Nur an dieses Gefühl, wie der Körper schwerer wird.\n\nWenn du danach aufstehst, hast du nichts verpasst.\nAber du hast dich selbst für eine Stunde wiedergefunden.\n\nVielleicht brauchst du am Abend gar nicht mehr Zeit für dich.\nSondern Zeit, in der du dich wirklich erholen darfst."
+},
+{
+"date": "2027-02-04",
+"t": "std",
+"kw": "MADEROTHERAPIE MAINZ · HOLZ TOOLS · GEWEBE · NERVENSYSTEM · LOSLASSEN",
+"kind": "Reel",
+"fmt": "ego",
+"fixed": false,
+"car": "",
+"title": "Mein Lieblingsholz",
+"hook": "Dieses Holz nehme ich fast bei jeder Frau zuerst in die Hand.",
+"on": "Mit diesem Tool spüre ich\ndein Gewebe am genauesten.",
+"cap": "Von all meinen Tools liegt dieses eine fast immer ganz vorn auf dem Tuch.\nWenn du schon einmal bei mir warst, kennst du es wahrscheinlich, auch wenn du es nie gesehen hast.\nEs ist das Holz, mit dem ich anfange.\n\nEs liegt so gut in meiner Hand, dass ich darüber fast alles spüre.\nWo dein Gewebe glatt und offen ist.\nWo es klebt, als hätten sich die Schichten aneinander festgehalten.\nUnd wo sich die Lymphe staut, weil dort schon lange nichts mehr in Bewegung war.\n\nIch nehme es am Anfang, wenn du noch nicht ganz angekommen bist.\nDein Atem ist noch kurz, deine Gedanken sind noch draußen, und dein Nervensystem ist wach.\nDann gleite ich ganz gleichmäßig über deine Beine oder deinen Rücken,\nund es ist, als würde das Holz deinem Körper erzählen, dass hier jemand mit viel Zeit ist.\nDu spürst das, an manchen Stellen deutlich, und mit jeder Bahn ein bisschen weniger.\n\nUnd irgendwann kommt der Moment, auf den ich jedes Mal warte.\nDein Atem wird tiefer, deine Füße fallen leicht zur Seite, und du bist einfach da.\n\nManche Dinge muss man nicht neu erfinden.\nSie müssen nur gut in der Hand liegen und mit Liebe benutzt werden."
+},
+{
+"date": "2027-02-05",
+"t": "std",
+"kw": "NERVENSYSTEM · ATMUNG · LOSLASSEN · MADEROTHERAPIE MAINZ · GEWEBE",
+"kind": "Reel",
+"fmt": "th",
+"fixed": false,
+"car": "",
+"title": "Warum ich dich so oft ausatmen lasse",
+"hook": "Warum ich dich auf meiner Liege immer wieder ausatmen lasse.",
+"on": "Mit jedem Ausatmen\nlässt du ein Stück mehr los.",
+"cap": "Manchmal sage ich während der Behandlung nur zwei Worte, ganz leise: Atme aus.\nUnd dann passiert fast immer dasselbe.\nDie Frau auf meiner Liege atmet aus, und erst dabei merkt sie, wie lange sie die Luft angehalten hat.\n\nWir halten so oft den Atem an, ohne es zu merken.\nBeim Lesen einer Nachricht. Beim Warten. Wenn jemand laut wird.\nUnd dein Nervensystem nimmt das als Zeichen: Pass auf, es könnte etwas passieren.\n\nDas lange Ausatmen sagt ihm das Gegenteil.\nEs sagt: Du bist sicher. Du darfst herunterfahren.\nUnd dein Körper hört darauf, oft viel schneller, als du denkst.\n\nIch spüre das direkt unter meinem Holz.\nWährend ich in ruhigen Kreisen über deinen Bauch gleite oder in langen Bahnen über deinen Rücken,\ngibt dein Gewebe mit jedem langen Ausatmen ein kleines bisschen mehr nach.\nDie Lymphe kommt in Bewegung, und manchmal löst sich mit dem Atem auch etwas, das du lange gehalten hast.\nEin Seufzen. Ein kleines Lachen. Manchmal eine Träne.\n\nAm Ende muss ich nichts mehr sagen.\nDein Atem geht von ganz allein tief, und du liegst so ruhig da, dass ich die Decke ganz leise zurechtziehe.\n\nVielleicht ist Loslassen gar nicht so schwer, wie du denkst.\nVielleicht beginnt es mit einem einzigen Ausatmen. Gleich jetzt."
+},
+{
+"date": "2027-02-06",
+"t": "std",
+"kw": "ERSCHÖPFUNG · MADEROTHERAPIE MAINZ · NERVENSYSTEM · LYMPHE · LOSLASSEN",
+"kind": "Reel",
+"fmt": "th",
+"fixed": true,
+"car": "",
+"title": "Wochenende verschlafen",
+"hook": "Du freust dich die ganze Woche aufs Wochenende. Und dann verschläfst du es.",
+"on": "Du bist nicht faul.\nDu bist erschöpft.",
+"cap": "Die ganze Woche hast du dich auf heute gefreut.\nAusschlafen, mit einer Freundin frühstücken, vielleicht endlich mal wieder spazieren gehen.\nUnd jetzt ist es halb zwölf, du liegst immer noch im Bett, und dein Körper fühlt sich an wie aus Blei.\nUnd schon meldet sich dieser Gedanke: Du verschwendest deinen freien Tag.\n\nDu verschwendest gar nichts.\nDein Körper holt sich nur, was er die ganze Woche nicht bekommen hat.\nSolange du funktionieren musstest, hat dein Nervensystem durchgehalten, Tag für Tag.\nUnd am Wochenende bricht diese Spannung weg, und übrig bleibt eine tiefe, schwere Müdigkeit.\n\nAuf meiner Liege spüre ich diese Müdigkeit oft im Gewebe.\nEs fühlt sich schwer an und gleichzeitig fest, als hätte es keine Kraft mehr, um loszulassen.\nIch arbeite dann besonders langsam, mit dem gewölbten Holz in langen Bahnen über deine Beine,\nund spüre, wie die Lymphe nach und nach wieder in Bewegung kommt.\nDein Nervensystem darf richtig herunterfahren.\nNicht erschöpft zusammensacken, sondern wirklich zur Ruhe kommen.\n\nDanach bist du vielleicht müde, und das ist in Ordnung.\nAber es ist eine andere Müdigkeit. Eine, nach der du am nächsten Morgen aufwachst und dich wieder spürst.\n\nVielleicht brauchst du gar nicht mehr Wochenende.\nSondern eine Woche, in der dein Körper schon zwischendurch loslassen darf."
+},
+{
+"date": "2027-02-07",
+"t": "std",
+"kw": "FUSSBAD RITUAL · SONNTAGSRITUAL · SCHWERE BEINE · LYMPHE · MADEROTHERAPIE MAINZ",
+"kind": "Reel",
+"fmt": "clip",
+"fixed": true,
+"car": "",
+"title": "Ein Fußbad-Ritual für zuhause",
+"hook": "Eine Schüssel, warmes Wasser, zehn Minuten. Mehr braucht dein Sonntag heute nicht.",
+"on": "Zehn Minuten\nnur für deine Füße.",
+"cap": "Heute ist Sonntag, und ich möchte dir ein kleines Ritual mitgeben.\nNimm dir die größte Schüssel, die du findest.\nFüll sie mit warmem Wasser, gib eine Handvoll Salz hinein, und stell sie vor dein Sofa.\nDann setz dich hin, stell deine Füße hinein und tu zehn Minuten lang einfach gar nichts.\nKein Handy. Kein Fernseher. Nur das warme Wasser und dein Atem.\n\nDeine Füße tragen dich durch die ganze Woche.\nSie stehen, laufen, rennen hinterher, und abends sind deine Beine schwer und dick um die Knöchel.\nWärme hilft deinem Körper, loszulassen, und dein Nervensystem versteht sofort: Jetzt ist Pause.\n\nAuf meiner Liege beginne ich oft genau dort, bei deinen Füßen.\nErst mit den Händen, dann mit einem kleinen Holz über die Fußsohle,\nund dann arbeite ich mich langsam an deinen Beinen nach oben.\nIch spüre, wie dein Gewebe nachgibt und die Lymphe wieder fließen darf,\nund am Ende fühlen sich deine Beine so leicht an, dass du sie beim Aufstehen kaum spürst.\n\nDein Fußbad ersetzt keine Behandlung.\nAber es ist ein Moment, in dem du dir selbst zeigst: Ich bin mir wichtig.\nUnd manchmal fängt genau damit alles an.\n\nProbierst du es heute aus? 🤍"
+},
+{
+"date": "2027-02-08",
+"t": "std",
+"kw": "MAINZ · ROSENMONTAG · STILLE · NERVENSYSTEM · MADEROTHERAPIE MAINZ",
+"kind": "Reel",
+"fmt": "th",
+"fixed": true,
+"car": "",
+"title": "Helau, und an alle, denen es heute zu laut ist",
+"hook": "Helau aus Mainz. Und an alle, denen heute einfach alles zu laut ist.",
+"on": "Du darfst heute\nauch die Stille feiern.",
+"cap": "Heute ist Rosenmontag in Mainz.\nDraußen ziehen die Wagen durch die Straßen, überall Musik, Kamelle, Konfetti in den Haaren.\nUnd ich liebe diese Stadt an diesem Tag.\n\nAber vielleicht sitzt du gerade irgendwo und merkst: Mir ist das alles heute zu viel.\nDie Menschen, der Lärm, das Gefühl, gute Laune haben zu müssen.\nUnd dann fühlst du dich ein bisschen falsch, weil alle anderen feiern.\n\nDu bist nicht falsch.\nNicht jede Frau fühlt sich im Trubel wohl.\nManchmal braucht dein Nervensystem genau das Gegenteil: Ruhe, Stille, eine Decke und einen Tee.\n\nAuf meiner Liege ist es immer leise.\nWenn ich mit meinen Tools aus Holz in langen, gleichmäßigen Bahnen über deinen Rücken gehe,\nspüre ich, wie dein Gewebe nachgibt und die Lymphe wieder fließt.\nUnd mit jeder Bahn wird auch der Lärm in dir leiser, bis du irgendwann nur noch deinen eigenen Atem hörst.\n\nEgal, ob du heute am Straßenrand stehst oder dich zuhause einkuschelst:\nDu darfst genau das tun, was sich für dich richtig anfühlt.\n\nHelau an alle Lauten.\nUnd ganz viel Ruhe an alle Leisen. 🤍"
+},
+{
+"date": "2027-02-09",
+"t": "std",
+"kw": "GUTSCHEIN MAINZ · VALENTINSTAG · MADEROTHERAPIE MAINZ · AUSZEIT VERSCHENKEN · ANKOMMEN",
+"kind": "Reel",
+"fmt": "clip",
+"fixed": true,
+"car": "",
+"title": "Valentinstag ist nicht nur für Paare",
+"hook": "Valentinstag ist nicht nur für Paare.",
+"on": "Schenk einer Frau eine Stunde,\nin der sie einfach sein darf.",
+"cap": "Denk einmal an die Frau in deinem Leben, die immer für alle da ist.\nDeine Mama, die jeden Sonntag kocht und nie sitzen bleibt.\nDeine Schwester, die zwischen Job und Kindern kaum Luft holt.\nDeine beste Freundin, die dir immer zuhört und selbst nie etwas erzählt.\n\nSie würde sich selbst nie einen Termin bei mir buchen.\nWeil immer etwas anderes wichtiger ist.\n\nZum Valentinstag kannst du ihr eine Stunde schenken, die man nicht auspacken kann.\nEine Stunde auf meiner Liege.\n\nIch weiß schon, wie sie kommen wird.\nEin bisschen unsicher, mit vollem Kopf, mit Beinen, die den ganzen Winter getragen haben.\nUnd dann lege ich ihr die Decke über, beginne mit meinen Tools aus Holz an ihren Füßen\nund spüre, wo ihr Gewebe festhält und wo die Lymphe gestaut ist.\nGanz langsam, bis ihr Nervensystem herunterfährt und ihr Atem tiefer wird.\n\nWenn sie danach aufsteht, wird sie sich leichter fühlen.\nUnd sie wird wissen, dass jemand an sie gedacht hat, ohne dass sie darum bitten musste.\n\nGutscheine bekommst du ganz einfach per Nachricht bei mir. 🤍"
+},
+{
+"date": "2027-02-10",
+"t": "std",
+"kw": "FASTENZEIT · SELBSTFÜRSORGE · NERVENSYSTEM · LOSLASSEN · MADEROTHERAPIE MAINZ",
+"kind": "Reel",
+"fmt": "th",
+"fixed": true,
+"car": "",
+"title": "Fasten, aber anders",
+"hook": "Was, wenn du in der Fastenzeit diesmal nicht beim Essen verzichtest?",
+"on": "Lass weg,\nwas dich jeden Tag Kraft kostet.",
+"cap": "Heute beginnt die Fastenzeit.\nViele verzichten jetzt sieben Wochen auf Süßes, auf Wein, auf Kaffee.\nUnd wenn dir das guttut, ist das wunderschön.\n\nAber was wäre, wenn du dieses Jahr auf etwas anderes verzichtest?\nAuf das Handy auf dem Nachttisch.\nAuf das schnelle Ja, wenn du eigentlich Nein meinst.\nAuf den Satz „Ich schaff das schon“, wenn du längst am Ende deiner Kraft bist.\n\nDein Körper spürt all diese kleinen Dinge.\nDein Nervensystem kommt kaum zur Ruhe, und dein Gewebe hält fest, was du jeden Tag mitträgst.\nIm Bauch, im Rücken, in Beinen, die abends nicht mehr wollen.\n\nAuf meiner Liege merke ich, wie viel sich lösen kann, wenn einmal nichts dazukommt.\nWenn meine Tools aus Holz langsam über deinen Bauch kreisen und dann in langen Bahnen über deine Beine gehen,\nwenn die Lymphe wieder fließt und dein Atem tiefer wird,\ndann merkst du, wie leicht es sich anfühlt, eine Stunde lang nichts tragen zu müssen.\n\nVielleicht ist das die schönste Art zu fasten.\nNicht weniger essen, sondern weniger tragen.\n\nWorauf verzichtest du in diesen Wochen?"
+},
+{
+"date": "2027-02-11",
+"t": "std",
+"kw": "SELBSTLIEBE · KÖRPERGEFÜHL · VALENTINSTAG · SPÜREN · MADEROTHERAPIE MAINZ",
+"kind": "Reel",
+"fmt": "th",
+"fixed": true,
+"car": "",
+"title": "Drei Sätze an deinen Körper",
+"hook": "Schreib deinem Körper zum Valentinstag drei Sätze.",
+"on": "Danke, dass du mich trägst.\nAuch wenn ich dich oft übersehe.",
+"cap": "Am Sonntag ist Valentinstag.\nUnd bevor überall Rosen und Herzen verschenkt werden, habe ich eine kleine Einladung für dich.\n\nNimm dir heute Abend einen Zettel und einen Stift.\nUnd schreib deinem Körper drei Sätze. Nur drei.\n\nVielleicht ein Danke an deine Beine, die dich jeden Tag tragen, auch wenn sie müde sind.\nVielleicht eine Entschuldigung an deinen Bauch, den du so oft einziehst und festhältst.\nVielleicht ein kleines Versprechen, dass du öfter hinhörst, wenn er dir etwas sagen will.\n\nIch weiß, das fühlt sich am Anfang komisch an.\nWir reden so viel über unseren Körper und so selten mit ihm.\n\nAuf meiner Liege spüre ich jeden Tag, wie viel ein Körper getragen hat, ohne dass es jemand gesehen hat.\nWenn meine Tools aus Holz über das Gewebe gehen und es langsam nachgibt,\nwenn die Lymphe wieder fließt und das Nervensystem endlich herunterfährt,\ndann kommt oft dieses tiefe, lange Ausatmen.\nAls hätte der Körper nur darauf gewartet, einmal gesehen zu werden.\n\nVielleicht ist das die schönste Liebeserklärung in diesem Jahr.\nDie an dich selbst. Mit drei ehrlichen Sätzen auf einem kleinen Zettel."
+},
+{
+"date": "2027-02-12",
+"t": "std",
+"kw": "MADEROTHERAPIE MAINZ · SICHERHEIT · VERTRAUEN · NERVENSYSTEM · LOSLASSEN",
+"kind": "Reel",
+"fmt": "th",
+"fixed": false,
+"car": "",
+"title": "Du bestimmst, wann es genug ist",
+"hook": "Bei mir bestimmst du, wann es genug ist. Immer.",
+"on": "Ein Wort reicht,\nund ich arbeite anders.",
+"cap": "Viele Frauen sagen mir nach der ersten Behandlung etwas, das mir jedes Mal nahegeht.\nDass sie sich irgendwo anders nie getraut hätten, etwas zu sagen.\nDass sie lieber ausgehalten hätten, als zu stören.\n\nIch möchte, dass du das bei mir nicht musst.\nMeine Behandlung ist deutlich spürbar, und das gehört dazu.\nGerade an Stellen, an denen dein Gewebe lange festgehalten hat, kann es intensiv sein.\nAber wenn dir etwas zu viel wird, reicht ein Wort.\nDann werde ich langsamer, wechsle zu einem flacheren Holz oder halte einen Moment inne, die Hand einfach ruhig auf dir.\n\nDenn dein Nervensystem kann nur loslassen, wenn es sich sicher fühlt.\nUnd sicher fühlt es sich erst, wenn du weißt, dass du jederzeit mitbestimmen darfst.\n\nIch spüre den Unterschied sofort in deinem Gewebe.\nSobald du einmal gesagt hast, was du brauchst, gibt dein Gewebe unter dem Holz viel leichter nach.\nDie Lymphe fließt freier, dein Atem wird tiefer, und du sinkst mit dem ganzen Körper ein Stück tiefer in die Liege.\n\nDanach fühlst du dich nicht nur leichter.\nDu fühlst dich gehört.\n\nVielleicht ist das etwas, das du im Alltag viel zu selten erlebst.\nBei mir darf es ganz selbstverständlich sein."
+},
+{
+"date": "2027-02-13",
+"t": "std",
+"kw": "MADEROTHERAPIE MAINZ · BAUCH ENTSPANNEN · GEWEBE · NERVENSYSTEM · LOSLASSEN",
+"kind": "Reel",
+"fmt": "clip",
+"fixed": false,
+"car": "",
+"title": "Du lachst, und dein Bauch ist fest",
+"hook": "Du lachst laut. Und merkst dabei, wie fest dein Bauch eigentlich ist.",
+"on": "Dein Bauch hält mehr fest,\nals du denkst.",
+"cap": "Ein Abend mit deinen Freundinnen, endlich mal wieder.\nIhr sitzt am Küchentisch, erzählt euch Geschichten von früher und lacht, bis euch die Tränen kommen.\nUnd plötzlich spürst du es, mitten im Lachen.\nDein Bauch ist ganz hart. Als hätte er den ganzen Tag, die ganze Woche, vielleicht das ganze Jahr festgehalten.\n\nSo vieles landet bei Frauen im Bauch.\nDie Sorge um die Kinder, der Ärger, den du runterschluckst, der Zyklus, der jeden Monat kommt.\nUnd irgendwann ist diese Spannung so normal, dass du sie nur noch in solchen Momenten bemerkst.\n\nAuf meiner Liege beginne ich am Bauch immer besonders langsam.\nIch gleite mit dem runden Holz erst ganz außen entlang, unter den Rippen und an den Seiten,\nund erst später in weiten Kreisen um deinen Bauchnabel.\nDu spürst das, an manchen Stellen mehr, und dort werde ich noch ruhiger.\nIch spüre, wie dein Gewebe nach und nach nachgibt und die Lymphe wieder in Bewegung kommt.\nUnd dann wird dein Atem ganz von selbst langsamer, weil dein Nervensystem nichts mehr halten muss.\n\nDanach liegt dein Bauch frei und ruhig unter der Decke.\nUnd manchmal lachst du dann auf meiner Liege noch einmal.\nDiesmal ganz leicht, weil du merkst, wie gut sich das anfühlt.\n\nVielleicht musst du nicht erst laut lachen, um zu spüren, was du festhältst.\nVielleicht darfst du es einfach abgeben."
+},
+{
+"date": "2027-02-14",
+"t": "gruss",
+"kw": "VALENTINSTAG · SELBSTLIEBE · ANKOMMEN · MADEROTHERAPIE MAINZ · OSÉA STUDIOS",
+"kind": "Reel",
+"fmt": "th",
+"fixed": true,
+"car": "",
+"title": "Sevda schreibt dir · zum Valentinstag",
+"hook": "Ein Brief zum Valentinstag. Nur für dich.",
+"on": "Heute darf ein bisschen Liebe\nbei dir bleiben.",
+"cap": "Liebe du,\n\nheute ist Valentinstag.\nUnd vielleicht verschenkst du heute wieder Liebe an alle um dich herum.\nEin Frühstück am Bett, eine Karte, eine Umarmung, ein Anruf bei deiner Mama.\n\nIch möchte dich heute an jemanden erinnern, der dabei oft leer ausgeht.\nAn dich.\n\nAn deinen Bauch, der so viele Sorgen für dich getragen hat.\nAn deine Beine, die dich durch jeden einzelnen Tag gebracht haben.\nAn deinen Rücken, der alles zusammenhält, auch wenn du längst nicht mehr kannst.\n\nAuf meiner Liege sehe ich jeden Tag, wie dankbar ein Körper ist, wenn er endlich gesehen wird.\nWenn meine Tools aus Holz langsam über sein Gewebe gleiten,\nwenn das Nervensystem herunterfährt und eine Frau zum ersten Mal seit Langem einfach nur bei sich ist.\nManchmal sehe ich dann ein kleines Lächeln, ganz von innen.\nUnd das ist für mich die schönste Liebe, die es gibt.\n\nIch wünsche dir, dass heute ein bisschen davon bei dir bleibt.\nNicht als Geschenk von jemand anderem.\nSondern als etwas, das du dir selbst schenkst.\n\nVon Herzen,\ndeine Sevda 🤍"
+},
+{
+"date": "2027-02-15",
+"t": "std",
+"kw": "NEIN SAGEN · GRENZEN · NERVENSYSTEM · LOSLASSEN · MADEROTHERAPIE MAINZ",
+"kind": "Reel",
+"fmt": "th",
+"fixed": false,
+"car": "",
+"title": "Ein Nein zu anderen",
+"hook": "Ein Nein zu anderen ist oft ein Ja zu deinem Körper.",
+"on": "Dein Nein\nschützt deinen Körper.",
+"cap": "Die Kollegin fragt, ob du ihre Schicht übernimmst.\nDie Schule sucht noch jemanden für den Kuchen.\nUnd deine Schwester ruft an, ob du am Wochenende kurz beim Umzug hilfst.\nUnd du hörst dich schon Ja sagen, bevor du überhaupt nachgedacht hast.\n\nSpäter, abends, liegst du im Bett, und dein Rücken zieht.\nDein Bauch ist fest, und du kannst nicht einschlafen, weil du im Kopf schon die nächste Woche planst.\n\nDein Körper hat jedes dieser Jas gespürt.\nFür dein Nervensystem bedeutet jedes Ja, das du eigentlich nicht willst, ein kleines bisschen mehr Anspannung.\nUnd diese Spannung setzt sich irgendwo fest. Im Rücken, im Bauch, in den Beinen.\n\nAuf meiner Liege merke ich, wie lange eine Frau nicht Nein gesagt hat.\nIhr Gewebe fühlt sich an, als müsste es immer noch etwas halten.\nIch arbeite dann mit dem breiten Holz in langen Bahnen über den Rücken,\nganz ruhig, immer wieder, bis ich spüre, wie dein Gewebe nachgibt.\nDie Lymphe kommt in Bewegung, und irgendwann kommt dieser tiefe Atemzug,\nmit dem dein Körper sagt: Endlich darf ich einmal nichts.\n\nDanach fühlst du dich leichter.\nUnd vielleicht auch ein kleines bisschen mutiger.\n\nEin Nein muss nicht laut sein und auch nicht böse.\nManchmal ist es das Freundlichste, was du heute für dich tun kannst."
+},
+{
+"date": "2027-02-16",
+"t": "std",
+"kw": "MADEROTHERAPIE MAINZ · ERSTE BEHANDLUNG · GEWEBE · NERVENSYSTEM · ANKOMMEN",
+"kind": "Reel",
+"fmt": "ego",
+"fixed": false,
+"car": "",
+"title": "Die ersten fünf Minuten auf meiner Liege",
+"hook": "Die ersten fünf Minuten auf meiner Liege. Ich zeige dir, was da passiert.",
+"on": "Noch bist du im Tag.\nGleich bist du bei dir.",
+"cap": "Du legst dich hin, und deine Gedanken sind noch draußen.\nBeim Parkplatz, bei der Mail, die du vergessen hast, beim Abendessen.\nDeine Hände liegen neben dir, aber sie sind noch angespannt.\n\nIn den ersten Minuten mache ich noch gar nicht viel.\nIch lege die Decke über dich und meine Hände auf deine Füße.\nDann gleite ich mit dem breiten, flachen Holz ganz langsam über deine Waden.\nNicht fest, nicht schnell, einfach nur gleichmäßig, damit dein Körper mich kennenlernen kann.\n\nUnd in diesen fünf Minuten passiert so viel.\nIch spüre über das Holz, wie dein Gewebe am Anfang noch abwartet, wie es sich hält und prüft.\nNach der dritten oder vierten Bahn wird es ein bisschen nachgiebiger.\nDeine Füße fallen leicht zur Seite.\nUnd dann kommt dieser erste lange Atemzug, mit dem dein Nervensystem beginnt herunterzufahren.\n\nAb da wird die Behandlung tiefer und deutlicher spürbar,\nund die Lymphe kommt Bahn für Bahn in Bewegung.\nAber diese ersten fünf Minuten sind für mich die wichtigsten.\nDenn in ihnen entscheidet dein Körper, ob er mir vertraut.\n\nDanach weißt du oft gar nicht mehr, wann genau du angekommen bist.\nDu weißt nur, dass du da bist.\n\nVielleicht beginnt Loslassen nie mit dem großen Moment.\nSondern mit ein paar ruhigen Minuten, in denen dich niemand drängt."
+},
+{
+"date": "2027-02-17",
+"t": "std",
+"kw": "NEIN SAGEN · GRENZEN · NERVENSYSTEM · SPÜREN · MADEROTHERAPIE MAINZ",
+"kind": "Reel",
+"fmt": "th",
+"fixed": false,
+"car": "",
+"title": "Warum ein Nein sich wie Herzklopfen anfühlt",
+"hook": "Warum sich ein Nein für dich anfühlt wie Herzklopfen.",
+"on": "Dein Nein ist neu.\nNicht falsch.",
+"cap": "Du hast dir vorgenommen, diesmal Nein zu sagen.\nDu hast dir die Worte sogar zurechtgelegt.\nUnd dann stehst du vor ihr, und dein Herz klopft bis zum Hals, deine Hände werden kalt,\ndein Bauch zieht sich zusammen, und am Ende hörst du dich doch wieder sagen: Ja, klar, mach ich.\n\nDas ist keine Schwäche.\nDein Nervensystem hat über viele Jahre gelernt, dass ein Ja sicherer ist.\nDass du gemocht wirst, wenn du hilfst. Dass Ruhe herrscht, wenn du zustimmst.\nEin Nein fühlt sich für deinen Körper deshalb erst einmal fremd an, fast wie eine Gefahr.\n\nAuf meiner Liege spüre ich, wie viel von dieser Anspannung im Körper bleibt.\nOft im Bauch, oft im unteren Rücken.\nWenn ich mit meinen Tools aus Holz dort entlanggleite, fühlt sich das Gewebe an, als stünde es noch auf Abwehr.\nUnd dann gebe ich ihm Zeit, Bahn für Bahn, bis es merkt, dass hier nichts passiert, wovor es sich schützen müsste.\nDie Lymphe fließt, der Atem wird tief, und dein Körper erfährt, wie sich Sicherheit anfühlt, ohne etwas dafür zu geben.\n\nDiese Erfahrung nimmst du mit.\nUnd beim nächsten Nein klopft dein Herz vielleicht ein kleines bisschen leiser.\n\nDein Nein ist nicht falsch.\nEs ist nur noch neu. Und es darf in dir wachsen."
+},
+{
+"date": "2027-02-18",
+"t": "std",
+"kw": "NEIN SAGEN · GRENZEN · SELBSTFÜRSORGE · NERVENSYSTEM · MADEROTHERAPIE MAINZ",
+"kind": "Karussell",
+"fmt": "car",
+"fixed": false,
+"car": "r2-neinsaetze",
+"title": "5 Sätze für ein freundliches Nein",
+"hook": "",
+"on": "",
+"cap": "Viele Frauen sagen mir: Ich weiß ja, dass ich öfter Nein sagen sollte.\nAber mir fehlen in dem Moment einfach die Worte.\n\nDarum habe ich dir hier ein paar Sätze aufgeschrieben.\nFür Termine, die nicht mehr in deine Woche passen.\nFür Menschen, die du magst und trotzdem nicht jedes Mal retten kannst.\nUnd für dich selbst, wenn du an einem Abend einfach nur bei dir sein willst.\n\nIch merke auf meiner Liege, wie sehr ein Körper aufatmet, wenn eine Frau anfängt, auf sich zu hören.\nWenn meine Tools aus Holz über ihr Gewebe gehen, hält es weniger fest,\ndas Nervensystem kommt schneller zur Ruhe, und die Lymphe darf wieder fließen.\nJedes freundliche Nein im Alltag ist ein kleines Stück davon.\n\nSpeicher dir die Sätze und nimm dir einen davon für diese Woche vor.\nWelcher fällt dir am schwersten? 🤍"
+},
+{
+"date": "2027-02-19",
+"t": "std",
+"kw": "NERVENSYSTEM · LOSLASSEN · KÖRPERGEFÜHL · MADEROTHERAPIE MAINZ · SPÜREN",
+"kind": "Reel",
+"fmt": "th",
+"fixed": false,
+"car": "",
+"title": "„Passt schon“",
+"hook": "Du sagst „passt schon“. Und dein Körper sagt etwas ganz anderes.",
+"on": "Dein Körper merkt sich\njedes „passt schon“.",
+"cap": "Das Essen kommt kalt an den Tisch. „Passt schon.“\nDie Freundin sagt zum dritten Mal kurzfristig ab. „Passt schon.“\nDein Partner fragt, ob es okay ist, dass er am Wochenende wieder weg ist. „Passt schon.“\n\nUnd während du das sagst, wird dein Bauch ein kleines bisschen härter.\nDein Atem wird flach, und deine Hände ballen sich, ohne dass du es merkst.\n\nDein Mund sagt „passt schon“.\nAber dein Körper merkt sich jedes Mal, dass es eigentlich nicht gepasst hat.\nUnd dein Nervensystem sammelt diese kleinen Momente, einen nach dem anderen,\nbis sich dein ganzer Körper anfühlt, als hätte er eine Rüstung an.\n\nAuf meiner Liege spüre ich diese Rüstung oft.\nDas Gewebe am Rücken ist fest wie ein Brett, die Beine sind schwer und still.\nIch nehme mir dann besonders viel Zeit.\nMit dem breiten Holz gleite ich in langen Bahnen, immer wieder, ohne etwas erzwingen zu wollen.\nUnd irgendwann gibt das Gewebe nach, die Lymphe kommt in Bewegung,\nund manchmal löst sich mit der Spannung auch das, was du so lange runtergeschluckt hast.\nEine Träne, ein Lachen, ein langer Seufzer.\n\nDanach fühlst du dich, als hättest du etwas abgelegt, das du gar nicht mehr bemerkt hattest.\n\nVielleicht musst du nicht gleich alles sagen, was dich stört.\nAber vielleicht darfst du dir selbst gegenüber ehrlich sein. Es hat nicht gepasst. Und das ist okay."
+},
+{
+"date": "2027-02-20",
+"t": "std",
+"kw": "BAUCH ENTSPANNEN · NERVENSYSTEM · ABSCHALTEN · MADEROTHERAPIE MAINZ · LOSLASSEN",
+"kind": "Reel",
+"fmt": "clip",
+"fixed": false,
+"car": "",
+"title": "Das Handy vibriert, der Bauch zieht sich zusammen",
+"hook": "Dein Handy vibriert. Und noch bevor du schaust, zieht sich dein Bauch zusammen.",
+"on": "Dein Bauch reagiert,\nnoch bevor du schaust.",
+"cap": "Es vibriert auf dem Tisch.\nUnd noch bevor du auf das Display schaust, ist es da: dieses Ziehen ganz tief im Bauch.\nIst es die Schule? Die Chefin? Deine Mama, der es nicht gut geht?\nMeistens ist es nur eine Werbung. Aber dein Bauch hat schon reagiert.\n\nDein Bauch ist eng mit deinem Nervensystem verbunden.\nEr spürt jede kleine Anspannung, oft viel schneller als dein Kopf.\nUnd wenn du den ganzen Tag erreichbar bist, kommt er kaum noch dazu, wieder loszulassen.\n\nWenn du zu mir kommst, bleibt dein Handy in deiner Tasche.\nFür eine Stunde kann dich niemand erreichen, und das ist bei vielen Frauen das erste Mal seit Wochen.\nIch beginne an deinen Beinen, damit dein Körper erst einmal merkt, dass hier nichts von ihm erwartet wird.\nErst dann gleite ich mit dem runden Holz in langsamen Kreisen über dein Gewebe und spüre, wo es sich zusammengezogen hat.\nDort bleibe ich, bis es nachgibt.\nDie Lymphe kommt in Bewegung, und dein Atem wird ruhig und gleichmäßig.\n\nWenn du danach dein Handy wieder einschaltest, sind da vielleicht ein paar Nachrichten.\nAber dein Bauch bleibt ruhig. Für eine Weile hat er gelernt, dass nicht jedes Vibrieren eine Gefahr ist.\n\nVielleicht darf dein Handy heute Abend eine Stunde im anderen Zimmer liegen.\nDamit dein Bauch auch einmal Feierabend hat."
+},
+{
+"date": "2027-02-21",
+"t": "std",
+"kw": "SONNTAGSRITUAL · ATMUNG · ANKOMMEN · NERVENSYSTEM · MADEROTHERAPIE MAINZ",
+"kind": "Reel",
+"fmt": "clip",
+"fixed": true,
+"car": "",
+"title": "Fenster auf, drei Atemzüge",
+"hook": "Fenster auf. Kalte Luft. Drei Atemzüge.",
+"on": "Drei Atemzüge,\nund die Woche darf kommen.",
+"cap": "Sonntagmorgen.\nBevor du Kaffee machst, bevor du aufs Handy schaust, bevor irgendjemand etwas von dir will:\nGeh zum Fenster und mach es weit auf.\n\nSpür die kalte Luft auf deinem Gesicht und an deinen Armen.\nVielleicht riecht es nach Regen, vielleicht schon ein bisschen nach Frühling.\nUnd dann atme dreimal ganz tief ein, und noch langsamer wieder aus.\n\nMehr braucht es nicht.\nNur diese paar Atemzüge, und dein Nervensystem bekommt ein Zeichen: Du bist hier. Du bist wach. Und du hast Zeit.\n\nAuf meiner Liege beginnt alles mit genau diesem Atem.\nErst wenn er tiefer wird, gleite ich mit meinen Tools aus Holz wirklich über dein Gewebe,\nspüre, wo es nachgibt, und lasse die Lymphe in Ruhe fließen.\nUnd je länger die Behandlung dauert, desto langsamer wird dein Atem, bis du gar nicht mehr daran denkst.\n\nDiese drei Atemzüge am Fenster sind ein kleines Stück davon.\nNur für dich, nur für zuhause.\n\nVielleicht wird dein Sonntag heute gar nicht anders als sonst.\nAber du beginnst ihn bei dir. 🤍"
+},
+{
+"date": "2027-02-22",
+"t": "std",
+"kw": "MADEROTHERAPIE MAINZ · LYMPHE · ERSCHÖPFUNG · LEICHTIGKEIT · NERVENSYSTEM",
+"kind": "Reel",
+"fmt": "th",
+"fixed": true,
+"car": "",
+"title": "Die Tage werden länger",
+"hook": "Die Tage werden länger. Und du wirst trotzdem nicht wacher?",
+"on": "Dein Körper braucht\nnoch ein paar Wochen.",
+"cap": "Morgens ist es schon hell, wenn du die Kinder zur Schule bringst.\nDie Vögel sind wieder da, und an der Ecke blühen die ersten Krokusse.\nEigentlich müsstest du dich jetzt besser fühlen.\nAber dein Körper ist immer noch schwer, deine Beine träge, und nachmittags fallen dir am Schreibtisch fast die Augen zu.\n\nDein Körper ist langsamer als der Kalender.\nMonatelang war er auf Winter eingestellt: wenig Licht, wenig Bewegung, viel Sitzen.\nDie Lymphe floss träger, das Gewebe hat mehr Wasser gehalten.\nUnd jetzt muss er erst wieder in seinen Rhythmus finden.\n\nAuf meiner Liege helfe ich ihm dabei.\nIch beginne an deinem Rücken, mit dem breiten Holz, in langen Bahnen von unten nach oben.\nDort, wo du den ganzen Winter am Schreibtisch gesessen hast, ist das Gewebe oft fest und ein bisschen kühl.\nDu spürst das an manchen Stellen deutlich, und genau dort lasse ich mir Zeit,\nbis es unter dem Holz warm wird, nachgibt und die Lymphe wieder in Bewegung kommt.\nUnd dein Nervensystem darf dabei herunterfahren, damit dein Körper überhaupt die Kraft sammeln kann, die er für den Frühling braucht.\n\nDanach ist da eine neue Leichtigkeit.\nWacher, aber nicht aufgekratzt. Als würde der Frühling auch in dir langsam ankommen.\n\nVielleicht musst du dich nicht beeilen, nur weil die Tage länger werden.\nDein Körper kommt nach. In seinem eigenen Tempo."
+},
+{
+"date": "2027-02-23",
+"t": "std",
+"kw": "MADEROTHERAPIE MAINZ · OSÉA WELT · STUDIO MAINZ · NERVENSYSTEM · ANKOMMEN",
+"kind": "Reel",
+"fmt": "ego",
+"fixed": false,
+"car": "",
+"title": "Ein ganz normaler Studiotag",
+"hook": "Ein ganz normaler Tag in meinem Studio. Ohne Filter.",
+"on": "Zwischen zwei Terminen\nwerde ich selbst still.",
+"cap": "Mein Tag beginnt, bevor die erste Frau kommt.\nIch trinke meinen Tee am Fenster und schaue einen Moment nach draußen, wie Mainz langsam wach wird.\nDann lege ich die Tücher auf die Liege und mache leise Musik an.\nUnd bevor es losgeht, setze ich mich noch einmal hin und atme durch.\n\nDann geht die Tür auf, und du kommst rein.\nNoch mit kalten Händen, das Handy noch in der Hand, und im Gesicht dieser Ausdruck von einem vollen Tag.\nWir reden ein paar Minuten, und dann legst du dich hin.\nIch beginne an deinen Füßen, langsam, und arbeite mich mit dem Holz über deine Beine, deinen Bauch und deinen Rücken.\nIch spüre, wo dein Gewebe heute festhält, und bleibe dort, bis es nachgibt.\nDie Lymphe kommt in Bewegung, und irgendwann ist dein Atem so ruhig, dass ich weiß, dein Nervensystem hat losgelassen.\n\nWenn du gegangen bist, wird es wieder still.\nIch öffne noch einmal das Fenster und sitze kurz da, ganz ohne etwas zu tun.\nDamit die nächste Frau mich genauso vorfindet wie du: ganz da.\n\nSo sieht mein Alltag aus.\nNicht laut, nicht spektakulär.\nAber jeden Tag voller kleiner Momente, in denen eine Frau wieder bei sich ankommt."
+},
+{
+"date": "2027-02-24",
+"t": "std",
+"kw": "SCHWERE BEINE · LYMPHE · FRÜHLING · MADEROTHERAPIE MAINZ · LEICHTIGKEIT",
+"kind": "Reel",
+"fmt": "th",
+"fixed": true,
+"car": "",
+"title": "Erste warme Tage und deine Lymphe",
+"hook": "Warum sich deine Beine ausgerechnet an den ersten warmen Tagen voller anfühlen.",
+"on": "Die Sonne kommt zurück.\nDeine Beine merken es zuerst.",
+"cap": "Die ersten milden Nachmittage.\nDu sitzt mit offener Jacke auf einer Bank und hältst dein Gesicht in die Sonne.\nUnd abends auf dem Sofa merkst du es: Deine Beine sind schwerer als im ganzen Winter.\nDie Knöchel spannen, die Waden fühlen sich voll an, als hätte jemand Wasser hineingegossen.\n\nDas bildest du dir nicht ein.\nWenn es wärmer wird, weiten sich deine Gefäße, und dein Gewebe hält mehr Flüssigkeit.\nUnd nach einem Winter mit wenig Bewegung kommt deine Lymphe da kaum hinterher.\n\nWenn du auf meiner Liege liegst, beginne ich an deinen Füßen.\nMit dem gewölbten Holz gleite ich in langen, ruhigen Bahnen nach oben, immer in Richtung deines Herzens.\nDu spürst das, vor allem an den Waden, und dort bleibe ich, bis dein Gewebe unter dem Holz nachgibt.\nIch spüre, wie die Lymphe Bahn für Bahn wieder in Bewegung kommt.\nUnd während deine Beine leichter werden, fährt dein Nervensystem herunter, und dein Atem wird lang.\n\nDanach stellst du deine Füße auf den Boden und merkst, wie leicht der erste Schritt ist.\nFast so, als würde der Frühling von unten in dich hineinkommen.\n\nVielleicht beginnt dein Frühling nicht draußen in der Sonne.\nSondern in dem Moment, in dem deine Beine wieder leicht sein dürfen."
+},
+{
+"date": "2027-02-25",
+"t": "std",
+"kw": "FRÜHLINGSRITUAL · SELBSTFÜRSORGE · RITUALE FÜR DICH · ANKOMMEN · MADEROTHERAPIE MAINZ",
+"kind": "Karussell",
+"fmt": "car",
+"fixed": true,
+"car": "r2-fruehling",
+"title": "Dein Frühlings-Ritual",
+"hook": "",
+"on": "",
+"cap": "Der Frühling kommt nicht an einem Tag.\nEr kommt mit ein paar hellen Morgen, dann wieder Regen, dann der erste Mittag ohne Mütze.\nUnd du musst auch nicht auf einmal ankommen.\n\nDarum habe ich dir ein kleines Frühlings-Ritual zusammengestellt.\nVier Wochen, vier kleine Schritte, die dein Nervensystem langsam aus dem Winter holen.\nNicht schneller werden, nur ein bisschen leichter.\n\nIch sehe auf meiner Liege jeden Tag, wie viel kleine Veränderungen bewirken.\nWenn meine Tools aus Holz langsam über das Gewebe gehen, die Lymphe wieder fließt und der Atem tiefer wird,\ndann merkt der Körper: Es darf jetzt leichter werden.\nUnd genau dieses Gefühl kannst du dir mit diesen vier Schritten auch zuhause ein Stück weit schenken.\n\nSpeicher dir das Karussell und fang diese Woche mit dem ersten Schritt an.\nWelcher fühlt sich für dich am schönsten an? 🤍"
+},
+{
+"date": "2027-02-26",
+"t": "std",
+"kw": "MADEROTHERAPIE MAINZ · ERSTER SCHRITT · OSÉA FIRST TOUCH · ANKOMMEN · NERVENSYSTEM",
+"kind": "Reel",
+"fmt": "th",
+"fixed": false,
+"car": "",
+"title": "Was passiert, wenn du mir schreibst",
+"hook": "Du überlegst seit Wochen, ob du kommst? Ich erzähle dir, was passiert, wenn du mir schreibst.",
+"on": "Das Überlegen dauert länger\nals das Ankommen.",
+"cap": "Du schaust dir abends meine Videos an.\nDu liest meine Captions, nickst manchmal und denkst: Eigentlich möchte ich das auch.\nUnd dann wartest du. Noch eine Woche. Noch einen Monat. Bis es ruhiger wird.\n\nVielleicht hält dich auch einfach das Unbekannte ab.\nDarum erzähle ich dir heute ganz ehrlich, wie es weitergeht, wenn du mir schreibst.\n\nDu schickst mir eine Nachricht, und ich antworte dir persönlich.\nKein Bot, keine Vorlage, sondern ich.\nDann bekommst du meinen Fragebogen „Bevor wir uns begegnen“, damit ich weiß, wie es dir geht und was dein Körper gerade trägt.\nUnd wenn du magst, beginnen wir ganz sanft mit Oséa First Touch.\n\nWenn du dann zum ersten Mal auf meiner Liege liegst, hast du schon ein bisschen Vertrauen.\nIch beginne langsam, mit meinen Tools aus Holz an deinen Beinen, in einem ruhigen Rhythmus.\nIch spüre, wo dein Gewebe festhält, und dein Nervensystem darf in deinem Tempo herunterfahren.\nUnd irgendwann merkst du, wie dein Atem tiefer wird und dein Kopf still.\n\nUnd vielleicht merkst du dann:\nDas Überlegen war viel schwerer als das Ankommen.\n\nVielleicht ist heute ein guter Tag, um einfach Hallo zu sagen. 🤍"
+},
+{
+"date": "2027-02-27",
+"t": "std",
+"kw": "NERVENSYSTEM · KALTE FÜSSE · KÖRPERGEFÜHL · MADEROTHERAPIE MAINZ · ANKOMMEN",
+"kind": "Reel",
+"fmt": "th",
+"fixed": true,
+"car": "",
+"title": "Immer kalte Füße",
+"hook": "Deine Füße sind eiskalt. Selbst unter zwei Decken.",
+"on": "Wärme beginnt\nganz innen.",
+"cap": "Du liegst abends im Bett, die Decke bis zum Kinn.\nAlles an dir ist warm, nur deine Füße nicht.\nDu reibst sie aneinander, ziehst sie ganz nah an dich heran, und es dauert ewig, bis sie endlich auftauen.\nUnd morgens sind sie schon wieder kalt, wenn du barfuß in die Küche gehst.\n\nKalte Füße haben oft mehr mit deinem Nervensystem zu tun, als du denkst.\nWenn du lange angespannt bist, hält dein Körper die Wärme in seiner Mitte.\nHände und Füße kommen dann als Letztes dran.\n\nWenn du auf meiner Liege liegst, beginne ich genau dort.\nIch lege die Decke um deine Beine und gleite mit dem kleinen Holz ganz langsam über deine Fußsohlen.\nDann arbeite ich mich mit dem gewölbten Holz in ruhigen Bahnen an deinen Beinen nach oben.\nIch spüre, wie dein Gewebe nachgibt und die Lymphe wieder in Bewegung kommt.\nUnd irgendwann merkst du es selbst: Deine Füße werden warm.\nNicht von außen, sondern von innen, weil dein Nervensystem endlich herunterfährt.\n\nDanach gehst du nach Hause, und die Wärme bleibt noch eine ganze Weile bei dir.\n\nVielleicht brauchst du heute Abend gar keine dritte Decke.\nSondern einen Moment, in dem dein Körper merkt, dass er nicht mehr aufpassen muss."
+},
+{
+"date": "2027-02-28",
+"t": "gruss",
+"kw": "MADEROTHERAPIE MAINZ · FRÜHLING · ANKOMMEN · LOSLASSEN · OSÉA STUDIOS",
+"kind": "Reel",
+"fmt": "th",
+"fixed": true,
+"car": "",
+"title": "Sevda schreibt dir · zum Frühlingsanfang",
+"hook": "Ein Brief an dich, kurz vor dem Frühling.",
+"on": "Ich bin da,\nwenn du in den Frühling startest.",
+"cap": "Liebe du,\n\nmorgen beginnt der März.\nUnd bevor alles wieder schneller wird, möchte ich mir einen Moment nehmen.\n\nDiese Wintermonate waren lang.\nViele von euch sind mit müden Beinen zu mir gekommen, mit festem Bauch, mit einem Kopf, der nie Pause gemacht hat.\nIhr kamt mit nassen Haaren vom Regen, mit kalten Händen, manchmal ganz still, manchmal mit einem Lachen, das ein bisschen zu laut war.\n\nUnd ich durfte miterleben, wie ihr auf meiner Liege angekommen seid.\nWie meine Tools aus Holz über euer Gewebe gegangen sind und es Bahn für Bahn nachgegeben hat.\nWie die Lymphe wieder fließen durfte und euer Nervensystem endlich zur Ruhe gekommen ist.\nUnd wie manche von euch danach noch liegen geblieben sind, mit geschlossenen Augen, als hätte die Zeit kurz angehalten.\n\nJetzt kommt der Frühling.\nUnd mit ihm vielleicht die Lust, wieder mehr zu machen, mehr zu planen, mehr unterwegs zu sein.\n\nIch wünsche dir, dass du dabei nicht vergisst, wie gut es sich angefühlt hat, langsam zu sein.\nDass du dir auch in den hellen Monaten Momente schenkst, in denen du einfach nur bei dir bist.\n\nWenn du mich brauchst, findest du mich hier.\nFür dich, für deinen Körper, für dein Ankommen.\n\nVon Herzen,\ndeine Sevda 🤍"
+}
+];

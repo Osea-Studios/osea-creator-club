@@ -2,7 +2,7 @@
 // Gefühl vor Erklärung. Immer „du“. Oséa-Bogen: Davor (ehrlicher Moment aus ihrem Alltag) → Auf der Liege (was ich tue, was du spürst,
 // mit dem Maderotherapie-Satz) → Danach (wie du aufstehst). Mindestens ein Satz zu Ankommen, Spüren oder Loslassen.
 // Ein Satz, der hängen bleibt, gegen Ende. Keine Ratgeber-Einstiege. Danach hängt die App den festen Abschluss und die Keywords an.
-import { MP } from "./captions-master.js";
+import { NP } from "./captions-master.js";
 import { MASTER_END, MASTER_END_EVENT, MASTER_END_GRUSS } from "./master.js";
 export const M = "Mit den Werkzeugen der Maderotherapie gestalte ich meine eigene, auf dich abgestimmte Behandlung.";
 
@@ -1433,8 +1433,8 @@ Wenn du ganz klein anfangen magst, kommentiere ANKOMMEN, und ich schicke dir mei
 };
 
 // Fertige Caption: Text + fester Abschluss + Keywords. Hashtags nur, wenn in den Einstellungen eingeschaltet.
-// Master-Prompt (27.12.): neu geschriebene Captions ersetzen die alten. Dritter Wert = Art des Schlusses.
-for (const [d, x] of Object.entries(MP)) { CAPS[d] = [x.kw, x.cap, x.t]; if (x.on) ONSCREEN[d] = x.on; }
+// Master-Prompt (27.12.): neuer Plan ab 27.12. ersetzt die alten Captions. Dritter Wert = Art des Schlusses.
+for (const x of NP) { CAPS[x.date] = [x.kw, x.cap, x.t]; ONSCREEN[x.date] = x.on || ""; }
 function endFor(kind, end) {
   const e = String(end || MASTER_END);
   if (kind === "gruss") return MASTER_END_GRUSS;

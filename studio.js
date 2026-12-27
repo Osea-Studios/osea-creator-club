@@ -1,8 +1,7 @@
 import { openPublish } from "./publish.js";
 import { openImageText } from "./imgtext.js";
 import { postingTime } from "./master.js";
-import { MP } from "./captions-master.js";
-import { CAROUSELS, PLAN, PLAN_WEEKS, POSTED_HOOKS, FIXED_DATES, DROPPED, planCaption, planHow, similar } from "./ready.js";
+import { CAROUSELS, PLAN, PLAN_WEEKS, PLAN_FROM, POSTED_HOOKS, FIXED_DATES, DROPPED, planCaption, planHow, similar } from "./ready.js";
 import { CAPTION_END, suggestKeywords, tagsFor } from "./profil.js";
 // Teil 3: Karussell-Studio und Planer. Alles bleibt auf dem Gerät (IndexedDB über die Helfer aus app.js).
 const $ = (id) => document.getElementById(id);
@@ -407,6 +406,7 @@ async function postedLines() {
 }
 function dupOf(e, posted) {
   if (e.status === "Gepostet") return null;
+  if (e.id === "rp2-2026-12-27") return null; // Sevdas Post für heute (Teil 8, Beispiel 1) steht schon vorab in der Hook-Liste
   const me = [e.title, e.hook].filter(Boolean).join(" ");
   const hit = posted.find(p => p.id !== e.id && similar(me, p.t));
   return hit ? hit.t : null;
@@ -444,11 +444,27 @@ async function loadReady(silent) {
     have.push({ id: c.id, name: c.name, created: Date.now() - addC, handle: st.handle || "", numbers: true, ready: true,
       theme: { ...tt, font: tt.font || st.font || "Montserrat" }, slides: c.slides.map(x => ({ ...x })) }); addC++;
   }
+  // 27.12.2026: Neuer Plan ab 27.12. (Master-Prompt, Sevdas Maßstab). Alte, noch nicht gepostete Plan-Beiträge kommen ins Archiv
+  // (kv „planArchive“, zurückholbar). Gepostete bleiben. Beiträge mit Sevdas Videos/Bildern bleiben als eigene Einträge stehen.
+  if (((await h.kvGet("planVer")) || 0) < 16) {
+    const arch = (await h.kvGet("planArchive")) || [], keep = [];
+    for (const e of list) {
+      if (!/^(rp2?|ready)-/.test(e.id)) { keep.push(e); continue; }
+      if (e.status === "Gepostet") { if (e.date >= PLAN_FROM) e.id = "done-" + e.id; keep.push(e); continue; }
+      if (e.media && e.media.length) { keep.push({ ...e, id: "alt-" + e.id, title: "(alter Plan) " + e.title }); continue; }
+      arch.push({ ...e, archived: Date.now() });
+    }
+    await h.kvPut("planArchive", arch); list = keep;
+    for (const id of ["r2-zyklus", "r2-neinsaetze", "r2-fruehling"]) {
+      const c = CAROUSELS.find(x => x.id === id), k = have.find(x => x.id === id);
+      if (c && k) k.slides = c.slides.map(x => ({ ...x }));
+    }
+  }
   const posted = await postedLines();
   for (const p of PLAN) {
-    const id = "rp2-" + p.date; if (DROPPED.has(p.date) || list.some(x => x.id === id)) continue;
+    const id = "rp2-" + p.date; if (p.date < PLAN_FROM || DROPPED.has(p.date) || list.some(x => x.id === id)) continue;
     const c = p.car && CAROUSELS.find(x => x.id === p.car);
-    list.push({ id, date: p.date, time: postingTime(p.date), title: p.title, kind: p.kind, status: c ? "Fertig" : "Idee", goal: p.goal, hook: p.hook || "", week: p.week,
+    list.push({ id, date: p.date, time: p.time || postingTime(p.date), title: p.title, kind: p.kind, status: c ? "Fertig" : "Idee", goal: p.goal, hook: p.hook || "", week: p.week,
       how: planHow(p), note: planCaption(p, st.captionEnd, tagsFor(st)), ref: c ? "car:" + c.id : "", media: [] }); addP++;
   }
   // Fassung 5 (13.12.): Captions im Aufbau von Sevdas echten Captions, Keywords je Thema. Noch nicht gepostete Einträge bekommen die neue Caption.
@@ -474,19 +490,7 @@ async function loadReady(silent) {
       e.note = planCaption(p, st.captionEnd, tagsFor(st)); e.how = planHow(p); e.goal = p.goal;
     }
   }
-  // 27.12.: Sevda will alle Plan-Captions nach dem Master-Prompt (neue Hooks, Video-Texte, Schlussblock). Gepostete bleiben, Material bleibt.
-  if (((await h.kvGet("planVer")) || 0) < 15) {
-    for (const e of list) {
-      const p = PLAN.find(x => x.date === (e.orig || e.date));
-      if (!p || !MP[p.date] || e.status === "Gepostet" || !/^(rp2?|ready)-/.test(e.id)) continue;
-      Object.assign(e, { title: p.title, hook: p.hook || "", goal: p.goal, how: planHow(p), note: planCaption(p, st.captionEnd, tagsFor(st)) });
-    }
-    for (const id of ["r2-zyklus", "r2-neinsaetze"]) {
-      const c = CAROUSELS.find(x => x.id === id), k = have.find(x => x.id === id);
-      if (c && k) k.slides = c.slides.map(x => ({ ...x }));
-    }
-  }
-  await h.kvPut("carousels", have); await savePlan(list); await h.kvPut("planV2", true); await h.kvPut("planV3", true); await h.kvPut("planVer", 15);
+  await h.kvPut("carousels", have); await savePlan(list); await h.kvPut("planV2", true); await h.kvPut("planV3", true); await h.kvPut("planVer", 16);;
   if (!silent) { const first = new Date(PLAN[0].date); month = new Date(first.getFullYear(), first.getMonth(), 1); }
   await drawMonth();
   const dups = list.filter(e => e.id.startsWith("rp2-") && dupOf(e, posted)).length;
@@ -502,7 +506,7 @@ const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0
 export async function openPlanner(prefill) {
   h.show("plan");
   if (!month) { const d = new Date(); month = new Date(d.getFullYear(), d.getMonth(), 1); }
-  if (((await h.kvGet("planVer")) || 0) < 15) await loadReady(true);
+  if (((await h.kvGet("planVer")) || 0) < 16) await loadReady(true);
   await catchUp();
   $("postedList").value = (await h.kvGet("posted")) || "";
   await drawMonth();
@@ -510,15 +514,21 @@ export async function openPlanner(prefill) {
 }
 // Verpasste Beiträge rutschen nach hinten: Nicht gepostete Plan-Beiträge, deren Tag vorbei ist, bekommen den nächsten freien Tag.
 // Alle folgenden verschiebbaren Beiträge rücken in derselben Reihenfolge nach. Tag-gebundene Beiträge (FIXED_DATES) bleiben, wo sie sind.
-async function catchUp() {
+// 27.12.: Caption-Feld zeigt immer den ganzen Text bis zum Schlussblock (vorher nur 8 Zeilen sichtbar)
+function growNote() {
+  const t = $("peNote"); if (!t) return;
+  if (!t.dataset.grow) { t.dataset.grow = "1"; t.addEventListener("input", growNote); }
+  requestAnimationFrame(() => { t.style.height = "auto"; t.style.height = Math.max(200, t.scrollHeight + 6) + "px"; });
+}
+async function catchUp(force = false) {
   const list = await plan(), today = iso(new Date());
   const origOf = (e) => e.orig || (PLAN.some(p => p.date === e.date && (e.id === "rp2-" + p.date || e.title === p.title)) ? e.date : "");
   const isPlan = (e) => !!origOf(e);
   const movable = list.filter(e => isPlan(e) && !FIXED_DATES.has(origOf(e)) && e.status !== "Gepostet").sort((a, b) => a.date.localeCompare(b.date));
-  if (!movable.some(e => e.date < today)) return;
+  if (!force && !movable.some(e => e.date < today)) return;
   const blocked = new Set(list.filter(e => isPlan(e) && FIXED_DATES.has(origOf(e)) && e.date >= today).map(e => e.date));
   const d = new Date(); d.setHours(12, 0, 0, 0); let moved = 0;
-  const from = movable.findIndex(e => e.date < today);
+  const from = force ? 0 : movable.findIndex(e => e.date < today);
   for (const e of movable.slice(from)) {
     while (blocked.has(iso(d))) d.setDate(d.getDate() + 1);
     const nd = iso(d); if (!e.orig) e.orig = origOf(e);
@@ -569,7 +579,7 @@ async function editEntry(id, pre) {
   $("peDate").value = e.date || ""; $("peTime").value = e.time || ""; $("peTitle").value = e.title || "";
   $("peKind").innerHTML = KINDS.map(k => `<option>${k}</option>`).join(""); $("peKind").value = e.kind;
   $("peStatus").innerHTML = STATES.map(k => `<option>${k}</option>`).join(""); $("peStatus").value = e.status;
-  $("peNote").value = e.note || ""; $("peRef").value = e.ref || "";
+  $("peNote").value = e.note || ""; $("peRef").value = e.ref || ""; growNote();
   editOrig = e.orig || e.date || ""; $("peFresh").classList.toggle("hidden", !PLAN.some(x => x.date === editOrig));
   $("peOpen").classList.toggle("hidden", !e.ref); $("peDel").classList.toggle("hidden", !id);
   prepareShare(e.ref, curMedia);
@@ -579,7 +589,7 @@ let editHow = "", editGoal = "", editHook = "", editOrig = "";
 // Neueste fertige Caption (nach Sevdas Ton-Regeln) für das Datum dieses Beitrags einsetzen
 function freshCaption() {
   const p = PLAN.find(x => x.date === editOrig); if (!p) { h.toast("Für diesen Tag gibt es keine fertige Caption."); return; }
-  const st = h.settings(); $("peNote").value = planCaption(p, st.captionEnd, tagsFor(st)); editHow = planHow(p);
+  const st = h.settings(); $("peNote").value = planCaption(p, st.captionEnd, tagsFor(st)); growNote(); editHow = planHow(p);
   $("peHow").classList.remove("hidden");
   $("peHow").innerHTML = `<div class="eyebrow">Dein Fahrplan für diesen Beitrag</div>` + esc(editHow).replace(/^(Ziel|Hook|Text im Bild|So machst du es):/gm, "<b>$1:</b>").replace(/\n/g, "<br>");
   h.toast("Neue Caption eingesetzt. Tipp auf Speichern, damit sie bleibt.", 6000);
