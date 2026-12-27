@@ -17,15 +17,10 @@ export const LAYOUTS = [
   { id: "zitat", name: "Zitat" }, { id: "foto", name: "Foto + Text" }, { id: "cta", name: "Abschluss" },
 ];
 const THEMES = [
-  // Neu (27.12.): Sevdas Farben Nachtblau #091540, Creme #F0E7D8, Himmelblau #BBDEF0. Erste = Vorauswahl.
-  { id: "nacht", name: "Nachtblau", bg: "#091540", fg: "#F0E7D8", accent: "#BBDEF0" },
-  { id: "creme", name: "Creme", bg: "#F0E7D8", fg: "#091540", accent: "#091540" },
-  { id: "himmel", name: "Himmelblau", bg: "#BBDEF0", fg: "#091540", accent: "#091540" },
-  { id: "nachtleise", name: "Nachtblau leise", bg: "#091540", fg: "#F0E7D8", accent: "#BBDEF0", style: "leise", font: "Cormorant Garamond" },
-  { id: "dunkel", name: "Alt: Dunkel", bg: "#350e13", fg: "#eeeae7", accent: "#e8b4b8" },
-  { id: "hell", name: "Alt: Hell", bg: "#f5f1ec", fg: "#350e13", accent: "#b5838d" },
-  { id: "weiss", name: "Alt: Weiß", bg: "#ffffff", fg: "#350e13", accent: "#350e13" },
-  { id: "rose", name: "Alt: Rosé", bg: "#f1e4e2", fg: "#350e13", accent: "#350e13" },
+  { id: "dunkel", name: "Dunkel", bg: "#350e13", fg: "#eeeae7", accent: "#e8b4b8" },
+  { id: "hell", name: "Hell", bg: "#f5f1ec", fg: "#350e13", accent: "#b5838d" },
+  { id: "weiss", name: "Weiß", bg: "#ffffff", fg: "#350e13", accent: "#350e13" },
+  { id: "rose", name: "Rosé", bg: "#f1e4e2", fg: "#350e13", accent: "#350e13" },
   { id: "still", name: "Stille Körnung", bg: "#2a2625", fg: "#f4f1ec", accent: "#d9d1ca", style: "still", font: "Cormorant Garamond" },
   { id: "leise", name: "Leise Gedanken", bg: "#e8e5e0", fg: "#6e6560", accent: "#350e13", style: "leise", font: "Cormorant Garamond" },
 ];
