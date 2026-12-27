@@ -429,7 +429,7 @@ function howFor(n) {
   return `${MIC}\n„${paras.join(" ").replace(/\s*\n\s*/g, " ")}“`;
 }
 const weekOf = (date) => Math.floor((new Date(date + "T12:00") - new Date(2026, 11, 14, 12)) / (7 * 864e5));
-const NEW_PLAN = NP.map(n => ({ kind: n.kind, title: n.title, goal: GOALS[new Date(n.date + "T12:00").getDay()], hook: n.hook, onscreen: n.on, ...(n.car ? { car: n.car } : {}), how: howFor(n), date: n.date, week: weekOf(n.date), ...(n.date === "2026-12-29" ? { time: "19:00" } : {}) }));
+const NEW_PLAN = NP.map(n => ({ kind: n.kind, title: n.title, goal: GOALS[new Date(n.date + "T12:00").getDay()], hook: n.hook, onscreen: n.on, ...(n.car ? { car: n.car } : {}), how: howFor(n), date: n.date, week: weekOf(n.date), ...(n.date === "2026-12-29" ? { time: "19:00" } : n.date === "2027-01-01" ? { time: "10:00" } : {}) }));
 export const PLAN = [...OLD_PLAN.filter(p => p.date < PLAN_FROM && !(p.car && NP.some(n => n.car === p.car))), ...NEW_PLAN];
 // Sprech-Text für Talking-Head-Reels kommt aus der aktuellen Caption (Sevdas Ton-Regeln), ohne Aufruf am Ende
 function spokenHow(x, date) {

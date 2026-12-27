@@ -467,6 +467,15 @@ async function loadReady(silent) {
     list.push({ id, date: p.date, time: p.time || postingTime(p.date), title: p.title, kind: p.kind, status: c ? "Fertig" : "Idee", goal: p.goal, hook: p.hook || "", week: p.week,
       how: planHow(p), note: planCaption(p, st.captionEnd, tagsFor(st)), ref: c ? "car:" + c.id : "", media: [] }); addP++;
   }
+  // 27.12. (2): Captions nachgeschärft (immer „du“, Lymphe, fließend), 1.1. neu um 10:00. Heute (27.12.) bleibt, wie er ist.
+  if (((await h.kvGet("planVer")) || 0) < 17) {
+    for (const e of list) {
+      if (!/^rp2-/.test(e.id) || e.status === "Gepostet" || e.id === "rp2-2026-12-27") continue;
+      const p = PLAN.find(x => "rp2-" + x.date === e.id); if (!p) continue;
+      e.note = planCaption(p, st.captionEnd, tagsFor(st)); e.how = planHow(p); e.hook = p.hook || ""; e.title = p.title;
+      if (p.time) e.time = p.time;
+    }
+  }
   // Fassung 5 (13.12.): Captions im Aufbau von Sevdas echten Captions, Keywords je Thema. Noch nicht gepostete Einträge bekommen die neue Caption.
   if (((await h.kvGet("planVer")) || 0) < 14) { // 16.12.: Sevda will ALLE Plan-Captions ab Tag 1 im Oséa-Ton, auch bearbeitete und „Gepostet“. Keine alten behalten.
     for (const e of list) {
@@ -490,7 +499,7 @@ async function loadReady(silent) {
       e.note = planCaption(p, st.captionEnd, tagsFor(st)); e.how = planHow(p); e.goal = p.goal;
     }
   }
-  await h.kvPut("carousels", have); await savePlan(list); await h.kvPut("planV2", true); await h.kvPut("planV3", true); await h.kvPut("planVer", 16);;
+  await h.kvPut("carousels", have); await savePlan(list); await h.kvPut("planV2", true); await h.kvPut("planV3", true); await h.kvPut("planVer", 17);
   if (!silent) { const first = new Date(PLAN[0].date); month = new Date(first.getFullYear(), first.getMonth(), 1); }
   await drawMonth();
   const dups = list.filter(e => e.id.startsWith("rp2-") && dupOf(e, posted)).length;
@@ -506,7 +515,7 @@ const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0
 export async function openPlanner(prefill) {
   h.show("plan");
   if (!month) { const d = new Date(); month = new Date(d.getFullYear(), d.getMonth(), 1); }
-  if (((await h.kvGet("planVer")) || 0) < 16) await loadReady(true);
+  if (((await h.kvGet("planVer")) || 0) < 17) await loadReady(true);
   await catchUp();
   $("postedList").value = (await h.kvGet("posted")) || "";
   await drawMonth();
