@@ -3,6 +3,7 @@ import { MASTER_POSTED } from "./master.js";
 // Alles nur Vorlagen. Sevda fügt ihr Video oder Bild hinzu, prüft kurz und teilt selbst.
 import { KEYWORDS_TEXT, CAPTION_END, suggestKeywords } from "./profil.js";
 import { CAPS, ONSCREEN, fullCaption } from "./captions.js";
+import { MP, MP_TITLES, MP_HOW } from "./captions-master.js";
 
 // Folien kurz schreiben: erste = Titel, letzte = Abschluss (Titel | Pille), dazwischen Text. *kursiv* = betont.
 const S = (arr, ctaPill) => arr.map((t, i) => i === 0 ? { layout: "titel", title: t, body: "" }
@@ -96,7 +97,7 @@ export const CAROUSELS = [
       "danach kommt bei vielen\nwieder *antrieb* und lust auf neues.",
       "um die zyklusmitte\nfühlen sich manche *offener* und geselliger.",
       "vor deinen tagen\nwird vieles *dünnhäutiger*. auch das darf sein.",
-      "in den wechseljahren\nverschiebt sich das noch einmal.\n*sei geduldig mit dir.*",
+      "und an manchen tagen\nweißt du selbst nicht, warum.\n*sei geduldig mit dir.*",
       "du musst nicht jeden tag\n*gleich viel* schaffen."], "speicher dir das 🤍") },
   { id: "r2-kakao", name: "Zeremonieller Kakao: was ist das?", theme: "still", goal: "Speichern + Einladung",
     caption: ["Zeremonieller Kakao ist kein heißer Kakao mit Sahne.", "Er ist herb, ehrlich und langsam. Und für mich ein Ritual, das dich zu dir zurückholt."],
@@ -115,7 +116,7 @@ export const CAROUSELS = [
       { layout: "liste", title: "Für Termine", body: "Das schaffe ich diese Woche nicht.\nIch melde mich morgen dazu." },
       { layout: "liste", title: "Für Menschen, die du magst", body: "Danke, dass du an mich denkst. Diesmal nicht.\nDas passt gerade nicht für mich." },
       { layout: "liste", title: "Für dich selbst", body: "Ich brauche heute einen Abend für mich." },
-      { layout: "text", title: "Und dann?", body: "Nichts erklären. Nichts rechtfertigen. Kurz durchatmen. Fertig." },
+      { layout: "text", title: "Und dann?", body: "Nichts erklären. Kurz durchatmen. Fertig." },
       { layout: "cta", title: "Welcher Satz fällt dir am schwersten?", body: "Speicher dir das 🤍" }] },
   { id: "r2-fruehling", name: "Dein Frühlings-Ritual: 4 Wochen, 4 kleine Schritte", theme: "leise", goal: "Speichern",
     caption: ["Der Frühling kommt nicht über Nacht. Du auch nicht.", "Vier Wochen, jede Woche ein kleiner Schritt. Mehr nicht."],
@@ -414,7 +415,7 @@ const WEEKS = [
 ];
 const START = new Date(2026, 11, 14);
 const isoD = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-export const PLAN = WEEKS.flatMap((w, wi) => w.map((x, di) => { const d = new Date(START); d.setDate(START.getDate() + wi * 7 + di); const date = isoD(d); return { ...x, how: spokenHow(x, date), onscreen: ONSCREEN[date] || x.onscreen, date, week: wi }; }));
+export const PLAN = WEEKS.flatMap((w, wi) => w.map((x, di) => { const d = new Date(START); d.setDate(START.getDate() + wi * 7 + di); const date = isoD(d); const m = MP[date]; return { ...x, title: MP_TITLES[date] || x.title, hook: m && m.hook ? m.hook : x.hook, how: MP_HOW[date] || spokenHow(x, date), onscreen: ONSCREEN[date] || x.onscreen, date, week: wi }; }));
 // Sprech-Text für Talking-Head-Reels kommt aus der aktuellen Caption (Sevdas Ton-Regeln), ohne Aufruf am Ende
 function spokenHow(x, date) {
   if (!CAPS[date] || !String(x.how || "").startsWith(MIC)) return x.how;

@@ -1,6 +1,7 @@
 import { openPublish } from "./publish.js";
 import { openImageText } from "./imgtext.js";
 import { postingTime } from "./master.js";
+import { MP } from "./captions-master.js";
 import { CAROUSELS, PLAN, PLAN_WEEKS, POSTED_HOOKS, FIXED_DATES, DROPPED, planCaption, planHow, similar } from "./ready.js";
 import { CAPTION_END, suggestKeywords, tagsFor } from "./profil.js";
 // Teil 3: Karussell-Studio und Planer. Alles bleibt auf dem Gerät (IndexedDB über die Helfer aus app.js).
@@ -473,7 +474,19 @@ async function loadReady(silent) {
       e.note = planCaption(p, st.captionEnd, tagsFor(st)); e.how = planHow(p); e.goal = p.goal;
     }
   }
-  await h.kvPut("carousels", have); await savePlan(list); await h.kvPut("planV2", true); await h.kvPut("planV3", true); await h.kvPut("planVer", 14);
+  // 27.12.: Sevda will alle Plan-Captions nach dem Master-Prompt (neue Hooks, Video-Texte, Schlussblock). Gepostete bleiben, Material bleibt.
+  if (((await h.kvGet("planVer")) || 0) < 15) {
+    for (const e of list) {
+      const p = PLAN.find(x => x.date === (e.orig || e.date));
+      if (!p || !MP[p.date] || e.status === "Gepostet" || !/^(rp2?|ready)-/.test(e.id)) continue;
+      Object.assign(e, { title: p.title, hook: p.hook || "", goal: p.goal, how: planHow(p), note: planCaption(p, st.captionEnd, tagsFor(st)) });
+    }
+    for (const id of ["r2-zyklus", "r2-neinsaetze"]) {
+      const c = CAROUSELS.find(x => x.id === id), k = have.find(x => x.id === id);
+      if (c && k) k.slides = c.slides.map(x => ({ ...x }));
+    }
+  }
+  await h.kvPut("carousels", have); await savePlan(list); await h.kvPut("planV2", true); await h.kvPut("planV3", true); await h.kvPut("planVer", 15);
   if (!silent) { const first = new Date(PLAN[0].date); month = new Date(first.getFullYear(), first.getMonth(), 1); }
   await drawMonth();
   const dups = list.filter(e => e.id.startsWith("rp2-") && dupOf(e, posted)).length;
@@ -489,7 +502,7 @@ const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0
 export async function openPlanner(prefill) {
   h.show("plan");
   if (!month) { const d = new Date(); month = new Date(d.getFullYear(), d.getMonth(), 1); }
-  if (((await h.kvGet("planVer")) || 0) < 14) await loadReady(true);
+  if (((await h.kvGet("planVer")) || 0) < 15) await loadReady(true);
   await catchUp();
   $("postedList").value = (await h.kvGet("posted")) || "";
   await drawMonth();

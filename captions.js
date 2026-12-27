@@ -2,6 +2,8 @@
 // Gefühl vor Erklärung. Immer „du“. Oséa-Bogen: Davor (ehrlicher Moment aus ihrem Alltag) → Auf der Liege (was ich tue, was du spürst,
 // mit dem Maderotherapie-Satz) → Danach (wie du aufstehst). Mindestens ein Satz zu Ankommen, Spüren oder Loslassen.
 // Ein Satz, der hängen bleibt, gegen Ende. Keine Ratgeber-Einstiege. Danach hängt die App den festen Abschluss und die Keywords an.
+import { MP } from "./captions-master.js";
+import { MASTER_END, MASTER_END_EVENT, MASTER_END_GRUSS } from "./master.js";
 export const M = "Mit den Werkzeugen der Maderotherapie gestalte ich meine eigene, auf dich abgestimmte Behandlung.";
 
 // Text auf dem Video: ein ganzer, fühlbarer Satz in Ich- oder Du-Form, der den Hook weiterführt.
@@ -1431,7 +1433,15 @@ Wenn du ganz klein anfangen magst, kommentiere ANKOMMEN, und ich schicke dir mei
 };
 
 // Fertige Caption: Text + fester Abschluss + Keywords. Hashtags nur, wenn in den Einstellungen eingeschaltet.
+// Master-Prompt (27.12.): neu geschriebene Captions ersetzen die alten. Dritter Wert = Art des Schlusses.
+for (const [d, x] of Object.entries(MP)) { CAPS[d] = [x.kw, x.cap, x.t]; if (x.on) ONSCREEN[d] = x.on; }
+function endFor(kind, end) {
+  const e = String(end || MASTER_END);
+  if (kind === "gruss") return MASTER_END_GRUSS;
+  if (kind === "event") return e.trim() === MASTER_END.trim() ? MASTER_END_EVENT : e.split("\n\n").filter(p => !/ersten Schritt/i.test(p)).join("\n\n");
+  return e;
+}
 export function fullCaption(date, end, tags) {
   const x = CAPS[date]; if (!x) return "";
-  return [x[1], end, x[0], tags].map(s => String(s || "").trim()).filter(Boolean).join("\n\n");
+  return [x[1], endFor(x[2], end), x[0], tags].map(s => String(s || "").trim()).filter(Boolean).join("\n\n");
 }
