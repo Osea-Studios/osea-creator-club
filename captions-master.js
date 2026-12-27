@@ -146,17 +146,17 @@ export const NP = [
 "cap": "Du hast schon so oft überlegt, mir zu schreiben.\nUnd jedes Mal kommt dieser eine Gedanke dazwischen.\nDass du dich hinlegen müsstest, so wie du bist.\nMit dem Bauch, den du sonst unter weiten Pullovern versteckst.\nMit den Oberschenkeln, die du im Sommer lieber nicht zeigst.\nUnd mit diesem Gefühl, dass alle anderen Frauen irgendwie anders aussehen als du.\n\nIch möchte dir etwas erzählen, das ich jeden Tag erlebe.\nDiese eine Stelle, die du an dir nicht magst, ist oft schon vergessen, sobald du liegst.\n\nDu bekommst bei mir eine Decke, und ich lege immer nur die Stelle frei, an der ich gerade arbeite.\nDann beginne ich mit meinen Tools aus Holz, ganz langsam.\nIch schaue dabei nicht auf deinen Körper, um ihn zu bewerten.\nIch spüre über das Holz dein Gewebe: wo es festhält, wo die Lymphe stockt, wo es endlich nachgibt.\nUnd irgendwann merke ich, wie dein Nervensystem aufhört aufzupassen.\nDein Bauch wird ruhig, dein Atem wird lang, und du denkst nicht mehr darüber nach, wie du aussiehst.\nDu fühlst nur noch.\n\nWenn du danach aufstehst, ist da etwas anders.\nDu ziehst deinen Pullover über und merkst, dass du deinen Bauch gar nicht mehr einziehst.\n\nDein Körper muss nicht anders werden, um gut behandelt zu werden.\nEr darf genau so zu mir kommen, wie er heute ist. Und das ist genug."
 },
 {
-"t": "std",
-"kw": "MADEROTHERAPIE MAINZ · ERSTE BEHANDLUNG · VERTRAUEN · NERVENSYSTEM · ANKOMMEN",
-"hook": "",
-"on": "",
-"cap": "Beim ersten Mal liegst du ganz still und hältst dich an der Decke fest.\nDu weißt nicht, was kommt, und dein Körper weiß es auch nicht.\nUnd das ist völlig in Ordnung.\n\nIch spüre diese Vorsicht sofort, wenn mein erstes Holz über dein Gewebe gleitet.\nEs wartet ab, es hält fest, als würde es erst einmal schauen wollen, ob es hier sicher ist.\nDarum gehe ich beim ersten Mal langsamer, als du denkst, und lasse deinem Nervensystem Zeit.\n\nBeim zweiten Mal kommst du schon anders durch die Tür.\nDu weißt, wo du deine Tasche hinlegst, wie sich die Liege anfühlt, wie meine Hände sind.\nUnd dein Körper erinnert sich. Dein Gewebe gibt früher nach, die Lymphe fließt leichter, und dein Atem wird viel früher tief.\n\nUnd irgendwann kenne ich deine Stellen.\nDie Stelle am Oberschenkel, die immer zuerst festhält.\nDen Bauch, der an manchen Tagen sofort loslässt und an anderen Zeit braucht.\nDu lässt los, noch bevor ich richtig begonnen habe.\n\nDarum empfehle ich am Anfang ein paar Termine in ruhigem Abstand.\nNicht als Pflicht.\nSondern damit dein Körper lernen darf, dass er hier nichts festhalten muss.\n\nWie viele Termine zu dir passen, schauen wir gemeinsam an. 🤍",
 "date": "2027-01-07",
+"t": "std",
+"kw": "MADEROTHERAPIE MAINZ · ANKOMMEN · SICHERHEIT · NERVENSYSTEM · LOSLASSEN",
 "kind": "Karussell",
 "fmt": "car",
 "fixed": false,
-"car": "r2-dritte",
-"title": "Erstes, zweites, drittes Mal auf meiner Liege"
+"car": "r2-mitbringen",
+"title": "Was du zu mir mitbringen darfst",
+"hook": "",
+"on": "",
+"cap": "Vielleicht hast du schon einen Termin im Kopf und denkst: Erst wenn es mir besser geht.\nWenn ich ausgeschlafen bin, wenn ich nicht so gereizt bin, wenn ich mich wieder ein bisschen wohler in meinem Körper fühle.\n\nIch möchte dir heute etwas anderes sagen.\nDu musst nicht erst in Ordnung kommen, um zu mir zu kommen.\nDu darfst deine Müdigkeit mitbringen, deine schlechte Laune, deinen vollen Kopf und auch die Tränen, die du seit Tagen runterschluckst.\n\nWenn du dann auf meiner Liege liegst, beginne ich langsam mit meinen Tools aus Holz.\nIch spüre, wo dein Gewebe heute festhält, und gebe ihm Zeit, bis es nachgibt und die Lymphe wieder fließen darf.\nDein Nervensystem merkt nach und nach, dass es hier nichts verstecken muss.\nUnd genau dann wird dein Atem tief.\n\nDanach gehst du nicht als eine andere Frau.\nDu gehst als du, nur leichter.\n\nIn diesem Karussell findest du alles, was du bei mir mitbringen darfst.\nWelches davon trägst du gerade mit dir herum? 🤍"
 },
 {
 "date": "2027-01-08",
@@ -174,15 +174,15 @@ export const NP = [
 {
 "date": "2027-01-09",
 "t": "std",
-"kw": "SELBSTFÜRSORGE · LYMPHE · ERSCHÖPFUNG · SPÜREN · MADEROTHERAPIE MAINZ",
+"kw": "SELBSTFÜRSORGE · NERVENSYSTEM · ERSCHÖPFUNG · ANKOMMEN · MADEROTHERAPIE MAINZ",
 "kind": "Reel",
 "fmt": "clip",
 "fixed": false,
 "car": "",
-"title": "17 Uhr, erstes Glas Wasser",
-"hook": "17 Uhr. Und du merkst erst jetzt, dass du heute außer Kaffee nichts getrunken hast.",
-"on": "Dein Körper hat den ganzen Tag gewartet.\nGanz still.",
-"cap": "Deinen Kaffee hast du heute Morgen im Stehen getrunken, den zweiten irgendwann am Vormittag, halb kalt.\nUnd dann vergeht der Tag zwischen Terminen, Einkauf und Abholen,\nbis du um fünf in der Küche stehst und plötzlich merkst, wie trocken dein Mund ist.\nDein Kopf brummt, deine Finger sind dick, und deine Beine fühlen sich an, als würden sie nicht zu dir gehören.\n\nDu hast an alle gedacht.\nAn die Trinkflasche deines Kindes, an das Essen für heute Abend, an den Geburtstag deiner Freundin.\nNur an dich nicht.\n\nWenn du so auf meiner Liege liegst, spüre ich das sofort im Gewebe.\nEs fühlt sich zäh an, ein bisschen stumpf, als würde dort nichts mehr fließen.\nDann nehme ich das gewölbte Holz und gleite ganz langsam von den Knöcheln aufwärts.\nDie Behandlung ist spürbar, besonders an den Waden, und genau dort lasse ich mir Zeit.\nIch spüre, wie die Lymphe wieder in Bewegung kommt und dein Gewebe unter dem Holz nachgibt.\nUnd dein Nervensystem, das den ganzen Tag funktioniert hat, darf für eine Stunde einfach nichts tun.\n\nDanach stelle ich dir ein großes Glas Wasser hin.\nUnd oft merkst du erst dann, wie durstig du eigentlich warst.\n\nVielleicht beginnt gut zu dir sein nicht mit etwas Großem.\nSondern mit einem Glas Wasser, das du heute ganz bewusst nur für dich trinkst."
+"title": "Noch kurz im Auto sitzen bleiben",
+"hook": "Du parkst vor deiner Haustür. Und bleibst einfach noch ein bisschen im Auto sitzen.",
+"on": "Noch nicht reingehen.\nNur kurz bei dir sein.",
+"cap": "Der Motor ist aus, die Einkäufe stehen auf dem Rücksitz.\nDurch das Fenster siehst du schon das Licht in der Küche, und du weißt genau, was dich gleich erwartet.\nUnd trotzdem bleibst du noch sitzen, die Hände im Schoß, und schaust einfach geradeaus.\n\nDiese paar Minuten im Auto sind für viele von uns die einzige Ruhe am ganzen Tag.\nNiemand ruft, niemand fragt, niemand braucht etwas von dir.\nDein Nervensystem nutzt diese kleine Lücke, um kurz Luft zu holen, bevor es weitergeht.\nUnd vielleicht merkst du genau dann, wie fest dein Bauch ist und wie schwer deine Beine im Fußraum stehen.\n\nAuf meiner Liege bekommst du eine ganze Stunde von diesem Gefühl.\nIch beginne langsam an deinen Beinen, mit dem gewölbten Holz, in langen, gleichmäßigen Bahnen.\nIch spüre, wo dein Gewebe festhält, und bleibe dort, bis es nachgibt und die Lymphe wieder in Bewegung kommt.\nDann gehe ich zu deinem Bauch, ganz ruhig, in kleinen Kreisen,\nund irgendwann ist dein Atem so tief, dass ich weiß: Jetzt musst du gerade nirgendwo hin.\n\nDanach steigst du ins Auto und fährst nach Hause.\nUnd vielleicht gehst du diesmal ohne Umweg direkt rein, weil du die Pause schon in dir hast.\n\nVielleicht sind diese Minuten im Auto kein Zeichen, dass du zu wenig schaffst.\nSondern ein Zeichen, dass dein Körper sich nach Ruhe sehnt."
 },
 {
 "date": "2027-01-10",
@@ -194,7 +194,7 @@ export const NP = [
 "car": "",
 "title": "Sevda schreibt dir · an die stille Mitleserin",
 "hook": "Ein Brief an die Frau, die mir schon lange folgt und noch nie etwas geschrieben hat.",
-"on": "Ich sehe dich,\nauch wenn du nur still mitliest.",
+"on": "Auch wenn du nie schreibst:\nDu bist hier willkommen.",
 "cap": "Liebe du,\n\nvielleicht liest du gerade abends im Bett, das Handy ganz nah am Gesicht, damit niemand neben dir wach wird.\nDu folgst mir schon eine Weile.\nDu schaust dir meine Videos an, liest die Captions bis zum letzten Satz,\nund manchmal denkst du ganz leise: Das bin ja ich.\n\nUnd dann legst du das Handy weg.\nWeil gerade kein guter Zeitpunkt ist.\nWeil du nicht weißt, was du schreiben sollst.\nWeil es sich komisch anfühlt, einer fremden Frau zu sagen, dass du dich selbst kaum noch spürst.\n\nIch möchte dir sagen: Ich verstehe das.\nUnd du musst heute nichts entscheiden.\n\nAber ich wünsche dir, dass du irgendwann diesen einen Moment erlebst.\nDu liegst auf meiner Liege, die Decke über dir, und meine Tools aus Holz gleiten langsam über deine Beine.\nIch spüre, wie dein Gewebe am Anfang noch festhält, dann ganz allmählich nachgibt und die Lymphe wieder in Bewegung kommt.\nUnd irgendwann merkst du, wie dein Nervensystem zum ersten Mal seit Langem einfach loslässt.\nWie dein Atem tiefer wird, ohne dass du etwas dafür tun musst.\nWie du nicht mehr funktionierst, sondern einfach da bist.\n\nBis dahin freue ich mich über jedes stille Herz, das du mir hier lässt.\nIch sehe sie alle.\n\nVon Herzen,\ndeine Sevda 🤍"
 },
 {
@@ -233,7 +233,7 @@ export const NP = [
 "car": "",
 "title": "Es ist das fehlende Licht",
 "hook": "Es ist nicht nur der Januar. Es ist das fehlende Licht.",
-"on": "Du bist nicht träge.\nDir fehlt die Sonne.",
+"on": "Dein Körper vermisst das Licht.\nUnd er zeigt es dir.",
 "cap": "Du stehst im Dunkeln auf und fährst im Dunkeln nach Hause.\nDazwischen ein Himmel, der den ganzen Tag gleich grau bleibt.\nUnd irgendwann fragst du dich, warum du so wenig Lust hast, warum alles so mühsam ist,\nund warum du um acht schon auf dem Sofa einschläfst.\n\nDein Körper ist kein Uhrwerk.\nEr reagiert auf Licht, und wenn es über Wochen fehlt, wird alles ein bisschen langsamer.\nAuch dein Nervensystem. Du bist schneller müde, schneller gereizt, und du hast das Gefühl, dich durch Watte zu bewegen.\n\nDie Sonne kann ich dir auf meiner Liege nicht zurückgeben.\nAber ich kann dir eine Stunde schenken, in der dein Körper wieder in Bewegung kommt, ohne dass du dich bewegen musst.\nIch beginne am Rücken, mit dem breiten Holz, in langen Bahnen links und rechts der Wirbelsäule.\nDu spürst, wie es zieht und dann warm wird.\nUnd ich spüre, wie dein Gewebe unter dem Holz von Bahn zu Bahn ein bisschen mehr nachgibt.\nSpäter an den Beinen kommt die Lymphe ins Fließen,\nund irgendwann ist dein Atem so ruhig, dass ich weiß: Jetzt hat dein Nervensystem aufgehört, gegen den grauen Tag anzukämpfen.\n\nDanach sitzt du vielleicht noch eine Weile auf der Liege und blinzelst.\nNicht aufgekratzt, sondern klar. Wie nach einem langen, guten Schlaf.\n\nVielleicht musst du in diesen Wochen nicht mehr schaffen als sonst.\nVielleicht darfst du einfach gut mit dir sein, bis das Licht zurückkommt."
 },
 {
@@ -330,15 +330,15 @@ export const NP = [
 {
 "date": "2027-01-21",
 "t": "std",
-"kw": "MADEROTHERAPIE MAINZ · ERSTE BEHANDLUNG · VERTRAUEN · ANKOMMEN · NERVENSYSTEM",
-"kind": "Karussell",
-"fmt": "car",
+"kw": "MADEROTHERAPIE MAINZ · GEWEBE · VERTRAUEN · NERVENSYSTEM · LOSLASSEN",
+"kind": "Reel",
+"fmt": "th",
 "fixed": false,
-"car": "r2-faq",
-"title": "Was ziehe ich an? Und 5 andere Fragen",
-"hook": "",
-"on": "",
-"cap": "Vor dem ersten Termin kreisen vielleicht auch bei dir die gleichen Fragen im Kopf.\nOft schon Tage vorher, abends im Bett, wenn es ruhig wird.\nWas ziehe ich an? Muss ich reden? Und was, wenn es mir zu viel wird?\n\nIch verstehe das so gut.\nDu gehst zu einer Frau, die du noch nicht kennst,\nund legst dich mit deinem ganzen Körper in ihre Hände.\n\nDarum nehme ich mir am Anfang Zeit für dich.\nWir reden in Ruhe, du machst es dir so bequem, wie es sich für dich gut anfühlt, und bekommst eine Decke.\nErst wenn du liegst und dein Atem ruhiger wird, beginne ich mit meinen Tools aus Holz.\nIch spüre, wie dein Gewebe auf den Rhythmus antwortet und die Lymphe in Bewegung kommt, und passe mich an, so wie dein Nervensystem mitkommt.\nDie Behandlung ist spürbar, und du kannst jederzeit sagen, wenn du etwas anders brauchst.\n\nDie meisten Fragen lösen sich auf, sobald du einmal da warst.\nFür alle anderen habe ich dir hier meine ehrlichen Antworten aufgeschrieben.\n\nWelche Frage hast du dich bisher nicht getraut zu stellen? 🤍"
+"car": "",
+"title": "Langsamer statt kräftiger",
+"hook": "Warum ich an deinen festesten Stellen langsamer werde. Und nicht kräftiger.",
+"on": "Dein Gewebe öffnet sich,\nwenn es sich sicher fühlt.",
+"cap": "Vielleicht kennst du das von einer Massage.\nDa ist diese eine harte Stelle, und je fester jemand arbeitet, desto mehr spannst du dich an.\nDu hältst die Luft an, ballst die Hände und wartest nur darauf, dass es vorbei ist.\n\nDein Körper macht das nicht, um dich zu ärgern.\nWenn dein Nervensystem etwas als zu viel empfindet, schützt es dich.\nDann hält dein Gewebe noch fester, statt loszulassen.\n\nDarum werde ich an genau diesen Stellen langsamer.\nIch gleite mit meinen Tools aus Holz immer wieder über dieselbe Stelle, im gleichen ruhigen Rhythmus.\nDie Behandlung bleibt spürbar, und das gehört dazu.\nAber dein Gewebe bekommt Zeit, sich an das Holz zu gewöhnen.\nUnd irgendwann spüre ich diesen kleinen Moment, in dem es nachgibt und die Lymphe wieder fließen darf.\nDein Atem wird tiefer, und dein Nervensystem merkt, dass es nicht mehr aufpassen muss.\n\nDanach liegst du da und merkst, dass die harte Stelle gar nicht mehr so hart ist.\nNicht, weil ich gegen sie gearbeitet habe, sondern weil sie endlich loslassen durfte.\n\nVielleicht gilt das nicht nur für dein Gewebe.\nVielleicht darf auch in deinem Alltag manches langsamer gehen, damit es sich lösen kann."
 },
 {
 "date": "2027-01-22",
@@ -389,7 +389,7 @@ export const NP = [
 "car": "",
 "title": "Morgens kommt dein Rücken nicht mit",
 "hook": "Du stehst morgens auf und brauchst ein paar Schritte, bis dein Rücken mitkommt.",
-"on": "Dein Rücken trägt dich jeden Tag.\nHeute darf er getragen werden.",
+"on": "Die ersten Schritte am Morgen\ndürfen leichter werden.",
 "cap": "Der Wecker klingelt, du setzt dich auf die Bettkante und bleibst einen Moment sitzen.\nDie ersten Schritte ins Bad sind steif und ein bisschen gebückt.\nDu hältst dich am Waschbecken fest, während du dir die Zähne putzt,\nund erst nach dem Kaffee fühlt sich dein Rücken wieder halbwegs an wie deiner.\n\nDu hast dich so daran gewöhnt, dass du es gar nicht mehr erwähnst.\nAber dein Körper erzählt dir damit jeden Morgen, wie wenig er sich nachts erholt hat.\nWenn dein Nervensystem nie ganz zur Ruhe kommt, hält dein Rücken auch im Schlaf weiter fest.\n\nWenn du auf meiner Liege liegst, beginne ich an deinem unteren Rücken.\nMit dem breiten Holz, ganz flächig, damit dein Körper sich erst einmal an mich gewöhnen kann.\nDann werde ich genauer und gleite in kleinen Bahnen an den Muskeln neben der Wirbelsäule entlang.\nAn manchen Stellen spürst du das sehr deutlich, und an genau diesen Stellen bleibe ich.\nIch spüre, wie dein Gewebe unter dem Holz warm wird und nachgibt und die Lymphe wieder in Bewegung kommt.\nUnd irgendwann sinkt dein ganzer Rücken in die Liege, als hätte er nur darauf gewartet, endlich abgeben zu dürfen.\n\nWenn du danach aufstehst, richtest du dich auf, ohne darüber nachzudenken.\nUnd am nächsten Morgen merkst du vielleicht, dass die ersten Schritte ein kleines bisschen leichter sind.\n\nVielleicht beginnt ein guter Morgen gar nicht mit dem Wecker.\nSondern mit einem Körper, der sich nachts endlich sicher fühlen darf."
 },
 {
@@ -403,7 +403,7 @@ export const NP = [
 "title": "So beginne ich an deinem Bauch",
 "hook": "So beginne ich an deinem Bauch. Ganz ohne Eile.",
 "on": "Dein Bauch bestimmt das Tempo.\nNicht ich.",
-"cap": "Dein Bauch ist vielleicht die Stelle, an die du am liebsten gar nicht denkst.\nDu ziehst ihn ein, wenn du in den Spiegel schaust.\nDu hältst ihn fest, wenn du dich sorgst.\nUnd abends, wenn du endlich liegst, ist er hart oder aufgebläht, und du weißt gar nicht genau, warum.\n\nDarum beginne ich dort nie schnell.\nErst lege ich meine flache Hand auf deinen Bauch, über die Decke, und warte.\nIch warte, bis er sich unter meiner Hand ein kleines bisschen hebt.\nDann nehme ich das runde Holz und ziehe langsame Kreise, im Uhrzeigersinn, immer wieder.\nDu spürst das, und an manchen Stellen hältst du vielleicht kurz die Luft an.\nGenau dort werde ich noch langsamer und bleibe, bis dein Gewebe von selbst nachgibt.\n\nUnd dann kommt dieser Moment, den ich so liebe.\nDein Bauch gluckert leise, die Lymphe kommt in Bewegung,\nund dein Atem rutscht von der Brust ganz nach unten, bis tief in den Bauch.\nDein Nervensystem hat verstanden, dass es hier nichts mehr festhalten muss.\nManchmal löst sich mit der Spannung auch etwas, das schon sehr lange da war, und eine Träne läuft zur Seite.\n\nDanach liegt deine Hand von allein auf deinem Bauch.\nEr ist ruhig, weit und warm, wie ein Ort, an dem du wieder atmen kannst.\n\nDein Bauch trägt so viel für dich.\nVielleicht darf er heute einmal getragen werden."
+"cap": "Dein Bauch ist vielleicht die Stelle, an die du am liebsten gar nicht denkst.\nDu ziehst ihn ein, wenn du in den Spiegel schaust.\nDu hältst ihn fest, wenn du dich sorgst.\nUnd abends, wenn du endlich liegst, ist er hart oder aufgebläht, und du weißt gar nicht genau, warum.\n\nDarum beginne ich dort nie schnell.\nErst lege ich meine flache Hand auf deinen Bauch, über die Decke, und warte.\nIch warte, bis er sich unter meiner Hand ein kleines bisschen hebt.\nDann nehme ich das runde Holz und ziehe langsame Kreise, im Uhrzeigersinn, immer wieder.\nDu spürst das, und an manchen Stellen hältst du vielleicht kurz die Luft an.\nGenau dort werde ich noch langsamer und bleibe, bis dein Gewebe von selbst nachgibt.\n\nUnd dann kommt dieser Moment, den ich so liebe.\nDein Bauch gluckert leise, die Lymphe kommt in Bewegung,\nund dein Atem rutscht von der Brust ganz nach unten, bis tief in den Bauch.\nDein Nervensystem hat verstanden, dass es hier nichts mehr festhalten muss.\nManchmal löst sich mit der Spannung auch etwas, das schon sehr lange da war, und eine Träne läuft zur Seite.\n\nDanach liegt deine Hand von allein auf deinem Bauch.\nEr ist ruhig, weit und warm, wie ein Ort, an dem du wieder atmen kannst.\n\nDein Bauch hält so viel für dich fest.\nVielleicht darf er heute einmal loslassen."
 },
 {
 "date": "2027-01-27",
@@ -416,7 +416,7 @@ export const NP = [
 "title": "Würdest du so mit deiner Freundin reden?",
 "hook": "Würdest du so mit deiner besten Freundin reden?",
 "on": "Sprich mit dir\nwie mit ihr.",
-"cap": "„Stell dich nicht so an.“\n„Andere schaffen das doch auch.“\n„Jetzt reiß dich mal zusammen.“\nDas sagst du zu dir, wenn du morgens müde in den Spiegel schaust.\nUnd dann stell dir vor, deine beste Freundin säße dir gegenüber, mit genau diesen müden Augen.\nWürdest du ihr das sagen?\n\nWahrscheinlich würdest du sie in den Arm nehmen.\nIhr einen Tee machen, ihr die Decke geben und sagen: Ruh dich aus.\n\nDein Körper hört jedes Wort, das du zu dir sagst.\nDein Nervensystem bleibt angespannt, weil es nie die Erlaubnis bekommt, schwach sein zu dürfen.\nUnd irgendwann sitzt diese Strenge im Rücken, im festen Bauch, in Beinen, die nie zur Ruhe kommen.\n\nAuf meiner Liege spüre ich das manchmal ganz deutlich.\nWenn ich mit meinen Tools aus Holz über dein Gewebe gehe, ist da diese Festigkeit, als würde dein Körper sich immer noch zusammenreißen.\nIch werde dann nicht kräftiger, sondern langsamer.\nIch bleibe, warte und gleite immer wieder über dieselbe Stelle, bis sie nachgibt.\nUnd dann, oft ganz plötzlich, lässt dein Körper los.\nDie Lymphe fließt, der Atem wird tief, und manchmal kommen Tränen, die du gar nicht erwartet hast.\n\nDanach bist du ein kleines bisschen freundlicher mit dir.\nNicht, weil ich es dir gesagt habe, sondern weil dein Körper gespürt hat, wie sich Freundlichkeit anfühlt.\n\nVielleicht darfst du heute einmal so mit dir sprechen wie mit ihr.\nLeise, liebevoll und ohne Bedingung."
+"cap": "„Stell dich nicht so an.“\n„Andere schaffen das doch auch.“\n„Jetzt reiß dich mal zusammen.“\nDas sagst du zu dir, wenn du morgens müde in den Spiegel schaust.\nUnd dann stell dir vor, deine beste Freundin säße dir gegenüber, mit genau diesen müden Augen.\nWürdest du ihr das sagen?\n\nWahrscheinlich würdest du sie in den Arm nehmen.\nIhr einen Tee machen, ihr die Decke geben und sagen: Ruh dich aus.\n\nDein Körper hört jedes Wort, das du zu dir sagst.\nDein Nervensystem bleibt angespannt, weil es nie die Erlaubnis bekommt, schwach sein zu dürfen.\nUnd irgendwann sitzt diese Strenge im Rücken, im festen Bauch, in Beinen, die nie zur Ruhe kommen.\n\nAuf meiner Liege spüre ich das manchmal ganz deutlich.\nWenn ich mit meinen Tools aus Holz über dein Gewebe gehe, ist da diese Festigkeit, als würde dein Körper sich immer noch zusammenreißen.\nIch bleibe dann einfach ruhig bei dir.\nIch bleibe, warte und gleite immer wieder über dieselbe Stelle, bis sie nachgibt.\nUnd dann, oft ganz plötzlich, lässt dein Körper los.\nDie Lymphe fließt, der Atem wird tief, und manchmal kommen Tränen, die du gar nicht erwartet hast.\n\nDanach bist du ein kleines bisschen freundlicher mit dir.\nNicht, weil ich es dir gesagt habe, sondern weil dein Körper gespürt hat, wie sich Freundlichkeit anfühlt.\n\nVielleicht darfst du heute einmal so mit dir sprechen wie mit ihr.\nLeise, liebevoll und ohne Bedingung."
 },
 {
 "date": "2027-01-28",
@@ -525,15 +525,15 @@ export const NP = [
 {
 "date": "2027-02-05",
 "t": "std",
-"kw": "NERVENSYSTEM · ATMUNG · LOSLASSEN · MADEROTHERAPIE MAINZ · GEWEBE",
+"kw": "NERVENSYSTEM · ABENDRITUAL · LOSLASSEN · MADEROTHERAPIE MAINZ · ANKOMMEN",
 "kind": "Reel",
 "fmt": "th",
 "fixed": false,
 "car": "",
-"title": "Warum ich dich so oft ausatmen lasse",
-"hook": "Warum ich dich auf meiner Liege immer wieder ausatmen lasse.",
-"on": "Mit jedem Ausatmen\nlässt du ein Stück mehr los.",
-"cap": "Manchmal sage ich während der Behandlung nur zwei Worte, ganz leise: Atme aus.\nUnd dann passiert fast immer dasselbe.\nDu atmest aus, und erst dabei merkst du, wie lange du die Luft angehalten hast.\n\nWir halten so oft den Atem an, ohne es zu merken.\nBeim Lesen einer Nachricht. Beim Warten. Wenn jemand laut wird.\nUnd dein Nervensystem nimmt das als Zeichen: Pass auf, es könnte etwas passieren.\n\nDas lange Ausatmen sagt ihm das Gegenteil.\nEs sagt: Du bist sicher. Du darfst herunterfahren.\nUnd dein Körper hört darauf, oft viel schneller, als du denkst.\n\nIch spüre das direkt unter meinem Holz.\nWährend ich in ruhigen Kreisen über deinen Bauch gleite oder in langen Bahnen über deinen Rücken,\ngibt dein Gewebe mit jedem langen Ausatmen ein kleines bisschen mehr nach.\nDie Lymphe kommt in Bewegung, und manchmal löst sich mit dem Atem auch etwas, das du lange gehalten hast.\nEin Seufzen, ein kleines Lachen, manchmal eine Träne.\n\nAm Ende muss ich nichts mehr sagen.\nDein Atem geht von ganz allein tief, und du liegst so ruhig da, dass ich die Decke ganz leise zurechtziehe.\n\nVielleicht ist Loslassen gar nicht so schwer, wie du denkst.\nVielleicht beginnt es mit einem einzigen Ausatmen. Gleich jetzt."
+"title": "Zu helles Licht am Abend",
+"hook": "Es ist neun Uhr abends. Und bei dir ist es noch so hell wie im Büro.",
+"on": "Mach das große Licht aus.\nDein Körper versteht das sofort.",
+"cap": "Die Deckenlampe brennt, der Fernseher läuft, und das Handy leuchtet in deiner Hand.\nEigentlich ist der Tag längst vorbei, aber dein Körper fühlt sich an, als wäre es noch Nachmittag.\nUnd du wunderst dich, warum du innerlich noch so wach und unruhig bist.\n\nDein Nervensystem richtet sich viel mehr nach Licht, als du denkst.\nHelles Licht am Abend sagt ihm: Es ist noch Tag, bleib wach, pass auf.\nGedämpftes, warmes Licht sagt ihm das Gegenteil.\n\nBei mir im Studio ist das Licht immer gedämpft.\nWenn du auf meiner Liege liegst, sind da nur ein paar warme Lampen und die leise Musik.\nIch beginne an deinem Rücken mit dem breiten Holz, in langen, ruhigen Bahnen,\nund spüre, wie dein Gewebe von Bahn zu Bahn ein bisschen mehr nachgibt.\nAn den Beinen kommt die Lymphe in Bewegung, und irgendwann wird dein Atem so ruhig,\ndass ich merke, wie dein Nervensystem den Tag endlich hinter sich lässt.\n\nDanach fühlst du dich, als wäre es schon spät am Abend, auch wenn es erst Nachmittag ist.\nGanz ruhig und ganz bei dir.\n\nVielleicht probierst du heute Abend etwas Kleines.\nMach das große Licht aus, zünde eine Kerze an und schau, was dein Körper dir dann sagt."
 },
 {
 "date": "2027-02-06",
@@ -545,7 +545,7 @@ export const NP = [
 "car": "",
 "title": "Wochenende verschlafen",
 "hook": "Du freust dich die ganze Woche aufs Wochenende. Und dann verschläfst du es.",
-"on": "Du bist nicht faul.\nDu bist erschöpft.",
+"on": "Dein Körper holt sich,\nwas die Woche ihm genommen hat.",
 "cap": "Die ganze Woche hast du dich auf heute gefreut.\nAusschlafen, mit einer Freundin frühstücken, vielleicht endlich mal wieder spazieren gehen.\nUnd jetzt ist es halb zwölf, du liegst immer noch im Bett, und dein Körper fühlt sich an wie aus Blei.\nUnd schon meldet sich dieser Gedanke: Du verschwendest deinen freien Tag.\n\nDu verschwendest gar nichts.\nDein Körper holt sich nur, was er die ganze Woche nicht bekommen hat.\nSolange du funktionieren musstest, hat dein Nervensystem durchgehalten, Tag für Tag.\nUnd am Wochenende bricht diese Spannung weg, und übrig bleibt eine tiefe, schwere Müdigkeit.\n\nAuf meiner Liege spüre ich diese Müdigkeit oft im Gewebe.\nEs fühlt sich schwer an und gleichzeitig fest, als hätte es keine Kraft mehr, um loszulassen.\nIch arbeite dann besonders langsam, mit dem gewölbten Holz in langen Bahnen über deine Beine,\nund spüre, wie die Lymphe nach und nach wieder in Bewegung kommt.\nDein Nervensystem darf richtig herunterfahren.\nNicht erschöpft zusammensacken, sondern wirklich zur Ruhe kommen.\n\nDanach bist du vielleicht müde, und das ist in Ordnung.\nAber es ist eine andere Müdigkeit. Eine, nach der du am nächsten Morgen aufwachst und dich wieder spürst.\n\nVielleicht brauchst du gar nicht mehr Wochenende.\nSondern eine Woche, in der dein Körper schon zwischendurch loslassen darf."
 },
 {
@@ -585,7 +585,7 @@ export const NP = [
 "title": "Valentinstag ist nicht nur für Paare",
 "hook": "Valentinstag ist nicht nur für Paare.",
 "on": "Schenk einer Frau eine Stunde,\nin der sie einfach sein darf.",
-"cap": "Denk einmal an die Frau in deinem Leben, die immer für alle da ist.\nDeine Mama, die jeden Sonntag kocht und nie sitzen bleibt.\nDeine Schwester, die zwischen Job und Kindern kaum Luft holt.\nDeine beste Freundin, die dir immer zuhört und selbst nie etwas erzählt.\n\nSie würde sich selbst nie einen Termin bei mir buchen.\nWeil immer etwas anderes wichtiger ist.\n\nZum Valentinstag kannst du ihr eine Stunde schenken, die man nicht auspacken kann.\nEine Stunde auf meiner Liege.\n\nIch weiß schon, wie sie kommen wird.\nEin bisschen unsicher, mit vollem Kopf, mit Beinen, die den ganzen Winter getragen haben.\nUnd dann lege ich ihr die Decke über, beginne mit meinen Tools aus Holz an ihren Füßen\nund spüre, wo ihr Gewebe festhält und wo die Lymphe gestaut ist.\nGanz langsam, bis ihr Nervensystem herunterfährt und ihr Atem tiefer wird.\n\nWenn sie danach aufsteht, wird sie sich leichter fühlen.\nUnd sie wird wissen, dass jemand an sie gedacht hat, ohne dass sie darum bitten musste.\n\nGutscheine bekommst du ganz einfach per Nachricht bei mir. 🤍"
+"cap": "Denk einmal an die Frau in deinem Leben, die immer für alle da ist.\nDeine Mama, die jeden Sonntag kocht und nie sitzen bleibt.\nDeine Schwester, die zwischen Job und Kindern kaum Luft holt.\nDeine beste Freundin, die dir immer zuhört und selbst nie etwas erzählt.\n\nSie hört dir zu, kocht für alle und fragt jeden, wie es ihm geht.\nNur sie selbst fragt dabei kaum jemand.\n\nZum Valentinstag kannst du ihr eine Stunde schenken, die man nicht auspacken kann.\nEine Stunde auf meiner Liege.\n\nIch weiß schon, wie sie kommen wird.\nEin bisschen unsicher, mit vollem Kopf, mit Beinen, die den ganzen Winter getragen haben.\nUnd dann lege ich ihr die Decke über, beginne mit meinen Tools aus Holz an ihren Füßen\nund spüre, wo ihr Gewebe festhält und wo die Lymphe gestaut ist.\nGanz langsam, bis ihr Nervensystem herunterfährt und ihr Atem tiefer wird.\n\nWenn sie danach aufsteht, wird sie sich leichter fühlen.\nUnd sie wird wissen, dass jemand an sie gedacht hat, ohne dass sie darum bitten musste.\n\nGutscheine bekommst du ganz einfach per Nachricht bei mir. 🤍"
 },
 {
 "date": "2027-02-10",
@@ -637,7 +637,7 @@ export const NP = [
 "title": "Du lachst, und dein Bauch ist fest",
 "hook": "Du lachst laut. Und merkst dabei, wie fest dein Bauch eigentlich ist.",
 "on": "Dein Bauch hält mehr fest,\nals du denkst.",
-"cap": "Ein Abend mit deinen Freundinnen, endlich mal wieder.\nIhr sitzt am Küchentisch, erzählt euch Geschichten von früher und lacht, bis euch die Tränen kommen.\nUnd plötzlich spürst du es, mitten im Lachen.\nDein Bauch ist ganz hart. Als hätte er den ganzen Tag, die ganze Woche, vielleicht das ganze Jahr festgehalten.\n\nSo vieles landet bei Frauen im Bauch.\nDie Sorge um die Kinder, der Ärger, den du runterschluckst, der Zyklus, der jeden Monat kommt.\nUnd irgendwann ist diese Spannung so normal, dass du sie nur noch in solchen Momenten bemerkst.\n\nAuf meiner Liege beginne ich am Bauch immer besonders langsam.\nIch gleite mit dem runden Holz erst ganz außen entlang, unter den Rippen und an den Seiten,\nund erst später in weiten Kreisen um deinen Bauchnabel.\nDu spürst das, an manchen Stellen mehr, und dort werde ich noch ruhiger.\nIch spüre, wie dein Gewebe nach und nach nachgibt und die Lymphe wieder in Bewegung kommt.\nUnd dann wird dein Atem ganz von selbst langsamer, weil dein Nervensystem nichts mehr halten muss.\n\nDanach liegt dein Bauch frei und ruhig unter der Decke.\nUnd manchmal lachst du dann auf meiner Liege noch einmal.\nDiesmal ganz leicht, weil du merkst, wie gut sich das anfühlt.\n\nVielleicht musst du nicht erst laut lachen, um zu spüren, was du festhältst.\nVielleicht darfst du es einfach abgeben."
+"cap": "Ein Abend mit deinen Freundinnen, endlich mal wieder.\nIhr sitzt am Küchentisch, erzählt euch Geschichten von früher und lacht, bis euch die Tränen kommen.\nUnd plötzlich spürst du es, mitten im Lachen.\nDein Bauch ist ganz hart. Als hätte er den ganzen Tag, die ganze Woche, vielleicht das ganze Jahr festgehalten.\n\nSo vieles landet bei Frauen im Bauch.\nDer Ärger, den du runterschluckst, das Lachen, das du dir sonst verkneifst, die Gedanken an morgen.\nUnd irgendwann ist diese Spannung so normal, dass du sie nur noch in solchen Momenten bemerkst.\n\nAuf meiner Liege beginne ich am Bauch immer besonders langsam.\nIch gleite mit dem runden Holz erst ganz außen entlang, unter den Rippen und an den Seiten,\nund erst später in weiten Kreisen um deinen Bauchnabel.\nDu spürst das, an manchen Stellen mehr, und dort werde ich noch ruhiger.\nIch spüre, wie dein Gewebe nach und nach nachgibt und die Lymphe wieder in Bewegung kommt.\nUnd dann wird dein Atem ganz von selbst langsamer, weil dein Nervensystem nichts mehr halten muss.\n\nDanach liegt dein Bauch frei und ruhig unter der Decke.\nUnd manchmal lachst du dann auf meiner Liege noch einmal.\nDiesmal ganz leicht, weil du merkst, wie gut sich das anfühlt.\n\nVielleicht musst du nicht erst laut lachen, um zu spüren, was du festhältst.\nVielleicht darfst du es einfach abgeben."
 },
 {
 "date": "2027-02-14",
@@ -668,15 +668,15 @@ export const NP = [
 {
 "date": "2027-02-16",
 "t": "std",
-"kw": "MADEROTHERAPIE MAINZ · ERSTE BEHANDLUNG · GEWEBE · NERVENSYSTEM · ANKOMMEN",
+"kw": "MADEROTHERAPIE MAINZ · NERVENSYSTEM · GRENZEN · GEWEBE · SPÜREN",
 "kind": "Reel",
 "fmt": "ego",
 "fixed": false,
 "car": "",
-"title": "Die ersten fünf Minuten auf meiner Liege",
-"hook": "Die ersten fünf Minuten auf meiner Liege. Ich zeige dir, was da passiert.",
-"on": "Noch bist du im Tag.\nGleich bist du bei dir.",
-"cap": "Du legst dich hin, und deine Gedanken sind noch draußen.\nBeim Parkplatz, bei der Mail, die du vergessen hast, beim Abendessen.\nDeine Hände liegen neben dir, aber sie sind noch angespannt.\n\nIn den ersten Minuten mache ich noch gar nicht viel.\nIch lege die Decke über dich und meine Hände auf deine Füße.\nDann gleite ich mit dem breiten, flachen Holz ganz langsam über deine Waden.\nNicht fest, nicht schnell, einfach nur gleichmäßig, damit dein Körper mich kennenlernen kann.\n\nUnd in diesen fünf Minuten passiert so viel.\nIch spüre über das Holz, wie dein Gewebe am Anfang noch abwartet, wie es sich hält und prüft.\nNach der dritten oder vierten Bahn wird es ein bisschen nachgiebiger.\nDeine Füße fallen leicht zur Seite.\nUnd dann kommt dieser erste lange Atemzug, mit dem dein Nervensystem beginnt herunterzufahren.\n\nAb da wird die Behandlung tiefer und deutlicher spürbar,\nund die Lymphe kommt Bahn für Bahn in Bewegung.\nAber diese ersten fünf Minuten sind für mich die wichtigsten.\nDenn in ihnen entscheidet dein Körper, ob er mir vertraut.\n\nDanach weißt du oft gar nicht mehr, wann genau du angekommen bist.\nDu weißt nur, dass du da bist.\n\nVielleicht beginnt Loslassen nie mit dem großen Moment.\nSondern mit ein paar ruhigen Minuten, in denen dich niemand drängt."
+"title": "Wenn dein Körper Nein sagt",
+"hook": "Dein Körper sagt mir Nein, lange bevor du es aussprichst.",
+"on": "Ich höre auch das,\nwas du nicht sagst.",
+"cap": "Viele von uns haben gelernt, Dinge einfach auszuhalten.\nDu sagst „geht schon“, auch wenn es nicht geht, und lächelst, während innerlich alles fest wird.\nUnd oft merkst du selbst gar nicht mehr, wann dir etwas zu viel ist.\n\nAuf meiner Liege muss ich das nicht von dir hören.\nIch sehe es, wenn sich deine Zehen einrollen.\nIch spüre es im Gewebe, das unter dem Holz plötzlich fester wird.\nUnd ich höre es, wenn dein Atem für einen Moment stehen bleibt.\n\nDann halte ich kurz inne und lege meine Hand ganz ruhig auf.\nDanach arbeite ich weiter, aber langsamer, mit einem flacheren Holz und in einem ruhigeren Rhythmus,\nbis dein Gewebe wieder nachgibt und die Lymphe weiter fließen darf.\nDie Behandlung bleibt spürbar, aber sie geht nicht über dich hinweg.\nUnd dein Nervensystem lernt dabei etwas, das es vielleicht lange nicht erlebt hat:\nDass sein Nein gehört wird, auch ohne Worte.\n\nDanach stehst du auf und fühlst dich nicht nur leichter.\nDu fühlst dich ernst genommen.\n\nVielleicht darfst du dein Nein im Alltag auch erst einmal spüren, bevor du es sagst.\nDein Körper weiß es meistens schon."
 },
 {
 "date": "2027-02-17",
@@ -798,15 +798,15 @@ export const NP = [
 {
 "date": "2027-02-26",
 "t": "std",
-"kw": "MADEROTHERAPIE MAINZ · ERSTER SCHRITT · OSÉA FIRST TOUCH · ANKOMMEN · NERVENSYSTEM",
+"kw": "NEUES JAHR · SELBSTFÜRSORGE · NERVENSYSTEM · LOSLASSEN · MADEROTHERAPIE MAINZ",
 "kind": "Reel",
 "fmt": "th",
 "fixed": false,
 "car": "",
-"title": "Was passiert, wenn du mir schreibst",
-"hook": "Du überlegst seit Wochen, ob du kommst? Ich erzähle dir, was passiert, wenn du mir schreibst.",
-"on": "Das Überlegen dauert länger\nals das Ankommen.",
-"cap": "Du schaust dir abends meine Videos an.\nDu liest meine Captions, nickst manchmal und denkst: Eigentlich möchte ich das auch.\nUnd dann wartest du. Noch eine Woche. Noch einen Monat. Bis es ruhiger wird.\n\nVielleicht hält dich auch einfach das Unbekannte ab.\nDarum erzähle ich dir heute ganz ehrlich, wie es weitergeht, wenn du mir schreibst.\n\nDu schickst mir eine Nachricht, und ich antworte dir persönlich.\nKein Bot, keine Vorlage, sondern ich.\nDann bekommst du meinen Fragebogen „Bevor wir uns begegnen“, damit ich weiß, wie es dir geht und was dein Körper gerade trägt.\nUnd wenn du magst, beginnen wir ganz sanft mit Oséa First Touch.\n\nWenn du dann zum ersten Mal auf meiner Liege liegst, hast du schon ein bisschen Vertrauen.\nIch beginne langsam, mit meinen Tools aus Holz an deinen Beinen, in einem ruhigen Rhythmus.\nIch spüre, wo dein Gewebe festhält, die Lymphe darf wieder fließen, und dein Nervensystem fährt in deinem Tempo herunter.\nUnd irgendwann merkst du, wie dein Atem tiefer wird und dein Kopf still.\n\nUnd vielleicht merkst du dann:\nDas Überlegen war viel schwerer als das Ankommen.\n\nVielleicht ist heute ein guter Tag, um einfach Hallo zu sagen. 🤍"
+"title": "Fast März, kaum noch Vorsätze",
+"hook": "Fast März. Und von deinen Vorsätzen ist kaum noch etwas übrig?",
+"on": "Vielleicht war nicht der Vorsatz falsch.\nSondern das Tempo.",
+"cap": "Im Januar warst du so voller Pläne.\nJeden Morgen Yoga, jeden Abend früh ins Bett, endlich mehr Zeit für dich.\nUnd jetzt ist schon fast März, die Yogamatte steht zusammengerollt in der Ecke,\nund irgendwo in dir sitzt dieses leise Gefühl, schon wieder nicht durchgehalten zu haben.\n\nDabei hast du gar nichts falsch gemacht.\nDu hast versucht, auf einmal sehr viel zu verändern, mitten im Winter und mitten in deinem vollen Alltag.\nDein Nervensystem kennt so viel Neues auf einmal eher als Stress und nicht als Erholung.\n\nAuf meiner Liege musst du nichts durchhalten.\nIch beginne langsam mit meinen Tools aus Holz an deinen Beinen, dann am Bauch, ganz ohne Eile.\nIch spüre, wo dein Gewebe festhält, und warte, bis es nachgibt und die Lymphe wieder fließen darf.\nUnd irgendwann merke ich, wie dein Atem tiefer wird, weil dein Nervensystem nichts mehr schaffen muss.\n\nDanach liegst du einen Moment still da.\nKein Plan, kein Vorsatz, nur dieses Gefühl, bei dir angekommen zu sein.\nUnd vielleicht merkst du, dass sich Gutes für dich ganz leicht anfühlen darf.\n\nVielleicht brauchst du für den Frühling keinen neuen Vorsatz.\nSondern nur einen einzigen kleinen Moment am Tag, der sich wirklich gut anfühlt."
 },
 {
 "date": "2027-02-27",

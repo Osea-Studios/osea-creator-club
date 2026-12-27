@@ -468,11 +468,16 @@ async function loadReady(silent) {
       how: planHow(p), note: planCaption(p, st.captionEnd, tagsFor(st)), ref: c ? "car:" + c.id : "", media: [] }); addP++;
   }
   // 27.12. (2): Captions nachgeschärft (immer „du“, Lymphe, fließend), 1.1. neu um 10:00. Heute (27.12.) bleibt, wie er ist.
-  if (((await h.kvGet("planVer")) || 0) < 17) {
+  // 28.12.: Abgleich mit Sevdas Feed: 6 Beiträge neu (7.1., 9.1., 21.1., 5.2., 16.2., 26.2.), 27.12. ist gepostet.
+  if (((await h.kvGet("planVer")) || 0) < 19) {
     for (const e of list) {
-      if (!/^rp2-/.test(e.id) || e.status === "Gepostet" || e.id === "rp2-2026-12-27") continue;
+      if (e.id === "rp2-2026-12-27") { e.status = "Gepostet"; continue; }
+      if (!/^rp2-/.test(e.id) || e.status === "Gepostet") continue;
       const p = PLAN.find(x => "rp2-" + x.date === e.id); if (!p) continue;
-      e.note = planCaption(p, st.captionEnd, tagsFor(st)); e.how = planHow(p); e.hook = p.hook || ""; e.title = p.title;
+      e.note = planCaption(p, st.captionEnd, tagsFor(st)); e.how = planHow(p); e.hook = p.hook || ""; e.title = p.title; e.kind = p.kind;
+      if (!e.ref || e.ref.startsWith("car:")) e.ref = p.car ? "car:" + p.car : "";
+      if (p.car && e.status === "Idee") e.status = "Fertig";
+      if (!p.car && e.status === "Fertig" && !(e.media && e.media.length)) e.status = "Idee";
       if (p.time) e.time = p.time;
     }
   }
@@ -513,7 +518,7 @@ async function loadReady(silent) {
       e.note = planCaption(p, st.captionEnd, tagsFor(st)); e.how = planHow(p); e.goal = p.goal;
     }
   }
-  await h.kvPut("carousels", have); await savePlan(list); await h.kvPut("planV2", true); await h.kvPut("planV3", true); await h.kvPut("planVer", 18);
+  await h.kvPut("carousels", have); await savePlan(list); await h.kvPut("planV2", true); await h.kvPut("planV3", true); await h.kvPut("planVer", 19);
   if (!silent) { const first = new Date(PLAN[0].date); month = new Date(first.getFullYear(), first.getMonth(), 1); }
   await drawMonth();
   const dups = list.filter(e => e.id.startsWith("rp2-") && dupOf(e, posted)).length;
@@ -529,7 +534,7 @@ const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0
 export async function openPlanner(prefill) {
   h.show("plan");
   if (!month) { const d = new Date(); month = new Date(d.getFullYear(), d.getMonth(), 1); }
-  if (((await h.kvGet("planVer")) || 0) < 18) await loadReady(true);
+  if (((await h.kvGet("planVer")) || 0) < 19) await loadReady(true);
   await catchUp();
   $("postedList").value = (await h.kvGet("posted")) || "";
   await drawMonth();
