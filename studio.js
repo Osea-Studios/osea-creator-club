@@ -476,6 +476,20 @@ async function loadReady(silent) {
       if (p.time) e.time = p.time;
     }
   }
+  // 27.12. (3): Alte Einträge (alter Plan mit Material, alte Gepostete, Kakao/Rauhnächte) waren beim Nachrücken in den neuen Plan gerutscht.
+  // Sie kommen ins Archiv (Videos/Bilder bleiben gespeichert). Neue Plan-Einträge stehen wieder auf ihrem eigenen Tag.
+  if (((await h.kvGet("planVer")) || 0) < 18) {
+    const arch = (await h.kvGet("planArchive")) || [], own = String((await h.kvGet("posted")) || "").split("\n").map(x => x.trim()).filter(Boolean);
+    const old = (e) => /^(alt|done)-|^(rp|ready)-/.test(e.id) || (!/^rp2-/.test(e.id) && /kakao|rauhn/i.test([e.title, e.hook, e.note].join(" ")));
+    const keep = [];
+    for (const e of list) {
+      if (/^rp2-/.test(e.id) || e.date < PLAN_FROM || !old(e)) { keep.push(e); continue; }
+      if (e.status === "Gepostet" && e.hook && !own.includes(e.hook)) own.push(e.hook);
+      arch.push({ ...e, archived: Date.now() });
+    }
+    for (const e of keep) if (/^rp2-/.test(e.id) && e.status !== "Gepostet" && e.id.slice(4) >= PLAN_FROM) { e.date = e.id.slice(4); delete e.orig; }
+    list = keep; await h.kvPut("planArchive", arch); await h.kvPut("posted", own.join("\n"));
+  }
   // Fassung 5 (13.12.): Captions im Aufbau von Sevdas echten Captions, Keywords je Thema. Noch nicht gepostete Einträge bekommen die neue Caption.
   if (((await h.kvGet("planVer")) || 0) < 14) { // 16.12.: Sevda will ALLE Plan-Captions ab Tag 1 im Oséa-Ton, auch bearbeitete und „Gepostet“. Keine alten behalten.
     for (const e of list) {
@@ -499,7 +513,7 @@ async function loadReady(silent) {
       e.note = planCaption(p, st.captionEnd, tagsFor(st)); e.how = planHow(p); e.goal = p.goal;
     }
   }
-  await h.kvPut("carousels", have); await savePlan(list); await h.kvPut("planV2", true); await h.kvPut("planV3", true); await h.kvPut("planVer", 17);
+  await h.kvPut("carousels", have); await savePlan(list); await h.kvPut("planV2", true); await h.kvPut("planV3", true); await h.kvPut("planVer", 18);
   if (!silent) { const first = new Date(PLAN[0].date); month = new Date(first.getFullYear(), first.getMonth(), 1); }
   await drawMonth();
   const dups = list.filter(e => e.id.startsWith("rp2-") && dupOf(e, posted)).length;
@@ -515,7 +529,7 @@ const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0
 export async function openPlanner(prefill) {
   h.show("plan");
   if (!month) { const d = new Date(); month = new Date(d.getFullYear(), d.getMonth(), 1); }
-  if (((await h.kvGet("planVer")) || 0) < 17) await loadReady(true);
+  if (((await h.kvGet("planVer")) || 0) < 18) await loadReady(true);
   await catchUp();
   $("postedList").value = (await h.kvGet("posted")) || "";
   await drawMonth();
@@ -533,9 +547,9 @@ async function catchUp(force = false) {
   const list = await plan(), today = iso(new Date());
   const origOf = (e) => e.orig || (PLAN.some(p => p.date === e.date && (e.id === "rp2-" + p.date || e.title === p.title)) ? e.date : "");
   const isPlan = (e) => !!origOf(e);
-  const movable = list.filter(e => isPlan(e) && !FIXED_DATES.has(origOf(e)) && e.status !== "Gepostet").sort((a, b) => a.date.localeCompare(b.date));
+  const movable = list.filter(e => /^rp2-/.test(e.id) && isPlan(e) && !FIXED_DATES.has(origOf(e)) && e.status !== "Gepostet").sort((a, b) => a.date.localeCompare(b.date));
   if (!force && !movable.some(e => e.date < today)) return;
-  const blocked = new Set(list.filter(e => isPlan(e) && FIXED_DATES.has(origOf(e)) && e.date >= today).map(e => e.date));
+  const blocked = new Set(list.filter(e => /^rp2-/.test(e.id) && isPlan(e) && FIXED_DATES.has(origOf(e)) && e.date >= today).map(e => e.date));
   const d = new Date(); d.setHours(12, 0, 0, 0); let moved = 0;
   const from = force ? 0 : movable.findIndex(e => e.date < today);
   for (const e of movable.slice(from)) {
