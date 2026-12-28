@@ -1,4 +1,4 @@
-import { MASTER_PART, MASTER_TABOO, MASTER_END } from "./master.js";
+import { MASTER_PART, MASTER_TABOO, MASTER_END, MASTER_EXTRA } from "./master.js";
 // Oséa-Markenprofil: Standardwerte für Einstellungen, Hook-/Caption-Vorlagen, Tabuwörter, Wochenrhythmus.
 // Alles ist in den Einstellungen sichtbar und änderbar.
 
@@ -138,7 +138,7 @@ export const tagsFor = () => ""; // Master-Prompt Teil 5: keine Hashtags
 // Sevdas echte Captions und ihr Maßstab (Instagram, Nov. 2026, gut gelaufen) als Stil-Vorlage für Claude.
 export const CAPTION_EXAMPLES = MASTER_PART(8); // Teil 8 des Master-Prompts
 // Aufbau, den Claude und die Vorlagen einhalten sollen
-export const CAPTION_RULES = [3, 4, 5, 6, 7].map(MASTER_PART).join("\n\n"); // Teil 3 bis 7 des Master-Prompts
+export const CAPTION_RULES = [3, 4, 5, 6, 7].map(MASTER_PART).join("\n\n") + "\n\n" + MASTER_EXTRA; // Teil 3 bis 7 des Master-Prompts
 
 // Frage an den Körper (aus Sevdas Caption vom 13.12.), in wechselnden Worten, damit sich nichts wiederholt
 export const BODY_QUESTIONS = [

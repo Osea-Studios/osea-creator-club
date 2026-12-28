@@ -13,7 +13,7 @@ export const HOOK_TEMPLATES = {
     "Alle schlafen schon. Nur dein Körper kommt nicht zur Ruhe.",
   ],
   Liege: [
-    "Wenn du mit {T} auf meiner Liege liegst, beginne ich ganz langsam.",
+    "Wenn du mit {T} zu mir kommst, schauen wir zuerst, was du heute brauchst.",
     "So fühlt sich {T} unter meinen Tools an, bevor dein Gewebe nachgibt.",
     "Auf meiner Liege merke ich oft zuerst, wie lange du {T} schon trägst.",
   ],
@@ -122,9 +122,9 @@ export function hookCards(topic, kind = "Gemischt", n = 6, taboo = "") {
 // Fließende Sätze statt Aufzählung, „Ich spüre“ immer mit Gewebe, Nervensystem oder Tools, keine Hashtags.
 export const CAPTION_STYLES = ["Oséa-Bogen", "Frage an deinen Körper", "Kleine Geschichte", "Ruhig & kurz", "Einladung"];
 const LIEGE = [
-  "Wenn du auf meiner Liege liegst, beginne ich ganz langsam.\nMit meinen Tools aus Holz arbeite ich mich über deinen Bauch, deine Beine, deinen Rücken.\nIch spüre, wo sich dein Gewebe festhält, und gebe ihm seinen Rhythmus zurück.\nDie Lymphe darf wieder fließen.\nUnd irgendwann merke ich, wie dein Atem tiefer wird und dein Nervensystem herunterfährt.",
-  "Auf meiner Liege beginne ich dort, wo du am meisten trägst.\nMeine Tools aus Holz gleiten in einem ruhigen Rhythmus über dein Gewebe,\nund ich spüre, wie es unter ihnen nach und nach nachgibt.\nDein Atem wird langsamer, dein Nervensystem darf herunterfahren.\nUnd manchmal löst sich dabei nicht nur das Gewebe, sondern auch das, was du lange gehalten hast.",
-  "Wenn du dich auf meine Liege legst, lasse ich dir erst einen Moment.\nDann beginne ich mit meinen Tools, langsam und spürbar.\nIch spüre mit jedem Holz, wo sich dein Gewebe festhält,\nund bleibe dort, bis die Lymphe wieder fließen darf\nund dein Nervensystem merkt, dass es nichts mehr halten muss.",
+  "Auf meiner Liege darf es in dir endlich still werden.\nWas du heute brauchst, besprechen wir vorher gemeinsam.\nMit den Werkzeugen der Maderotherapie gestalte ich daraus deine eigene, auf dich abgestimmte Behandlung.\nLangsam, im Rhythmus deines Atems.\nIch spüre, wie dein Gewebe nach und nach loslässt und die Lymphe wieder fließen darf.\nUnd irgendwann merke ich, wie dein Nervensystem herunterfährt.",
+  "Bei mir gibt es keinen festen Ablauf.\nWir schauen zusammen, wo du gerade am meisten trägst, und genau dort nehme ich mir Zeit.\nMeine Tools aus Holz gleiten in einem ruhigen Rhythmus über dein Gewebe,\nund ich spüre, wie es unter ihnen nach und nach nachgibt.\nDein Atem wird langsamer, dein Nervensystem darf herunterfahren.\nUnd manchmal löst sich dabei nicht nur das Gewebe, sondern auch das, was dich innerlich festhält.",
+  "Wenn du dich auf meine Liege legst, lasse ich dir erst einen Moment.\nWir haben vorher besprochen, was dein Körper heute braucht, und so arbeite ich mit meinen Tools aus Holz, langsam und spürbar.\nIch spüre mit jedem Holz, wo sich dein Gewebe festhält,\nund bleibe dort, bis die Lymphe wieder fließen darf\nund dein Nervensystem merkt, dass es nichts mehr halten muss.",
 ];
 const DANACH = [
   "Danach bleibst du noch einen Moment liegen.\nDein Bauch fühlt sich frei an, deine Beine leichter.\nUnd du spürst: Ich bin wieder bei mir angekommen.",

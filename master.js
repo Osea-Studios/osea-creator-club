@@ -521,6 +521,20 @@ NACH JEDEM GEPOSTETEN BEITRAG: Den neuen Cover-Hook und Text auf dem Video hier 
 
 const part = (n) => { const m = MASTER_PROMPT.split(/=+\nTEIL \d+ – /); return m[n] ? "TEIL " + n + " – " + m[n].replace(/\n=+\s*$/, "").trim() : ""; };
 export const MASTER_PART = part;
+// Sevdas Ergänzung vom 28.12.2026 (gilt zusätzlich zum Master-Prompt, für jede neue Caption):
+export const MASTER_EXTRA = `ERGÄNZUNG VON SEVDA (28.12.2026) – TEIL „AUF DER LIEGE“
+- Beschreibe NIE eine feste Reihenfolge („ich beginne am Bauch, dann Rücken“, „erst die Füße, dann nach oben“). Was die Frau braucht, wird am Tag der Behandlung gemeinsam besprochen.
+- Stattdessen immer der Gedanke: Mit den Werkzeugen der Maderotherapie gestaltet Sevda ihre eigene, auf die Frau abgestimmte Behandlung. Langsam, im Rhythmus ihres Atems. Dazu Gewebe, Lymphe, Nervensystem und das, was innerlich festhält und sich lösen darf.
+- Den Gedanken in jeder Caption neu formulieren, nicht jedes Mal wortgleich.
+Sevdas Vorlage (Ton, nicht kopieren):
+Auf meiner Liege darf es in dir endlich still werden.
+Mit den Werkzeugen der Maderotherapie gestalte ich meine eigene, auf dich abgestimmte Behandlung.
+Langsam. Im Rhythmus deines Atems.
+Ich spüre, wie dein Gewebe nach und nach loslässt.
+Wie dein Nervensystem runterfährt.
+Und auch das, was dich innerlich festhält, darf sich lösen.`;
+export const MASTER_SYSTEM = MASTER_PROMPT + "\n\n==================================================\n" + MASTER_EXTRA;
+
 
 // Teil 9: schon gepostete Cover-Hooks und Texte auf dem Video (einzeln, ohne Zusätze wie „(Karussell)“)
 function postedFromMaster() {

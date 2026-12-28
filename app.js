@@ -7,7 +7,7 @@ import { PROFILE_TEXT, TABOO_TEXT, KEYWORDS_TEXT, OLD_KEYWORDS, CAPTION_END, OLD
 import { initTextReel } from "./textreel.js";
 import { initStudio, openPlanner, carouselFromReel, newCarousel } from "./studio.js";
 import { initPublish, openPublish } from "./publish.js";
-import { MASTER_PROMPT, MASTER_VER, MASTER_POSTED, MASTER_END, postingTime, postingHint } from "./master.js";
+import { MASTER_PROMPT, MASTER_SYSTEM, MASTER_VER, MASTER_POSTED, MASTER_END, postingTime, postingHint } from "./master.js";
 import { initSocial, openSocial, chatClaude, openTour, voiceText } from "./social.js";
 import { FILTERS, filterCss, tintColor, analyzeLight, drawItems, syncItemVideos, drawBadge, drawFiltered, activeItems, isVideoKind,
          SFX, MUSIC, makeSfx, makeMusic, wavBlob, speakingAt } from "./media.js";
@@ -1354,7 +1354,7 @@ async function ask(prompt, schema) {
     model: "claude-opus-5-5", max_tokens: 16000,
     betas: ["server-side-fallback-2026-07-01"], fallbacks: "default",
     output_config: { effort: "low", format: { type: "json_schema", schema } },
-    system: MASTER_PROMPT, // Sevdas Master-Prompt (Teil 1 bis 9) gilt für jeden Auftrag
+    system: MASTER_SYSTEM, // Sevdas Master-Prompt (Teil 1 bis 9) gilt für jeden Auftrag
     messages: [{ role: "user", content: prompt }],
   });
   if (resp.stop_reason === "refusal") throw new Error("Claude hat diese Anfrage abgelehnt.");

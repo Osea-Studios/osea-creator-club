@@ -1,7 +1,7 @@
 // Social-Media-Studio: Werkzeuge für Instagram in deiner Stimme.
 // Alles läuft kostenlos im Browser (Vorlagen + Prüfungen). Für jedes Werkzeug gibt es zusätzlich einen
 // fertigen Auftrag („Prompt“) für Claude zum Kopieren. Mit Claude-Schlüssel geht es auch direkt.
-import { MASTER_PROMPT, MASTER_PART, MASTER_TABOO, postingHint } from "./master.js";
+import { MASTER_PROMPT, MASTER_SYSTEM, MASTER_PART, MASTER_TABOO, postingHint } from "./master.js";
 import { captionBuild } from "./hooks.js";
 import { THEMES, WEEK, CTAS, findTaboo, matchTheme, TABOO_TEXT, KEYWORDS_TEXT, HASHTAGS_TEXT, CAPTION_END, CAPTION_RULES, MADERO_SATZ, BODY_QUESTIONS, suggestKeywords, tagsFor } from "./profil.js";
 const capEnd = () => (h.settings().captionEnd || CAPTION_END).trim();
@@ -35,11 +35,11 @@ const VOICE_FIELDS = [
 function masterLines(n, from, to) { const t = MASTER_PART(n); const i = from ? t.indexOf(from) : 0; const j = to ? t.indexOf(to, i + 1) : -1; return t.slice(i < 0 ? 0 : i, j < 0 ? undefined : j).trim(); }
 function defaultVoice() {
   return {
-    v2: true, v3: true, v4: true, master: true,
+    v2: true, v3: true, v4: true, master: true, liege28: true,
     ansprache: masterLines(3, "So schreibt Sevda:", "DER OSÉA-BOGEN"),
     nie: MASTER_TABOO.join("\n"),
     typisch: masterLines(3, "Sevdas Lieblingswörter").split("\n").slice(1).join(" ").split(/,\s*/).map(x => x.replace(/\.$/, "").trim()).filter(Boolean).join("\n"),
-    anfaenge: "Wenn du auf meiner Liege liegst, beginne ich ganz langsam.\nIch spüre, wo sich etwas festhält.\nIrgendwann merke ich, wie dein Atem tiefer wird.\nVielleicht kennst du diesen Moment.\nGenau so kommen gerade viele Frauen zu mir.",
+    anfaenge: "Auf meiner Liege darf es in dir endlich still werden.\nMit den Werkzeugen der Maderotherapie gestalte ich meine eigene, auf dich abgestimmte Behandlung.\nIch spüre, wo sich etwas festhält.\nIrgendwann merke ich, wie dein Atem tiefer wird.\nVielleicht kennst du diesen Moment.\nGenau so kommen gerade viele Frauen zu mir.",
     thema: masterLines(1, "Du bist", "Du schreibst immer"),
     zielgruppe: MASTER_PART(2).replace(/^TEIL 2 – [^\n]*\n=*\s*/, ""),
     zielgruppe2: "Wie für Social Media: Frauen zwischen 25 und 60 Jahren, über das gemeinsame Gefühl im Körper angesprochen, nie über Diagnosen oder Gruppen-Etiketten.",
@@ -51,7 +51,13 @@ function defaultVoice() {
 let voice = null;
 async function loadVoice() {
   const saved = await h.kvGet("voice");
-  if (saved && saved.master) voice = { ...defaultVoice(), ...saved };
+  if (saved && saved.master) {
+    voice = { ...defaultVoice(), ...saved };
+    if (!saved.liege28) { // 28.12.: Sevda beschreibt nie eine feste Reihenfolge, nur die eigene, abgestimmte Behandlung
+      if (/beginne ich ganz langsam/.test(voice.anfaenge || "")) voice.anfaenge = defaultVoice().anfaenge;
+      voice.liege28 = true; await h.kvPut("voice", voice);
+    }
+  }
   else { voice = defaultVoice(); await h.kvPut("voice", voice); } // 26.12.: alte Stimme ersetzt, Standard ist der Master-Prompt
   return voice;
 }
@@ -434,7 +440,7 @@ function fullPrompt(task) {
   // Jeder Auftrag an Claude enthält Sevdas kompletten Master-Prompt (Teil 1 bis 9), danach nur noch die Aufgabe.
   const st = h.settings();
   const extra = lines(tabooList()).filter(w => !MASTER_TABOO.some(m => m.toLowerCase() === w.toLowerCase()));
-  return `${MASTER_PROMPT}\n==================================================\nAUFTRAG\n==================================================\n\n${task}${extra.length ? `\n\nZusätzlich NIE verwenden: ${extra.join(", ")}.` : ""}\n\nHalte dich bei allem genau an den Master-Prompt oben.`;
+  return `${MASTER_SYSTEM}\n==================================================\nAUFTRAG\n==================================================\n\n${task}${extra.length ? `\n\nZusätzlich NIE verwenden: ${extra.join(", ")}.` : ""}\n\nHalte dich bei allem genau an den Master-Prompt oben.`;
 }
 function copyText(t, msg = "Kopiert.") {
   // ohne await, damit Safari das Kopieren als Fingertipp erkennt
