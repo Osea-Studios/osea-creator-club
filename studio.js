@@ -623,10 +623,30 @@ async function editEntry(id, pre) {
   $("peNote").value = e.note || ""; $("peRef").value = e.ref || ""; growNote();
   editOrig = e.orig || e.date || ""; $("peFresh").classList.toggle("hidden", !PLAN.some(x => x.date === editOrig));
   $("peOpen").classList.toggle("hidden", !e.ref); $("peDel").classList.toggle("hidden", !id);
-  prepareShare(e.ref, curMedia);
+  prepareShare(e.ref, curMedia); showSlides(e.ref);
   $("planForm").scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 let editHow = "", editGoal = "", editHook = "", editOrig = "";
+// 28.12.: Bei Karussells stehen die Texte aller Seiten direkt im Beitrag, zum Lesen und Kopieren.
+let slideText = "", slidePages = [];
+async function showSlides(ref) {
+  const box = $("peSlides"); slideText = "";
+  const c = ref && ref.startsWith("car:") ? (await cars()).find(x => x.id === ref.slice(4)) : null;
+  if (!c || !(c.slides || []).length) { box.classList.add("hidden"); box.innerHTML = ""; return; }
+  const clean = (s) => String(s || "").replace(/\*/g, "").trim();
+  const pages = c.slides.map((s, i) => `Seite ${i + 1}:\n` + [clean(s.title), clean(s.body)].filter(Boolean).join("\n"));
+  slideText = pages.join("\n\n");
+  slidePages = pages.map(p => p.replace(/^Seite \d+:\n/, ""));
+  box.innerHTML = `<div class="eyebrow">Texte der Karussell-Seiten (${c.slides.length} Seiten) · die Caption darunter gehört zu diesem Karussell</div>` +
+    pages.map((p, i) => `<div style="margin:8px 0">` + esc(p).replace(/^(Seite \d+:)/, "<b>$1</b>").replace(/\n/g, "<br>") + ` <button class="ghost" type="button" style="padding:2px 10px;font-size:13px" onclick="App.copySlides(${i})">kopieren</button></div>`).join("") +
+    `<div class="row wrap" style="margin-top:10px"><button class="ghost" type="button" onclick="App.copySlides()">Alle Seitentexte kopieren</button><button class="ghost" type="button" onclick="document.getElementById('peOpen').click()">Im Karussell-Studio öffnen</button></div>`;
+  box.classList.remove("hidden");
+}
+function copySlides(i) {
+  const one = Number.isInteger(i), txt = one ? slidePages[i] : slideText;
+  const done = () => h.toast(one ? `Text von Seite ${i + 1} kopiert.` : "Alle Seitentexte kopiert.");
+  try { navigator.clipboard.writeText(txt).then(done, done); } catch { done(); }
+}
 // Neueste fertige Caption (nach Sevdas Ton-Regeln) für das Datum dieses Beitrags einsetzen
 function freshCaption() {
   const p = PLAN.find(x => x.date === editOrig); if (!p) { h.toast("Für diesen Tag gibt es keine fertige Caption."); return; }
@@ -702,7 +722,7 @@ export function initStudio(helpers) {
   h = helpers; bindCarousel(); bindPlanner();
   Object.assign(window.App, {
     openCarousels, newCarousel: () => newCarousel(), slideOp, exportCarousel, publishCarousel, aiCarouselClick,
-    openPlanner: () => openPlanner(), freshCaption, fillWeek, loadReady: () => loadReady(false), savePosted, shareToInstagram, saveEntry, delEntry, icsDownload, aiIdeas, newIdea: () => editEntry(null, { date: "" }),
+    openPlanner: () => openPlanner(), freshCaption, fillWeek, loadReady: () => loadReady(false), savePosted, shareToInstagram, copySlides, saveEntry, delEntry, icsDownload, aiIdeas, newIdea: () => editEntry(null, { date: "" }),
     planCarousel: () => { saveCar(); openPlanner({ title: car.name, kind: "Karussell", ref: "car:" + car.id, status: "Fertig", date: iso(new Date()) }); },
   });
 }
