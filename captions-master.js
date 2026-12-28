@@ -17,19 +17,6 @@ export const NP = [
 },
 {
 "t": "std",
-"kw": "MADEROTHERAPIE MAINZ · ERSCHÖPFUNG · NERVENSYSTEM · LYMPHE · LOSLASSEN",
-"hook": "Kaum hast du frei, meldet sich dein ganzer Körper.",
-"on": "Erst wenn du stehen bleibst,\nholt dich alles ein.",
-"cap": "Seit Wochen hast du auf diese freien Tage hingefiebert.\nUnd jetzt sind sie da, und du liegst mit Kopfschmerzen auf dem Sofa.\nDein Bauch ist aufgebläht vom vielen Essen, dein Rücken zieht,\nund du fühlst dich, als hättest du dir etwas eingefangen.\nAusgerechnet jetzt, wo du endlich Zeit hättest.\n\nDein Körper hat nicht auf die Feiertage gewartet, um dich zu ärgern.\nEr hat gewartet, bis er sich traut.\nSolange du gebraucht wurdest, hat dein Nervensystem alles zusammengehalten.\nJetzt lässt es zum ersten Mal ein Stück los, und alles, was liegen geblieben ist, kommt auf einmal hoch.\n\nWenn du in diesen Tagen zu mir kommst, schauen wir zuerst gemeinsam, was dein Körper gerade braucht.\nMit den Werkzeugen der Maderotherapie gestalte ich daraus eine Behandlung, die ganz auf dich abgestimmt ist.\nMeine Tools aus Holz gleiten langsam, im Rhythmus deines Atems.\nAn manchen Stellen ziehst du kurz die Luft ein, und genau dort bleibe ich, bis dein Gewebe nachgibt.\nUnd irgendwann gluckert es leise, weil dein Körper wieder in Bewegung kommt.\nDie Lymphe fließt, dein Atem wird lang, und dein Kopf wird still.\nUnd manchmal löst sich mit der Spannung auch das, was dich innerlich festgehalten hat.\n\nDanach bist du vielleicht müde.\nAber es ist nicht mehr diese bleierne Müdigkeit von vorhin.\nEs ist die Müdigkeit eines Körpers, der endlich ausruhen darf.\n\nVielleicht bist du gar nicht krank geworden.\nVielleicht hat dein Körper nur zum ersten Mal seit Wochen gesagt, wie es ihm wirklich geht.",
-"date": "2026-12-28",
-"kind": "Reel",
-"fmt": "th",
-"fixed": true,
-"car": "",
-"title": "Kaum hast du frei, meldet sich alles"
-},
-{
-"t": "std",
 "kw": "MADEROTHERAPIE MAINZ · LEICHTE BEINE · LYMPHE · NERVENSYSTEM · BEI DIR ANKOMMEN",
 "hook": "Neues Jahr, neues Ich? Dabei vermisst du eigentlich die Frau, die du mal warst.",
 "on": "Ich beginne bei deinen Beinen.\nUnd langsam kommst du wieder bei dir an.",
@@ -43,16 +30,16 @@ export const NP = [
 },
 {
 "t": "std",
-"kw": "MADEROTHERAPIE MAINZ · ZYKLUS · KÖRPERGEFÜHL · BAUCH ENTSPANNEN · NERVENSYSTEM",
-"hook": "Letzte Woche hast du Bäume ausgerissen. Diese Woche schaffst du kaum die Treppe.",
-"on": "Dein Körper ist nicht jede Woche derselbe.\nUnd das darf so sein.",
-"cap": "Letzte Woche warst du voller Pläne.\nDu hast aufgeräumt, telefoniert, Geschenke besorgt und dich dabei sogar ein bisschen leicht gefühlt.\nUnd jetzt sitzt du da, dein Bauch ist gespannt, dein Kopf schwer,\nund schon das Klingeln des Handys ist dir zu viel.\nUnd dieser leise Gedanke kommt: Was ist nur los mit mir?\n\nGar nichts ist los mit dir.\nDu lebst als Frau in einem Rhythmus, und dein Körper geht diesen Rhythmus jeden Monat mit.\nIn manchen Wochen trägt er dich wie von selbst,\nin anderen braucht er mehr Ruhe, mehr Wärme, mehr Langsamkeit.\n\nIch merke das auf meiner Liege oft schon in den ersten Minuten.\nAn manchen Tagen gibt dein Gewebe unter meinen Tools aus Holz fast sofort nach.\nAn anderen hält es fest, besonders am Bauch,\nund dann werde ich langsamer, ziehe kleinere Kreise und lasse mir Zeit.\nDie Behandlung bleibt spürbar, aber sie passt sich dir an.\nBis die Lymphe wieder fließt und dein Nervensystem merkt, dass es heute nicht stark sein muss.\n\nDanach liegst du da, die Hand auf deinem Bauch, und er ist ruhig.\nKein Ziehen mehr, kein Festhalten.\nNur dieses Gefühl, dass du dich heute einmal nicht übergehen musstest.\n\nVielleicht ist das die ehrlichste Form, gut mit dir zu sein.\nNicht jeden Tag gleich viel zu wollen, sondern deinem Rhythmus zu glauben.",
+"kw": "MADEROTHERAPIE MAINZ · ERSCHÖPFUNG · NERVENSYSTEM · LYMPHE · LOSLASSEN",
+"hook": "Kaum hast du frei, meldet sich dein ganzer Körper.",
+"on": "Erst wenn du stehen bleibst,\nholt dich alles ein.",
+"cap": "Seit Wochen hast du auf diese freien Tage hingefiebert.\nUnd jetzt sind sie da, und du liegst mit Kopfschmerzen auf dem Sofa.\nDein Bauch ist aufgebläht vom vielen Essen, dein Rücken zieht,\nund du fühlst dich, als hättest du dir etwas eingefangen.\nAusgerechnet jetzt, wo du endlich Zeit hättest.\n\nDein Körper hat nicht auf die Feiertage gewartet, um dich zu ärgern.\nEr hat gewartet, bis er sich traut.\nSolange du gebraucht wurdest, hat dein Nervensystem alles zusammengehalten.\nJetzt lässt es zum ersten Mal ein Stück los, und alles, was liegen geblieben ist, kommt auf einmal hoch.\n\nWenn du in diesen Tagen zu mir kommst, schauen wir zuerst gemeinsam, was dein Körper gerade braucht.\nMit den Werkzeugen der Maderotherapie gestalte ich daraus eine Behandlung, die ganz auf dich abgestimmt ist.\nMeine Tools aus Holz gleiten langsam, im Rhythmus deines Atems.\nAn manchen Stellen ziehst du kurz die Luft ein, und genau dort bleibe ich, bis dein Gewebe nachgibt.\nUnd irgendwann gluckert es leise, weil dein Körper wieder in Bewegung kommt.\nDie Lymphe fließt, dein Atem wird lang, und dein Kopf wird still.\nUnd manchmal löst sich mit der Spannung auch das, was dich innerlich festgehalten hat.\n\nDanach bist du vielleicht müde.\nAber es ist nicht mehr diese bleierne Müdigkeit von vorhin.\nEs ist die Müdigkeit eines Körpers, der endlich ausruhen darf.\n\nVielleicht bist du gar nicht krank geworden.\nVielleicht hat dein Körper nur zum ersten Mal seit Wochen gesagt, wie es ihm wirklich geht.",
 "date": "2026-12-30",
 "kind": "Reel",
 "fmt": "th",
 "fixed": true,
 "car": "",
-"title": "Dein Körper hat seinen eigenen Rhythmus"
+"title": "Kaum hast du frei, meldet sich alles"
 },
 {
 "t": "gruss",
