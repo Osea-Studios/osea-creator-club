@@ -18,15 +18,15 @@ export const NP = [
 {
 "t": "std",
 "kw": "MADEROTHERAPIE MAINZ · LEICHTE BEINE · LYMPHE · NERVENSYSTEM · BEI DIR ANKOMMEN",
-"hook": "Neues Jahr, neues Ich? Dabei vermisst du eigentlich die Frau, die du mal warst.",
+"hook": "Alle reden über Vorsätze fürs neue Jahr. Und du vermisst eigentlich nur dich.",
 "on": "Ich fange nicht beim neuen Jahr an.\nSondern bei dir.",
-"cap": "In ein paar Tagen beginnt ein neues Jahr, und überall liest du, was du jetzt alles anders machen sollst.\n\nDu sitzt abends auf dem Sofa und merkst, wie schwer deine Beine sind.\nSie ziehen und spannen, und du legst sie hoch, wie an so vielen Abenden in diesem Jahr.\nUnd irgendwo zwischen Familie, Arbeit und allem, woran du gedacht hast,\nist die Frau leiser geworden, die früher einfach losgetanzt hat, wenn ihr Lied lief.\n\nWenn du auf meiner Liege liegst, fange ich nicht beim neuen Jahr an.\nIch fange bei dir an, bei dem, was dein Körper heute braucht.\nDas besprechen wir gemeinsam, und daraus gestalte ich mit den Werkzeugen der Maderotherapie deine eigene Behandlung.\nLangsam, im Rhythmus deines Atems.\nDu spürst das, an manchen Stellen sogar ganz deutlich.\nIch spüre über das Holz, wo dein Gewebe noch festhält, und genau dort nehme ich mir Zeit.\nDie Lymphe darf wieder fließen, dein Nervensystem fährt herunter,\nund irgendwann höre ich, wie dein Atem tiefer wird.\nManchmal kommt in diesem Moment auch eine Träne,\nweil dein Körper loslässt, was er das ganze Jahr mitgetragen hat.\n\nDanach setzt du dich auf und stellst deine Füße auf den Boden.\nDeine Beine fühlen sich leichter an, vielleicht bist du auch angenehm müde, und in dir ist es still.\nUnd da ist sie wieder, die Frau, die du vermisst hast.\nSie war die ganze Zeit da.\n\nVielleicht brauchst du für dieses neue Jahr gar keinen Vorsatz.\nVielleicht brauchst du nur dein Lied und Beine, die wieder tanzen möchten. 🤍",
+"cap": "In ein paar Tagen beginnt ein neues Jahr, und überall liest du, was du jetzt alles anders machen sollst.\n\nDu sitzt abends auf dem Sofa und merkst, wie schwer deine Beine sind.\nSie ziehen und spannen, und du legst sie hoch, wie an so vielen Abenden in diesem Jahr.\nUnd irgendwo zwischen Familie, Arbeit und allem, woran du gedacht hast,\nist die Frau leiser geworden, die früher einfach losgetanzt hat, wenn ihr Lied lief.\n\nWenn du auf meiner Liege liegst, schauen wir zuerst, was dein Körper heute braucht.\nDann beginne ich ganz langsam, im Rhythmus deines Atems.\nDu spürst das, an manchen Stellen sogar ganz deutlich.\nIch spüre über das Holz, wo dein Gewebe noch festhält, und genau dort nehme ich mir Zeit.\nDie Lymphe darf wieder fließen, dein Nervensystem fährt herunter,\nund irgendwann höre ich, wie dein Atem tiefer wird.\nManchmal kommt in diesem Moment auch eine Träne,\nweil dein Körper loslässt, was er das ganze Jahr mitgetragen hat.\n\nDanach setzt du dich auf und stellst deine Füße auf den Boden.\nDeine Beine fühlen sich leichter an, vielleicht bist du auch angenehm müde, und in dir ist es still.\nUnd da ist sie wieder, die Frau, die du vermisst hast.\nSie war die ganze Zeit da.\n\nVielleicht brauchst du für dieses neue Jahr gar keinen Vorsatz.\nNur einen Moment, in dem du sie wieder spürst. 🤍",
 "date": "2026-12-29",
 "kind": "Reel",
 "fmt": "ego",
 "fixed": true,
 "car": "",
-"title": "Neues Jahr, neues Ich?"
+"title": "Vorsätze fürs neue Jahr"
 },
 {
 "t": "std",
