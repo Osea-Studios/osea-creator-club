@@ -532,7 +532,10 @@ Mit den Werkzeugen der Maderotherapie gestalte ich meine eigene, auf dich abgest
 Langsam. Im Rhythmus deines Atems.
 Ich spüre, wie dein Gewebe nach und nach loslässt.
 Wie dein Nervensystem runterfährt.
-Und auch das, was dich innerlich festhält, darf sich lösen.`;
+Und auch das, was dich innerlich festhält, darf sich lösen.
+
+ERGÄNZUNG VON SEVDA (29.12.2026) – KARUSSELLS
+- Jedes Karussell hat höchstens 5 Seiten: Cover, höchstens 3 Inhaltsseiten, Schlussseite. Lieber Texte zusammenfassen als mehr Seiten.`;
 export const MASTER_SYSTEM = MASTER_PROMPT + "\n\n==================================================\n" + MASTER_EXTRA;
 
 

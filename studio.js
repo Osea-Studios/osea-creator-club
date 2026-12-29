@@ -305,10 +305,11 @@ const SLIDE_SCHEMA = { type: "object", additionalProperties: false, required: ["
     layout: { type: "string", enum: ["titel", "text", "liste", "zitat", "cta"] }, title: { type: "string" }, body: { type: "string" } } } } } };
 async function aiCarousel(topic) {
   const st = h.settings();
-  const r = await h.ask("Erstelle ein Instagram-Karussell genau nach meinem Master-Prompt (Stimme Teil 3, verbotene Wörter Teil 4, Hook-Liste Teil 9 prüfen) mit 6 bis 8 Folien. Folie 1 ist der Cover-Hook.\n" +
+  const r = await h.ask("Erstelle ein Instagram-Karussell genau nach meinem Master-Prompt (Stimme Teil 3, verbotene Wörter Teil 4, Hook-Liste Teil 9 prüfen) mit höchstens 5 Folien (Sevda will nie mehr als 5 Seiten: Cover, höchstens 3 Inhaltsfolien, Schlussfolie). Folie 1 ist der Cover-Hook.\n" +
     "Folie 1: layout titel, starker Titel (höchstens 8 Wörter), kurzer Untertitel. Mittlere Folien: text oder liste (bei liste: ein Punkt pro Zeile im body, höchstens 4 Punkte), je höchstens 40 Wörter. Optional eine zitat-Folie. Letzte Folie: layout cta mit Handlungsaufforderung (speichern, teilen, folgen).\n" +
     `${st.taboo ? "Zusätzlich NIEMALS verwenden: " + st.taboo.split("\n").filter(Boolean).join(", ") : ""}\n\nThema oder Inhalt:\n<inhalt>\n${topic}\n</inhalt>\nGib auch einen kurzen Namen für das Karussell an.`, SLIDE_SCHEMA);
-  await newCarousel(r.slides, r.name);
+  const sl = r.slides || []; // höchstens 5 Seiten (Sevda, 29.12.)
+  await newCarousel(sl.length > 5 ? [sl[0], ...sl.slice(1, -1).slice(0, 3), sl[sl.length - 1]] : sl, r.name);
 }
 async function aiCarouselClick() {
   const t = $("carTopic").value.trim(); if (!t) { h.toast("Schreib zuerst ein Thema in das Feld."); return; }
@@ -319,7 +320,7 @@ async function aiCarouselClick() {
 export async function carouselFromReel(name, transcript) {
   if (!h.settings().hasApiKey) {
     const parts = transcript.split(/(?<=[.!?])\s+/).filter(Boolean);
-    const slides = [{ layout: "titel", title: name, body: "" }, ...parts.slice(0, 6).map(p => ({ layout: "text", title: "", body: p })), { layout: "cta", title: "Speicher dir das!", body: "Und folge mir für mehr." }];
+    const slides = [{ layout: "titel", title: name, body: "" }, ...parts.slice(0, 3).map(p => ({ layout: "text", title: "", body: p })), { layout: "cta", title: "Speicher dir das!", body: "Und folge mir für mehr." }];
     await newCarousel(slides, name); h.toast("Karussell aus dem Gesagten angelegt. Mit Claude-Schlüssel wird es schöner formuliert.", 6000); return;
   }
   h.toast("Claude macht aus deinem Reel ein Karussell …", 6000);
@@ -438,6 +439,10 @@ async function loadReady(silent) {
     const keep = new Set(list.map(e => e.ref).filter(Boolean));
     have = have.filter(c => !(c.id.startsWith("r2-") && !keep.has("car:" + c.id)));
   }
+  // 29.12.: Sevda will höchstens 5 Seiten pro Karussell. Die fertigen Karussells bekommen die zusammengefassten Texte (Look bleibt).
+  if (((await h.kvGet("planVer")) || 0) < 23) {
+    for (const x of have) { const c = CAROUSELS.find(y => y.id === x.id); if (c) { x.slides = c.slides.map(s => ({ ...s })); x.name = c.name; } }
+  }
   for (const c of CAROUSELS) {
     if (have.some(x => x.id === c.id)) continue;
     const tt = THEMES.find(x => x.id === c.theme) || THEMES[0];
@@ -531,7 +536,7 @@ async function loadReady(silent) {
       e.note = planCaption(p, st.captionEnd, tagsFor(st)); e.how = planHow(p); e.goal = p.goal;
     }
   }
-  await h.kvPut("carousels", have); await savePlan(list); await h.kvPut("planV2", true); await h.kvPut("planV3", true); await h.kvPut("planVer", 22);
+  await h.kvPut("carousels", have); await savePlan(list); await h.kvPut("planV2", true); await h.kvPut("planV3", true); await h.kvPut("planVer", 23);
   if (!silent) { const first = new Date(PLAN[0].date); month = new Date(first.getFullYear(), first.getMonth(), 1); }
   await drawMonth();
   const dups = list.filter(e => e.id.startsWith("rp2-") && dupOf(e, posted)).length;
@@ -547,7 +552,7 @@ const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0
 export async function openPlanner(prefill) {
   h.show("plan");
   if (!month) { const d = new Date(); month = new Date(d.getFullYear(), d.getMonth(), 1); }
-  if (((await h.kvGet("planVer")) || 0) < 22) await loadReady(true);
+  if (((await h.kvGet("planVer")) || 0) < 23) await loadReady(true);
   await catchUp();
   $("postedList").value = (await h.kvGet("posted")) || "";
   await drawMonth();

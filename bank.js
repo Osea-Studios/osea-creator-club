@@ -163,7 +163,7 @@ export const WEEK_IDEAS = [
     ["Mein eigener Weg", "Ein ehrlicher Moment aus deinem Leben, warum du Oséa machst.", "Ich war selbst eine Frau, die nur noch funktioniert hat"],
   ] },
   { day: 4, label: "Donnerstag · Wissen", kind: "Karussell", ideas: [
-    ["Was ist Maderotherapie?", "Karussell mit 6 Folien: Herkunft, Tools, was passiert, für wen, wie es sich anfühlt, Einladung.", "Was ist eigentlich Maderotherapie?"],
+    ["Was ist Maderotherapie?", "Karussell mit 5 Folien: was es ist, die Tools, was passiert und wie es sich anfühlt, für wen, Einladung.", "Was ist eigentlich Maderotherapie?"],
     ["Lymphfluss im Alltag", "3 kleine Dinge für deinen Lymphfluss, als Karussell.", "3 kleine Dinge für deinen Lymphfluss im Alltag"],
     ["Nervensystem einfach erklärt", "Wie langsame Arbeit mit den Tools deinem Nervensystem Sicherheit gibt.", "Dein Körper braucht ein Signal: Du bist sicher."],
     ["Tut Maderotherapie weh?", "Ehrliche Antwort, ruhig erklärt.", "Tut Maderotherapie weh? Meine ehrliche Antwort."],

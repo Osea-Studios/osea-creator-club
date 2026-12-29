@@ -181,7 +181,7 @@ function captionCheck(text) {
 }
 function swipeCheck(slides) {
   const out = [];
-  out.push([slides.length >= 5 && slides.length <= 10, `5–10 Folien (${slides.length})`]);
+  out.push([slides.length >= 3 && slides.length <= 5, `Höchstens 5 Folien (${slides.length})`]);
   out.push([slides[0] && words(slides[0].title).length <= 10, "Erste Folie: kurzer, starker Titel"]);
   const long = slides.filter(s => words(s.title + " " + s.body).length > 45).length;
   out.push([!long, long ? `${long} Folie(n) mit zu viel Text (max. ca. 45 Wörter)` : "Wenig Text pro Folie"]);
@@ -276,9 +276,9 @@ const TOOLS = [
     prompt: (v) => `Schreib mir einen kompletten Post zum Thema „${v.thema || "…"}“, genau im Ausgabeformat aus Teil 5 (Cover-Hook, Text auf dem Video, Caption mit Schlussblock und 5 Keywords, Posting-Zeit).\nInhalt: ${lines(v.punkte).join("; ") || "(überlass ich dir)"}\n${v.hook ? `Cover-Hook: „${v.hook}“\n` : ""}${kw(v) ? `Aufruf vor dem Schlussblock mit dem Kommentar-Wort ${kw(v)}.\n` : ""}` },
   { id: "carousel", grp: "Content erstellen", icon: "▤", name: "Karussell", desc: "Slide für Slide, mit Swipe-Logik. Direkt ins Karussell-Studio.",
     fields: [{ k: "thema", label: "Thema", type: "theme" }, { k: "punkte", label: "Deine Punkte (einer pro Zeile, optional)", type: "area" },
-      { k: "anzahl", label: "Anzahl Folien", type: "select", options: [["5", "5"], ["7", "7"], ["9", "9"]] }, { k: "keyword", label: "Keyword für den Aufruf", type: "text", ph: "optional" }],
+      { k: "anzahl", label: "Anzahl Folien", type: "select", options: [["5", "5"], ["4", "4"]] }, { k: "keyword", label: "Keyword für den Aufruf", type: "text", ph: "optional" }],
     local(v) {
-      const t = v.thema || "Anspannung", th = themeOf(t), n = +v.anzahl || 7;
+      const t = v.thema || "Anspannung", th = themeOf(t), n = Math.min(+v.anzahl || 5, 5);
       let pts = lines(v.punkte); if (!pts.length) pts = th ? [...THEMES[th].body, ...THEMES[th].hooks.slice(1)] : ["Dein Körper spricht leise.", "Ruhe ist keine Belohnung.", "Kleine Rituale wirken."];
       const mid = n - 3;
       const slides = [{ layout: "titel", title: fillT(pick(HOOK_FORMULAS.filter(f => /Zeichen|Zahl|Fehler|Missverständnis|Wissen/.test(f[0])))[1], t), body: "Wisch weiter →" },
@@ -289,7 +289,7 @@ const TOOLS = [
       const text = slides.map((s, i) => `Folie ${i + 1}: ${s.title}${s.body ? "\n" + s.body : ""}`).join("\n\n");
       return { text, slides, checks: swipeCheck(slides) };
     },
-    prompt: (v) => `Bau mir ein Instagram-Karussell mit ${v.anzahl || 7} Folien zum Thema „${v.thema || "…"}“.\nPunkte: ${lines(v.punkte).join("; ") || "(überlass ich dir)"}\nFolie 1 ist ein starker Titel, jede Folie endet so, dass man weiterwischen will (Swipe-Logik), letzte Folie mit Aufruf${kw(v) ? ` (Keyword ${kw(v)})` : ""}. Max. 40 Wörter pro Folie. Gib pro Folie Titel und Text aus.` },
+    prompt: (v) => `Bau mir ein Instagram-Karussell mit ${Math.min(+v.anzahl || 5, 5)} Folien (nie mehr als 5) zum Thema „${v.thema || "…"}“.\nPunkte: ${lines(v.punkte).join("; ") || "(überlass ich dir)"}\nFolie 1 ist ein starker Titel, jede Folie endet so, dass man weiterwischen will (Swipe-Logik), letzte Folie mit Aufruf${kw(v) ? ` (Keyword ${kw(v)})` : ""}. Max. 40 Wörter pro Folie. Gib pro Folie Titel und Text aus.` },
   { id: "story", grp: "Content erstellen", icon: "◐", name: "Story-Ablauf", desc: "5–7 Stories mit Umfrage, Frage und Übergang zum Reel.",
     fields: [{ k: "thema", label: "Thema", type: "theme" }, { k: "ziel", label: "Ziel", type: "select", options: [["reel", "Neues Reel pushen"], ["termin", "Termine / Anfragen"], ["guide", "Free Guide (Keyword)"], ["naehe", "Nähe & Vertrauen"]] }],
     local(v) {
@@ -394,11 +394,11 @@ const TOOLS = [
       if (!src) return { text: "Wähl ein Reel oder füg Text ein." };
       const sents = src.replace(/\s+/g, " ").split(/(?<=[.!?])\s+/).filter(s => words(s).length >= 4).slice(0, 7);
       const title = sents[0] || "Dein Thema";
-      const slides = [{ layout: "titel", title: title.length > 70 ? title.slice(0, 67) + " …" : title, body: "Wisch weiter →" }, ...sents.slice(1, 6).map((s, i) => ({ layout: "text", title: `${i + 1}.`, body: s })), { layout: "cta", title: "Speicher dir das.", body: ctaFor(v) }];
+      const slides = [{ layout: "titel", title: title.length > 70 ? title.slice(0, 67) + " …" : title, body: "Wisch weiter →" }, ...sents.slice(1, 4).map((s, i) => ({ layout: "text", title: `${i + 1}.`, body: s })), { layout: "cta", title: "Speicher dir das.", body: ctaFor(v) }];
       const stories = [`Story 1 · „Neues Reel ist online!“ + Ausschnitt`, `Story 2 · Umfrage: „${title.slice(0, 60)}“ → Ja / Nein`, `Story 3 · ${sents[1] || "Ein Satz aus dem Reel"}`, `Story 4 · Frage-Sticker: „Wie ist das bei dir?“`, `Story 5 · Beitrag teilen: „Ganzes Video hier“`];
       return { text: `KARUSSELL\n${slides.map((s, i) => `Folie ${i + 1}: ${s.title}\n${s.body}`).join("\n\n")}\n\nSTORIES\n${stories.join("\n")}`, slides, checks: swipeCheck(slides) };
     },
-    prompt: (v) => `Mach aus diesem Reel-Text ein Karussell (7 Folien, mit Swipe-Logik) und eine Story-Sequenz (5 Stories mit Umfrage und Frage-Sticker):\n${v.text || "(Text aus meinem Reel)"}` },
+    prompt: (v) => `Mach aus diesem Reel-Text ein Karussell (5 Folien, mit Swipe-Logik) und eine Story-Sequenz (5 Stories mit Umfrage und Frage-Sticker):\n${v.text || "(Text aus meinem Reel)"}` },
   { id: "human", grp: "Wiederverwerten", icon: "✧", name: "KI-Sprache entschärfen", desc: "Findet typische KI-Formulierungen und macht den Text menschlich.",
     fields: [{ k: "text", label: "Dein Text", type: "area", rows: 8 }],
     local(v) {
@@ -420,7 +420,7 @@ const TOOLS = [
 const PROMPTS = [
   ["Instagram", "Das ehrliche Audit", "Du bist Instagram-Analystin. Prüf meine Inhalte und nenn mir die drei Muster, die mich unsichtbar machen. Vor allem die Stellen, an denen niemand einen Grund hat, mir zu folgen statt nur zu liken. So poste ich gerade: [beschreiben]. Meine Wunschkundinnen: [wer]."],
   ["Instagram", "Der erste Satz", "Du schreibst für Instagram und weißt: Der erste Satz entscheidet. Schreib mir zu meiner Idee 12 erste Sätze in vier Arten: Spannung, Widerspruch zum Gewohnten, das genaue Gefühl meiner Wunschkundinnen und eine offene Frage. Idee: [einsetzen]. Wunschkundinnen: [wer]. Ton: [wie ich spreche]."],
-  ["Instagram", "Ohne Gesicht", "Mach aus meiner Idee zwei Formate, für die niemand vor die Kamera muss: ein Karussell mit 7 Folien samt Text pro Folie und ein Reel nur mit Text, Szene für Szene. Idee: [einsetzen]. Wunschkundinnen: [wer]. Look: [meine Farben und mein Stil]."],
+  ["Instagram", "Ohne Gesicht", "Mach aus meiner Idee zwei Formate, für die niemand vor die Kamera muss: ein Karussell mit 5 Folien samt Text pro Folie und ein Reel nur mit Text, Szene für Szene. Idee: [einsetzen]. Wunschkundinnen: [wer]. Look: [meine Farben und mein Stil]."],
   ["Instagram", "Wo die Leute wegwischen", "Geh meinen Text Zeile für Zeile durch und markier jede Stelle, an der jemand wegwischen würde, mit Grund. Dann schreib alles neu, sodass jede Zeile neugierig auf die nächste macht. Inhalt: [einfügen]. Format: [Reel, Karussell oder Post]. Wunschkundinnen: [wer]."],
   ["Instagram", "Dein Standpunkt", "Schreib meinen Text in drei Fassungen, ohne Angeberei: eine mit genauen Details, eine mit ruhiger Klarheit, eine mit einer klaren Meinung, für oder gegen die man sich entscheidet. Inhalt: [einfügen]. Wunschkundinnen: [wer]. Wie ich spreche: [beschreiben]."],
   ["Denken", "Der Denkpartner", "Antworte nicht sofort. Finde erst heraus, was ich eigentlich lösen will, und stell mir die 3 wichtigsten Fragen für eine bessere Antwort. Mein Thema: [einsetzen]."],
