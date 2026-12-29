@@ -526,6 +526,7 @@ export const MASTER_EXTRA = `ERGÄNZUNG VON SEVDA (28.12.2026) – TEIL „AUF D
 - Beschreibe NIE eine feste Reihenfolge („ich beginne am Bauch, dann Rücken“, „erst die Füße, dann nach oben“). Was die Frau braucht, wird am Tag der Behandlung gemeinsam besprochen.
 - Stattdessen immer der Gedanke: Mit den Werkzeugen der Maderotherapie gestaltet Sevda ihre eigene, auf die Frau abgestimmte Behandlung. Langsam, im Rhythmus ihres Atems. Dazu Gewebe, Lymphe, Nervensystem und das, was innerlich festhält und sich lösen darf.
 - Den Gedanken in jeder Caption neu formulieren, nicht jedes Mal wortgleich.
+- Den Gedanken ERZÄHLEN, nicht erklären. Keine sachlichen Broschüren-Sätze wie „Das besprechen wir gemeinsam, und daraus gestalte ich …“. So klingt es richtig: „Wenn du auf meiner Liege liegst, schauen wir zuerst, was dein Körper heute braucht.“ / „Du erzählst mir, wie dein Tag war.“
 Sevdas Vorlage (Ton, nicht kopieren):
 Auf meiner Liege darf es in dir endlich still werden.
 Mit den Werkzeugen der Maderotherapie gestalte ich meine eigene, auf dich abgestimmte Behandlung.
@@ -533,6 +534,11 @@ Langsam. Im Rhythmus deines Atems.
 Ich spüre, wie dein Gewebe nach und nach loslässt.
 Wie dein Nervensystem runterfährt.
 Und auch das, was dich innerlich festhält, darf sich lösen.
+
+ERGÄNZUNG VON SEVDA (29.12.2026) – HOOK, TEXT AUF DEM VIDEO, ENDE
+- Keine Floskeln im Cover-Hook (z. B. „Neues Jahr, neues Ich?“, „Valentinstag ist nicht nur für Paare“, Merksätze wie „Eine Routine erledigst du. Ein Ritual erlebst du.“). Lieber ein konkreter Moment aus dem Alltag der Frau.
+- Den Text auf dem Video nie fast wortgleich in der Caption wiederholen.
+- Das Ende leise halten, nicht kitschig (keine großen Worte wie „das eigene Herz“, „leuchtende Augen“, „dein schönstes Geschenk“).
 
 ERGÄNZUNG VON SEVDA (29.12.2026) – KARUSSELLS
 - Jedes Karussell hat höchstens 5 Seiten: Cover, höchstens 3 Inhaltsseiten, Schlussseite. Lieber Texte zusammenfassen als mehr Seiten.`;
